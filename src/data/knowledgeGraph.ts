@@ -56,6 +56,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'magic-hexagon-puzzle',
       'collatz-conjecture-3n1',
       'euclidean-extended-bezout',
+      'kaprekar-constant-6174',
     ],
   },
   {
@@ -104,6 +105,8 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'sierpinski-triangle-fractal',
       'manhattan-taxicab-geometry',
       'pascals-hexagon-conic',
+      'koch-snowflake-fractal',
+      'mobius-strip-topology',
     ],
   },
   {
@@ -185,6 +188,8 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'bridges-of-konigsberg-euler-path',
       'chessboard-tromino-tiling',
       'twelve-coins-balance-puzzle',
+      'monty-hall-three-doors',
+      'birthday-paradox-probability',
     ],
   },
   {
@@ -403,5 +408,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'euclidean-algorithm-gcd', to: 'euclidean-extended-bezout', label: '辗转相除法正推求gcd到逆向回代裴蜀定理' },
   { from: 'grid-shortest-path-counting', to: 'manhattan-taxicab-geometry', label: '网格路径到曼哈顿距离与出租车菱形圆' },
   { from: 'butterfly-model-geometry', to: 'pascals-hexagon-conic', label: '蝴蝶模型交叉线到圆内接六边形帕斯卡线共线' },
+
+  // 蒙提霍尔三门、科赫雪花、生日悖论、卡普雷卡尔6174与莫比乌斯带
+  { from: 'logic-reasoning-truth-lie', to: 'monty-hall-three-doors', label: '逻辑排除到知情主持开门概率浓缩' },
+  { from: 'sierpinski-triangle-fractal', to: 'koch-snowflake-fractal', label: '镂空面积趋零到科赫雪花无限周长有限面积' },
+  { from: 'counting-segments-handshakes', to: 'birthday-paradox-probability', label: '握手两两配对组合爆发到23人撞生日破半' },
+  { from: 'divisibility-rules-math', to: 'kaprekar-constant-6174', label: '9的整除特征与位值原理到6174数字黑洞' },
+  { from: 'euler-formula-polyhedron', to: 'mobius-strip-topology', label: '立体拓扑不变量到单侧单边莫比乌斯带' },
 ];
 
