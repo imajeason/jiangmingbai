@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Compass, RotateCw, RotateCcw, RefreshCw, Sun, Moon, Sparkles, HelpCircle, CheckCircle2, Award, FileText } from 'lucide-react';
 import styles from '@/styles/animations.module.css';
+import CompassStoryFilm from './CompassStoryFilm';
 
 type Direction = 'east' | 'south' | 'west' | 'north';
 
@@ -129,7 +130,7 @@ const QUIZ_LIST: QuizQuestion[] = [
 export default function CompassDirectionsLab() {
   const [facing, setFacing] = useState<Direction>('east');
   const [rotatePaperMode, setRotatePaperMode] = useState<boolean>(false); // 考场转卷子神器模式
-  const [activeTab, setActiveTab] = useState<'ground' | 'map' | 'quiz'>('ground');
+  const [activeTab, setActiveTab] = useState<'film' | 'ground' | 'map' | 'quiz'>('film');
 
   // 答题模式状态
   const [quizIdx, setQuizIdx] = useState<number>(0);
@@ -185,7 +186,13 @@ export default function CompassDirectionsLab() {
           <Compass size={18} color="#2563eb" />
           <span>认识东南西北实验室：转身之后，怎么找方向？</span>
         </div>
-        <div className={styles.labControls}>
+        <div className={styles.labControls} style={{ flexWrap: 'wrap' }}>
+          <button
+            className={`${styles.controlBtn} ${activeTab === 'film' ? styles.controlBtnActive : ''}`}
+            onClick={() => setActiveTab('film')}
+          >
+            🎬 绘本动画短片
+          </button>
           <button
             className={`${styles.controlBtn} ${activeTab === 'ground' ? styles.controlBtnActive : ''}`}
             onClick={() => setActiveTab('ground')}
@@ -212,26 +219,33 @@ export default function CompassDirectionsLab() {
 
       {/* 主画布工作区 */}
       <div className={styles.canvasWrapper} style={{ minHeight: '440px', padding: '20px' }}>
-        {/* 口诀标语指示条 */}
-        <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '6px 18px',
-              borderRadius: '20px',
-              background: '#fef3c7',
-              color: '#92400e',
-              fontSize: '0.9rem',
-              fontWeight: 700,
-              border: '1px solid #fde68a',
-            }}
-          >
-            <Sparkles size={15} color="#d97706" />
-            <span>{cur.mnemonic}</span>
-          </span>
-        </div>
+        {/* 口诀标语指示条（实验室模式显示） */}
+        {activeTab !== 'film' && (
+          <div style={{ textAlign: 'center', marginBottom: '16px' }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 18px',
+                borderRadius: '20px',
+                background: '#fef3c7',
+                color: '#92400e',
+                fontSize: '0.9rem',
+                fontWeight: 700,
+                border: '1px solid #fde68a',
+              }}
+            >
+              <Sparkles size={15} color="#d97706" />
+              <span>{cur.mnemonic}</span>
+            </span>
+          </div>
+        )}
+
+        {/* ======================= Tab 0: 绘本火柴人动画短片 ======================= */}
+        {activeTab === 'film' && (
+          <CompassStoryFilm onSwitchToLab={() => setActiveTab('ground')} />
+        )}
 
         {/* ======================= Tab 1: 操场实景罗盘 ======================= */}
         {activeTab === 'ground' && (
@@ -631,56 +645,58 @@ export default function CompassDirectionsLab() {
         )}
       </div>
 
-      {/* 底部控制台：快速转身操作栏 */}
-      <div className={styles.sliderPanel}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', width: '100%' }}>
-          {/* 四个绝对朝向切换 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>点选朝向：</span>
-            {ORDER.map((dir) => (
-              <button
-                key={dir}
-                onClick={() => setFacing(dir)}
-                className={`${styles.controlBtn} ${facing === dir ? styles.controlBtnActive : ''}`}
-                style={{ fontSize: '0.825rem' }}
-              >
-                {DIRECTIONS[dir].icon} 面向{DIRECTIONS[dir].name}
-              </button>
-            ))}
-          </div>
+      {/* 底部控制台：快速转身操作栏（非短片模式显示） */}
+      {activeTab !== 'film' && (
+        <div className={styles.sliderPanel}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', width: '100%' }}>
+            {/* 四个绝对朝向切换 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>点选朝向：</span>
+              {ORDER.map((dir) => (
+                <button
+                  key={dir}
+                  onClick={() => setFacing(dir)}
+                  className={`${styles.controlBtn} ${facing === dir ? styles.controlBtnActive : ''}`}
+                  style={{ fontSize: '0.825rem' }}
+                >
+                  {DIRECTIONS[dir].icon} 面向{DIRECTIONS[dir].name}
+                </button>
+              ))}
+            </div>
 
-          {/* 顺时针/逆时针/转身按钮 */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <button
-              onClick={handleTurnLeft}
-              className={styles.controlBtn}
-              title="向左转 90° (逆时针)"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-            >
-              <RotateCcw size={15} color="#2563eb" />
-              <span>向左转 90°</span>
-            </button>
-            <button
-              onClick={handleTurnRight}
-              className={styles.controlBtn}
-              title="向右转 90° (顺时针)"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-            >
-              <RotateCw size={15} color="#d97706" />
-              <span>向右转 90° (顺时针)</span>
-            </button>
-            <button
-              onClick={handleTurnBack}
-              className={styles.controlBtn}
-              title="向后转 180°"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-            >
-              <RefreshCw size={15} color="#ef4444" />
-              <span>向后转 180°</span>
-            </button>
+            {/* 顺时针/逆时针/转身按钮 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <button
+                onClick={handleTurnLeft}
+                className={styles.controlBtn}
+                title="向左转 90° (逆时针)"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                <RotateCcw size={15} color="#2563eb" />
+                <span>向左转 90°</span>
+              </button>
+              <button
+                onClick={handleTurnRight}
+                className={styles.controlBtn}
+                title="向右转 90° (顺时针)"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                <RotateCw size={15} color="#d97706" />
+                <span>向右转 90° (顺时针)</span>
+              </button>
+              <button
+                onClick={handleTurnBack}
+                className={styles.controlBtn}
+                title="向后转 180°"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                <RefreshCw size={15} color="#ef4444" />
+                <span>向后转 180°</span>
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

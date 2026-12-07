@@ -966,7 +966,7 @@ export default function TopicCard({ topic }: TopicCardProps) {
             <path d="M 36 18 L 36 82 L 126 82" fill="none" stroke="#fed7aa" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
             {/* 左侧GCD高亮竖条 */}
             <line x1="36" y1="20" x2="36" y2="68" stroke="#3b82f6" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
-            
+
             {/* 短除法阶梯竖横线 */}
             <path d="M 44 26 L 44 32 L 122 32" fill="none" stroke="#64748b" strokeWidth="1.5" />
             <path d="M 44 44 L 44 50 L 122 50" fill="none" stroke="#64748b" strokeWidth="1.5" />
@@ -999,10 +999,10 @@ export default function TopicCard({ topic }: TopicCardProps) {
           <svg viewBox="0 0 160 100" width="130" height="80">
             {/* 数的整除特征微缩示意 */}
             <rect x="18" y="10" width="124" height="80" rx="8" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
-            
+
             {/* 顶部标题 */}
             <text x="80" y="24" textAnchor="middle" fontSize="9" fill="#0369a1" fontWeight="800">数的整除特征 · 位值密码</text>
-            
+
             {/* 中间公式与拆解示意 */}
             <rect x="28" y="32" width="46" height="26" rx="4" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.2" />
             <text x="51" y="44" textAnchor="middle" fontSize="7.5" fill="#15803d" fontWeight="700">99...9 部分</text>
@@ -1047,7 +1047,7 @@ export default function TopicCard({ topic }: TopicCardProps) {
             {/* 经济利润与打折微缩示意 */}
             <rect x="18" y="10" width="124" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
             <text x="80" y="22" textAnchor="middle" fontSize="8.5" fill="#15803d" fontWeight="800">经济利润 · 打折陷阱</text>
-            
+
             {/* 进价 ➔ 标价 ➔ 售价 流水线 */}
             <rect x="25" y="30" width="30" height="20" rx="3" fill="#eff6ff" stroke="#3b82f6" strokeWidth="1" />
             <text x="40" y="43" textAnchor="middle" fontSize="7" fill="#1d4ed8" fontWeight="700">进价</text>
@@ -1074,7 +1074,7 @@ export default function TopicCard({ topic }: TopicCardProps) {
             {/* 多次相遇与折返模型微缩示意 */}
             <rect x="18" y="10" width="124" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1" />
             <text x="80" y="24" textAnchor="middle" fontSize="8" fill="#1d4ed8" fontWeight="800">多次相遇 · 折返模型</text>
-            
+
             {/* 跑道线段 */}
             <line x1="30" y1="38" x2="130" y2="38" stroke="#cbd5e1" strokeWidth="3" strokeLinecap="round" />
             <circle cx="30" cy="38" r="3" fill="#2563eb" />
@@ -1120,20 +1120,20 @@ export default function TopicCard({ topic }: TopicCardProps) {
           <svg viewBox="0 0 160 100" width="130" height="80">
             {/* 一半模型微缩封面 */}
             <text x="80" y="22" textAnchor="middle" fontSize="8" fill="#2563eb" fontWeight="800">几何核心 · 一半模型</text>
-            
+
             {/* 长方形外框 */}
             <rect x="25" y="30" width="110" height="48" fill="#f8fafc" stroke="#64748b" strokeWidth="1.2" rx="2" />
-            
+
             {/* 核心三角形 (正好占一半) */}
             <polygon points="25,78 135,78 95,30" fill="#93c5fd" stroke="#2563eb" strokeWidth="1.5" />
-            
+
             {/* 左右空白三角形 */}
             <polygon points="25,78 25,30 95,30" fill="#fef08a" opacity="0.6" stroke="#ca8a04" strokeWidth="1" strokeDasharray="2,2" />
             <polygon points="135,78 135,30 95,30" fill="#fef08a" opacity="0.6" stroke="#ca8a04" strokeWidth="1" strokeDasharray="2,2" />
-            
+
             {/* 顶点 P */}
             <circle cx="95" cy="30" r="3.5" fill="#ef4444" />
-            
+
             <text x="80" y="62" textAnchor="middle" fontSize="8" fill="#1e3a8a" fontWeight="800">S = 50%</text>
             <text x="80" y="90" textAnchor="middle" fontSize="6.5" fill="#475569" fontWeight="700">等底等高 · 顶点对边滑动面积恒定</text>
           </svg>
