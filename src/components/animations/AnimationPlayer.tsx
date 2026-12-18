@@ -47,6 +47,11 @@ import QuotientInvarianceLab from './QuotientInvarianceLab';
 import CuboidVolumeLab from './CuboidVolumeLab';
 import RotationMotionLab from './RotationMotionLab';
 import DivideByDecimalLab from './DivideByDecimalLab';
+import TangramPuzzleLab from './TangramPuzzleLab';
+import LengthUnitsLab from './LengthUnitsLab';
+import OrderOfOperationsLab from './OrderOfOperationsLab';
+import CombinationsPairingLab from './CombinationsPairingLab';
+import PerpendicularLinesLab from './PerpendicularLinesLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -276,6 +281,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <RotationMotionLab />;
     case 'dividing-by-decimal':
       return <DivideByDecimalLab />;
+    case 'tangram-shapes-puzzle':
+      return <TangramPuzzleLab />;
+    case 'length-units-mm-dm-km':
+      return <LengthUnitsLab />;
+    case 'order-of-operations-parentheses':
+      return <OrderOfOperationsLab />;
+    case 'outfit-combinations-pairing':
+      return <CombinationsPairingLab />;
+    case 'perpendicular-lines-distance':
+      return <PerpendicularLinesLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

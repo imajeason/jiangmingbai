@@ -213,6 +213,12 @@ MANUAL_MAP = {
     'cuboid-volume-blocks': [('cnm_p163', '长方体和正方体的体积')],
     'geometric-rotation-90': [('cnm_p171', '旋转')],
     'dividing-by-decimal': [('cnm_p138', '一个数除以小数')],
+    # --- 2026-12 本地模型协作第 7 批：6 个一~四年级核心课标知识点 ---
+    'tangram-shapes-puzzle': [('cnm_p255', '七巧板')],
+    'length-units-mm-dm-km': [('cnm_p067', '毫米的认识'), ('cnm_p068', '分米的认识及单位换算')],
+    'order-of-operations-parentheses': [('cnm_p058', '含有小括号的两级运算')],
+    'outfit-combinations-pairing': [('cnm_p095', '搭配问题')],
+    'perpendicular-lines-distance': [('cnm_p103', '垂直')],
 }
 
 # 自动匹配阈值
