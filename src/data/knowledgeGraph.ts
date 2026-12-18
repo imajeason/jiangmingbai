@@ -82,6 +82,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'recognizing-3d-shapes',
       'recognizing-2d-shapes',
       'compass-directions',
+      'ordered-pair-coordinates',
       'line-ray-segment',
       'measuring-centimeters',
       'hidden-cubes-counting',
@@ -105,6 +106,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'swallowtail-model-geometry',
       'kite-quadrilateral-geometry',
       'hourglass-pyramid-geometry',
+      'circle-circumference-pi',
       'circle-area',
       'circle-square-yin-yang-area',
       'cylinder-cone-volume',
@@ -227,8 +229,11 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'fractions-basics',
       'same-denominator-fractions',
       'equivalent-fractions-property',
+      'unlike-denominator-fractions',
+      'fraction-multiplication-grid',
       'recognizing-decimals',
       'decimal-point-shift',
+      'negative-numbers-numberline',
       'proportional-distribution-sharing',
       'algebraic-equations-basics',
       'work-rate-problem',
@@ -482,5 +487,13 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'same-denominator-fractions', to: 'equivalent-fractions-property', label: '同分母切块到分数基本性质约分通分' },
   { from: 'triangle-area-parallelogram', to: 'trapezoid-area-derivation', label: '平行四边形面积到双拼梯形面积公式' },
   { from: 'trapezoid-area-derivation', to: 'butterfly-model-geometry', label: '梯形面积基础到梯形对角线蝴蝶模型' },
+
+  // 五六年级课标核心（异分母分数加减、有序数对、圆的周长、分数乘法与负数）
+  { from: 'equivalent-fractions-property', to: 'unlike-denominator-fractions', label: '分数基本性质通分到异分母分数加减法' },
+  { from: 'front-back-left-right', to: 'ordered-pair-coordinates', label: '相对位置到用有序数对(列,行)确定坐标' },
+  { from: 'liu-hui-pi-cutting-circle', to: 'circle-circumference-pi', label: '圆周率π概念到滚轮测量圆周长C=πd' },
+  { from: 'circle-circumference-pi', to: 'circle-area', label: '圆周长公式到圆面积转化推导' },
+  { from: 'equivalent-fractions-property', to: 'fraction-multiplication-grid', label: '分数涂色网格到分数乘分数面积模型' },
+  { from: 'decimal-point-shift', to: 'negative-numbers-numberline', label: '数轴与小数扩展到0为界正负数大小比较' },
 ];
 

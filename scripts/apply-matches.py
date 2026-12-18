@@ -195,6 +195,12 @@ MANUAL_MAP = {
     'decimal-point-shift': [('cnm_p120', '小数点移动引起的大小变化')],
     'equivalent-fractions-property': [('cnm_p167', '分数的基本性质')],
     'trapezoid-area-derivation': [('cnm_p149', '梯形的面积')],
+    # --- 2026-12 本地模型协作第 4 批：5 个五/六年级核心课标知识点 ---
+    'unlike-denominator-fractions': [('cnm_p173', '异分母分数加减')],
+    'ordered-pair-coordinates': [('cnm_p136', '用有序数对确定位置')],
+    'circle-circumference-pi': [('cnm_p190', '圆的周长')],
+    'fraction-multiplication-grid': [('cnm_p178', '一个数乘分数')],
+    'negative-numbers-numberline': [('cnm_p201', '认识负数')],
 }
 
 # 自动匹配阈值

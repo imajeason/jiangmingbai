@@ -32,6 +32,11 @@ import AxialSymmetryLab from './AxialSymmetryLab';
 import DecimalPointShiftLab from './DecimalPointShiftLab';
 import EquivalentFractionsLab from './EquivalentFractionsLab';
 import TrapezoidAreaLab from './TrapezoidAreaLab';
+import UnlikeFractionLab from './UnlikeFractionLab';
+import OrderedPairLab from './OrderedPairLab';
+import CircleCircumferenceLab from './CircleCircumferenceLab';
+import FractionMultiplyLab from './FractionMultiplyLab';
+import NegativeNumbersLab from './NegativeNumbersLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -231,6 +236,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <EquivalentFractionsLab />;
     case 'trapezoid-area-derivation':
       return <TrapezoidAreaLab />;
+    case 'unlike-denominator-fractions':
+      return <UnlikeFractionLab />;
+    case 'ordered-pair-coordinates':
+      return <OrderedPairLab />;
+    case 'circle-circumference-pi':
+      return <CircleCircumferenceLab />;
+    case 'fraction-multiplication-grid':
+      return <FractionMultiplyLab />;
+    case 'negative-numbers-numberline':
+      return <NegativeNumbersLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
