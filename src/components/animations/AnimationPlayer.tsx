@@ -17,6 +17,11 @@ import MultiplesOfLab from './MultiplesOfLab';
 import AreaUnitsLab from './AreaUnitsLab';
 import DecimalsLab from './DecimalsLab';
 import LineRaySegmentLab from './LineRaySegmentLab';
+import CardinalOrdinalLab from './CardinalOrdinalLab';
+import Shapes3DLab from './Shapes3DLab';
+import Shapes2DLab from './Shapes2DLab';
+import CentimeterRulerLab from './CentimeterRulerLab';
+import DivisionMeaningLab from './DivisionMeaningLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -186,6 +191,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DecimalsLab />;
     case 'line-ray-segment':
       return <LineRaySegmentLab />;
+    case 'cardinal-and-ordinal-numbers':
+      return <CardinalOrdinalLab />;
+    case 'recognizing-3d-shapes':
+      return <Shapes3DLab />;
+    case 'recognizing-2d-shapes':
+      return <Shapes2DLab />;
+    case 'measuring-centimeters':
+      return <CentimeterRulerLab />;
+    case 'meaning-of-division':
+      return <DivisionMeaningLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

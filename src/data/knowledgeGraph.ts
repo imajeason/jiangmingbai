@@ -30,6 +30,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     borderColor: '#bae6fd',
     description: '从十进制与加减数感启蒙，迈向分解质因数、模运算周期、整除密码与裂项对消高阶巧算。',
     slugs: [
+      'cardinal-and-ordinal-numbers',
       'recognizing-numbers-11-20',
       'tens-and-ones',
       'ten-frame-addition-subtraction',
@@ -39,6 +40,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'teen-minus-eight-seven-six',
       'understanding-multiples',
       'multiplication-array',
+      'meaning-of-division',
       'addition-multiplication-principles',
       'periodic-patterns',
       'magic-square-number-array',
@@ -77,8 +79,11 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     description: '从方向积木与周长面积认知，进阶平行四边形割补、正方体展开、鸟头、蝴蝶、燕尾模型与圆面积极限。',
     slugs: [
       'front-back-left-right',
+      'recognizing-3d-shapes',
+      'recognizing-2d-shapes',
       'compass-directions',
       'line-ray-segment',
+      'measuring-centimeters',
       'hidden-cubes-counting',
       'area-and-area-units',
       'perimeter-vs-area',
@@ -441,5 +446,13 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'area-and-area-units', to: 'perimeter-vs-area', label: '面积单位铺格到周长与面积辨析' },
   { from: 'fractions-basics', to: 'recognizing-decimals', label: '十分之几分数意义到小数初步认识' },
   { from: 'recognizing-decimals', to: 'repeating-decimal-to-fraction', label: '有限小数认识到无限循环小数化分数' },
+
+  // 一二年级课标核心（几和第几、立体与平面图形、厘米测量与除法意义）
+  { from: 'cardinal-and-ordinal-numbers', to: 'line-up-ordering', label: '几和第几区分到排队计数防重复漏算' },
+  { from: 'recognizing-3d-shapes', to: 'recognizing-2d-shapes', label: '面在体上：立体图形拓印出平面图形' },
+  { from: 'recognizing-2d-shapes', to: 'perimeter-vs-area', label: '平面图形边角特征到周长与面积辨析' },
+  { from: 'line-ray-segment', to: 'measuring-centimeters', label: '线段有端点可测量到厘米尺与断尺法' },
+  { from: 'multiplication-array', to: 'meaning-of-division', label: '乘法点阵逆运算到平均分等分除与包含除' },
+  { from: 'meaning-of-division', to: 'repeating-patterns-modulo', label: '表内整除平均分到有余数的除法周期' },
 ];
 

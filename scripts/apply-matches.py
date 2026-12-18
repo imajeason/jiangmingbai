@@ -177,6 +177,12 @@ MANUAL_MAP = {
     'area-and-area-units': [('cnm_p088', '面积和面积单位')],
     'recognizing-decimals': [('cnm_p093', '认识小数')],
     'line-ray-segment': [('cnm_p099', '线段、射线、直线的概念')],
+    # --- 2026-12 本地模型协作批次：5 个一/二年级核心课标知识点 ---
+    'cardinal-and-ordinal-numbers': [('cnm_p003', '几和第几')],
+    'recognizing-3d-shapes': [('cnm_p014', '认识长方体、正方体、圆柱和球')],
+    'recognizing-2d-shapes': [('cnm_p023', '认识平面图形')],
+    'measuring-centimeters': [('cnm_p040', '认识厘米及用厘米量')],
+    'meaning-of-division': [('cnm_p043', '除法的意义')],
 }
 
 # 自动匹配阈值
