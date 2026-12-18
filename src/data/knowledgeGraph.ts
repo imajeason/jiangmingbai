@@ -564,5 +564,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'hundreds-tens-addition', to: 'hundreds-tens-subtraction', label: '几百几十进位加法到退位借一当十口算减法' },
   { from: 'comparing-numbers-10000', to: 'addition-estimation', label: '万以内比大小到购物钱够不够的同向估算' },
   { from: 'knowing-meters', to: 'body-rulers-measurement', label: '认识米与厘米到运用拃/脚/步/庹身体尺估测' },
+
+  // 二年级课标核心第五批（三位数连续进位加法、隔位退位减法、逐层分类、乘法购物、连续两问）
+  { from: 'hundreds-tens-addition', to: 'three-digit-addition-carry', label: '几百几十口算加法到三位数连续进位笔算竖式' },
+  { from: 'hundreds-tens-subtraction', to: 'three-digit-subtraction-borrow', label: '几百几十退位减法到三位数隔位退位(0上有点看作9)' },
+  { from: 'classification-and-sorting', to: 'hierarchical-classification', label: '单一标准分类进阶到两层树状逐层分类' },
+  { from: 'multiplication-table-9x9', to: 'multiplication-shopping-problems', label: '九九乘法口诀实战到单价×数量=总价与找零' },
+  { from: 'multiply-add-subtract', to: 'two-step-linked-problems', label: '乘加乘减过渡到接力棒式连续两问应用题' },
 ];
 

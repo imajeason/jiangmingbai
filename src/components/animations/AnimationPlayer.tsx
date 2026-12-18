@@ -74,6 +74,11 @@ import RemainderAppLab from './RemainderAppLab';
 import HundredsTensSubLab from './HundredsTensSubLab';
 import AdditionEstimationLab from './AdditionEstimationLab';
 import BodyRulersLab from './BodyRulersLab';
+import ThreeDigitAddLab from './ThreeDigitAddLab';
+import ThreeDigitSubLab from './ThreeDigitSubLab';
+import HierarchicalClassificationLab from './HierarchicalClassificationLab';
+import MultiplicationShoppingLab from './MultiplicationShoppingLab';
+import TwoStepLinkedLab from './TwoStepLinkedLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -357,6 +362,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <AdditionEstimationLab />;
     case 'body-rulers-measurement':
       return <BodyRulersLab />;
+    case 'three-digit-addition-carry':
+      return <ThreeDigitAddLab />;
+    case 'three-digit-subtraction-borrow':
+      return <ThreeDigitSubLab />;
+    case 'hierarchical-classification':
+      return <HierarchicalClassificationLab />;
+    case 'multiplication-shopping-problems':
+      return <MultiplicationShoppingLab />;
+    case 'two-step-linked-problems':
+      return <TwoStepLinkedLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
