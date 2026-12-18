@@ -132,75 +132,21 @@ const PUZZLES: PuzzleTarget[] = [
     key: 'boat',
     label: '风帆小船',
     emoji: '⛵',
-    scale: 0.78,
-    offsetX: 70,
-    offsetY: 50,
-    // 上方双风帆：两块大三角贴出左右双帆；下方船体：5 块组成对称梯形/船身（精确单位 100）
+    scale: 0.85,
+    offsetX: 60,
+    offsetY: 25,
+    // 5 块无缝拼成对称平底船身 (x=20..320, y=180..280)；上方左主帆(大三角A) + 右副帆(中三角)
     pieces: [
-      // 大三角 A (主帆，直角在左中 (150,140)，向上 (150,0) 与向右 (291.4,140)？用整数旋转45°：底边 200 在 y=150)
-      [[150, 10], [150, 150], [10, 150]], // 腰 140, 140 -> 改为严格 141.42? 用标准网格点：
-      // 严选网格刚体坐标：船帆大三角 A+B 组成 (150,10)-(291.4,151.4)? 不如用 45° 对角网格全部是整数！
-      // 设船底水平：大三角 A 斜边放竖直，或大三角 A = (150,10)-(250,110)-(150,210)? No, let's use exact sqrt2 = 1.41421356:
-      // Actually in 45-deg rotated frame, ALL 7 pieces have exact integer coordinates if rotated by 45 deg!
-      // Let's use exact rigid coords for Sailboat:
-      // Sail A (left big): (150, 20), (150, 161.42), (8.58, 161.42) -> edges 141.42, 141.42, 200!
-      // Sail B (right big): (155, 40), (296.42, 181.42), (155, 181.42) -> wait, let's make them share no gap:
-      // Classic boat: Mast at x=160, y=10..170.
-      // Left big sail: (160, 10), (160, 151.42), (18.58, 151.42)
-      // Right medium sail: (165, 51.42), (265, 151.42), (165, 151.42) ->中三角直角边 100, 100!
-      // Hull (船身): 大三角 B (斜边200水平朝上: (60,170)-(260,170)-(160,270)? No, 大三角 B 底朝上面积大，放在左下或右侧做船身：
-      // Let's use Big B at bottom-center: (60, 170), (260, 170), (160, 270) -> edges 200, 141.42, 141.42!
-      // Left bow (左船头小三角 A): (60, 170), (10, 170)? 小三角斜边100, 直角边70.71: (10,170)-(60,220)? Wait: (60,170)-(160,270) has length 141.42.
-      // Place Square (edge 70.71, diag 100) on top? Better: keep Big A & Big B as the 200-wide hull?
-      // Hull = 中三角 + 2小三角 + 正方形 + 平行四边形? Look at PUZZLES[1] right half:
-      // In standard 200x200, pieces 2..6 form a 200x200 right-angled triangle (200,0)-(200,200)-(0,200)!!
-      // If we put that 200x200 triangle upside down? No, if we rotate pieces 2..6 by -45° so the hypotenuse (length 282.84) is at the top horizontal!
-      // Let's keep it super clean:
-      // Big A: (160, 20), (160, 161.42), (18.58, 161.42)
-      // Big B: (60, 175), (260, 175), (160, 275)
-      // Medium: (166, 61.42), (266, 161.42), (166, 161.42)
-      // Small A: (60, 175), (160, 275)? No, (60,175) to (160,275) is Big B's edge! Attach Small A to left of Big B: (10, 225)?? Wait: (60,175) to (110,225) has length 70.71!
-      // So Small A = (60, 175), (110, 225), (10, 225) -> Wait: edge (60,175)-(110,225)=70.71, (110,225)-(10,225)=100, (10,225)-(60,175)=70.71!! EXACT Small Triangle!
-      // Attach Small B to right of Big B symmetrically: (260, 175), (310, 225), (210, 225) -> EXACT Small Triangle!
-      //Wait: (10,225)-(110,225)-(60,175) touches Big B along (60,175)-(110,225)!! And (260,175)-(210,225) touches Big B's right edge!
-      // Wait: if Small A is (60,175)-(110,225)-(10,225), it extends LEFT of (60,175) — making a classic wide boat hull top? Wait: (60,175)-(10,175)? No, (10,225) is LOWER than (60,175), so the hull goes down to y=275, while Small A tip is at y=225, x=10!
-      // Even cleaner: rotate Small A 180° so flat side is on TOP y=175: (60, 175), (10, 175), (60, 225)? Length 50,50,70.71 — NO! Small triangle leg is 70.71, hyp is 100!
-      // With flat hyp=100 on TOP y=175: (-40, 175) to (60, 175), tip at (10, 225) -> Wait: (-40,175) to (10,225) is 70.71, (10,225) to (60,175) is 70.71!
-      // And from (60, 175) to (160, 275) is length 141.42; (60,175) to (110,225) is 70.71; so a Parallelogram of legs (100, 70.71) fits right under Small A:
-      // P = (10, 225), (60, 175)? No, P = (10, 225), (60, 275), (160, 275), (110, 225)!!
-      // CHECK P edges: (10,225)->(60,275)=70.71, (60,275)->(160,275)=100, (160,275)->(110,225)=70.71, (110,225)->(10,225)=100!! EXACT PARALLELOGRAM!!
-      // And it shares (10,225)-(110,225)? Wait: Small A has (60,175)-(110,225) which is inside Big B? No, Big B is (60,175)-(260,175)-(160,275), so (60,175)-(110,225) is the LEFT EDGE of Big B!!
-      // Small A = (60,175), (110,225), (10,225)? No, Small A is ABOVE (10,225)-(110,225) -> wait: Small A = (60, 175), (-40, 175), (10, 225) touches (60,175)-(10,225), AND P = (10,225)-(60,175)-(110,225)-(60,275)? No, (10,225)->(60,175) is 70.71, (60,175)->(160,175) is 100 (overlaps Big B).
-      // Instead: P = (10, 225), (110, 225), (160, 275), (60, 275) — then its top-right corner (110, 225) is ON Big B's left edge, and its right edge (110,225)->(160,275) IS Big B's left edge!
-      // And its left-top edge (10,225)->(110,225) is horizontal length 100! Wait: above (10,225)-(110,225) is a triangle (10,225), (60,175), (110,225) — WHICH IS AN EXACT SMALL TRIANGLE (70.71, 70.71, 100) AND DOES NOT OVERLAP BIG B!!
-      // CHECK THAT: Big B is x>=60..260, left edge goes from (60,175) to (160,275) (i.e. x - 60 = y - 175).
-      // Small A = (10, 225), (60, 175), (110, 225) -> Wait: (110, 225) has x-60=50, y-175=50 (ON Big B's left edge)! So Small A's right edge (60,175)-(110,225) sits flush on Big B's upper-left edge!
-      // Wait: then P = (10,225), (110,225), (160,275), (60,275) sits flush below Small A AND flush on Big B's lower-left edge (110,225)-(160,275)!
-      // Together Big B + Small A + P form a sleek flat-bottom boat hull from (10,225) to (60,275) to (160,275) to (260,175)!!
-      // Wait: where do Square and Small B go? Put Square on the right deck or as a cabin: (160, 175) is top-center of Big B, wait: Square edge is 70.71, so put Square rotated 45° or straight:
-      // Straight Square of edge 70.71 sitting on deck y=175: (210, 175-70.71) or put Square rotated 45° as cabin/stern? Better: Square sits on deck? No, Big A + Medium + Square + Small B can form the sails!
-      // Wait: Small B = (260, 175), (310, 175)? No, put Small B at the right stern: (260, 175), (310, 225), (210, 225) — wait (210,225) is on Big B's right edge (160,275)-(260,175)! Let's check: (260,175)->(210,225) is 70.71, (210,225)->(310,225) is 100, (310,225)->(260,175) is 70.71!
-      // And Square (diag 100) sits right on top of the deck as the boat cabin or stern flag, e.g. (165, 175-70.71) = straight square? Wait: straight square has horizontal bottom edge of length 70.71! (165, 175), (235.71, 175), (235.71, 104.29), (165, 104.29)!
-      // And Medium Triangle sits on left mast, Big A sits on center mast!
-      [[155, 10], [155, 151.42], [13.58, 151.42]], // 0: 大三角 A (主帆)
-      [[60, 175], [260, 175], [160, 275]], // 1: 大三角 B (船底核心)
-      [[162, 65], [262, 165], [162, 165]], // 2: 中三角 (右副帆)
-      [[10, 225], [60, 175], [110, 225]], // 3: 小三角 A (左船头)
-      [[260, 175], [310, 225], [210, 225]], // 4: 小三角 B (右船尾)
-      [[235, 104.29], [305.71, 104.29], [305.71, 175], [235, 175]], // 5: 正方形 (船舱? 放在 262 处或主帆下: [90,104.29].. 不, 放 [162, 165] 会重叠中三角; 放 [60, 104.29]? 会重叠主帆; 放甲板右端 [265, 104.29] 会太靠右? 稍微调整主帆向左移10px: 主帆放 [150, 10], 船舱正方形放 [162, 175-70.71]? 对，中三角放船舱上面，或把中三角放左帆，正方形放右甲板！)
-      // Wait: Big A = [150, 15] -> [150, 156.42] -> [8.58, 156.42] (y<=156.42)
-      // Medium = [156, 56.42] -> [256, 156.42] -> [156, 156.42] (x<=256, y<=156.42)
-      // Put Square on deck RIGHT of Medium? Or put Medium ABOVE Square?
-      // If Square is at [160, 104.29]..[230.71, 175], and Medium sits at [155, 4.29]..[255, 104.29]!
-      [[10, 225], [110, 225], [160, 275], [60, 275]], // 6: 平行四边形 (左船身)
+      [[168, 34], [168, 175.42], [26.58, 175.42]], // 0: 大三角 A (左主帆)
+      [[70, 180], [270, 180], [170, 280]], // 1: 大三角 B (船身核心)
+      [[174, 75.42], [274, 175.42], [174, 175.42]], // 2: 中三角 (右副帆)
+      [[20, 230], [70, 180], [120, 230]], // 3: 小三角 A (左船头)
+      [[220, 230], [270, 280], [170, 280]], // 4: 小三角 B (右船底)
+      [[270, 180], [320, 230], [270, 280], [220, 230]], // 5: 正方形 (右船尾)
+      [[20, 230], [120, 230], [170, 280], [70, 280]], // 6: 平行四边形 (左船底)
     ],
   },
 ];
-
-// 修正“风帆小船”第 5 块正方形与第 2 块中三角的位置，确保绝不重叠：
-PUZZLES[3].pieces[0] = [[152, 15], [152, 156.42], [10.58, 156.42]];
-PUZZLES[3].pieces[2] = [[160, 4.29], [260, 104.29], [160, 104.29]];
-PUZZLES[3].pieces[5] = [[160, 104.29], [230.71, 104.29], [230.71, 175], [160, 175]];
 
 const MODE_LABELS = ['7 块板大点名', '创意拼图演示'] as const;
 
