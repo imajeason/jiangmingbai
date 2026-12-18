@@ -27,6 +27,11 @@ import RectSquareAreaLab from './RectSquareAreaLab';
 import SameDenomFractionLab from './SameDenomFractionLab';
 import TriangleInequalityLab from './TriangleInequalityLab';
 import TriangleAngleSumLab from './TriangleAngleSumLab';
+import ProtractorLab from './ProtractorLab';
+import AxialSymmetryLab from './AxialSymmetryLab';
+import DecimalPointShiftLab from './DecimalPointShiftLab';
+import EquivalentFractionsLab from './EquivalentFractionsLab';
+import TrapezoidAreaLab from './TrapezoidAreaLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -216,6 +221,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <TriangleInequalityLab />;
     case 'triangle-angle-sum':
       return <TriangleAngleSumLab />;
+    case 'angle-measurement-protractor':
+      return <ProtractorLab />;
+    case 'axial-symmetry-folding':
+      return <AxialSymmetryLab />;
+    case 'decimal-point-shift':
+      return <DecimalPointShiftLab />;
+    case 'equivalent-fractions-property':
+      return <EquivalentFractionsLab />;
+    case 'trapezoid-area-derivation':
+      return <TrapezoidAreaLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

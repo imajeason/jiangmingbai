@@ -189,6 +189,12 @@ MANUAL_MAP = {
     'same-denominator-fractions': [('cnm_p080', '同分母分数的加减法')],
     'triangle-inequality': [('cnm_p123', '三角形的三边关系')],
     'triangle-angle-sum': [('cnm_p124', '三角形的内角和')],
+    # --- 2026-12 本地模型协作第 3 批：5 个四/五年级核心课标知识点 ---
+    'angle-measurement-protractor': [('cnm_p100', '角的度量')],
+    'axial-symmetry-folding': [('cnm_p127', '轴对称')],
+    'decimal-point-shift': [('cnm_p120', '小数点移动引起的大小变化')],
+    'equivalent-fractions-property': [('cnm_p167', '分数的基本性质')],
+    'trapezoid-area-derivation': [('cnm_p149', '梯形的面积')],
 }
 
 # 自动匹配阈值

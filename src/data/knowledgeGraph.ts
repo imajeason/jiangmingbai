@@ -89,6 +89,9 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'rectangle-square-area',
       'perimeter-vs-area',
       'acute-right-obtuse-angles',
+      'angle-measurement-protractor',
+      'axial-symmetry-folding',
+      'trapezoid-area-derivation',
       'triangle-inequality',
       'triangle-angle-sum',
       'irregular-perimeter-translation',
@@ -223,7 +226,9 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'recognizing-rmb',
       'fractions-basics',
       'same-denominator-fractions',
+      'equivalent-fractions-property',
       'recognizing-decimals',
+      'decimal-point-shift',
       'proportional-distribution-sharing',
       'algebraic-equations-basics',
       'work-rate-problem',
@@ -468,5 +473,14 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'recognizing-2d-shapes', to: 'triangle-inequality', label: '平面三角形认识到三边之和大于第三边' },
   { from: 'triangle-inequality', to: 'triangle-angle-sum', label: '三角形围成条件到内角和恒等于180°' },
   { from: 'triangle-angle-sum', to: 'boomerang-arrowhead-angle', label: '三角形内角和180°拓展到凹四边形飞镖角' },
+
+  // 四五年级课标核心（角的度量、轴对称、小数点移动、分数基本性质、梯形面积）
+  { from: 'acute-right-obtuse-angles', to: 'angle-measurement-protractor', label: '锐角直角钝角分类到量角器精准度量' },
+  { from: 'angle-measurement-protractor', to: 'triangle-angle-sum', label: '量角器测量度数到三角形内角和180°' },
+  { from: 'recognizing-2d-shapes', to: 'axial-symmetry-folding', label: '平面图形特征到轴对称对折重合' },
+  { from: 'recognizing-decimals', to: 'decimal-point-shift', label: '小数初步认识到小数点左右移动缩放规律' },
+  { from: 'same-denominator-fractions', to: 'equivalent-fractions-property', label: '同分母切块到分数基本性质约分通分' },
+  { from: 'triangle-area-parallelogram', to: 'trapezoid-area-derivation', label: '平行四边形面积到双拼梯形面积公式' },
+  { from: 'trapezoid-area-derivation', to: 'butterfly-model-geometry', label: '梯形面积基础到梯形对角线蝴蝶模型' },
 ];
 
