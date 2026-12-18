@@ -78,8 +78,33 @@ export function parseMarkdown(content: string): string {
  */
 export function renderFormula(formula: string, displayMode: boolean = false): string {
   if (!formula) return '';
+  const trimmed = formula.trim();
   try {
-    const tex = formula.trim().startsWith('\\displaystyle') ? formula : `\\displaystyle ${formula}`;
+    // 若包含 $ 或 $$ 定界符（如 $$...$$ 或中英文与 $...$ 混排），逐段用 KaTeX 渲染公式，保留普通文本
+    if (trimmed.includes('$')) {
+      const renderTex = (tex: string, isDisplay: boolean) => {
+        const clean = tex.trim();
+        const wrapped = clean.startsWith('\\displaystyle') ? clean : `\\displaystyle ${clean}`;
+        return katex.renderToString(wrapped, {
+          displayMode: isDisplay,
+          throwOnError: false,
+          strict: 'ignore',
+        });
+      };
+
+      // 整串被 $$...$$ 包裹的纯公式
+      const fullBlock = trimmed.match(/^\$\$([\s\S]+?)\$\$$/);
+      if (fullBlock && !fullBlock[1].includes('$')) {
+        return renderTex(fullBlock[1], displayMode);
+      }
+
+      // 混合文本 + $$...$$ / $...$
+      let html = trimmed.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => renderTex(tex, false));
+      html = html.replace(/\$([^$\n]+?)\$/g, (_, tex) => renderTex(tex, false));
+      return html;
+    }
+
+    const tex = trimmed.startsWith('\\displaystyle') ? trimmed : `\\displaystyle ${trimmed}`;
     return katex.renderToString(tex, {
       displayMode,
       throwOnError: false,

@@ -9,7 +9,7 @@ subject: math
 difficulty: 2
 durationMinutes: 4
 summary: "异分母分数加减法是五年级下册第六单元的重难点。孩子最常见的错误是把分子和分母分别相加减（如 $\\frac{1}{2}+\\frac{1}{3}=\\frac{2}{5}$）。根本原因是没有理解“分母不同＝每份大小不同，不能直接加”。通过切饼动画直观演示：把一块饼切成 2 等份和 3 等份，每一份大小不一样，没法直接数“几块”。必须先通分——找两个分母的最小公倍数做新分母，把分数统一切成同样大小的小块，再按同分母分数加减法计算，最后约成最简分数。"
-coreFormula: "$\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{a \\times (d \\div L)}{L} \\pm \\frac{c \\times (b \\div L)}{L}$（其中 $L$ 为 $b$ 和 $d$ 的最小公倍数），计算结果能约分时要化成最简分数。"
+coreFormula: "$\\frac{a}{b} \\pm \\frac{c}{d} = \\frac{a \\times (L \\div b)}{L} \\pm \\frac{c \\times (L \\div d)}{L}$（其中 $L$ 为 $b$ 和 $d$ 的最小公倍数），计算结果能约分时要化成最简分数。"
 tags:
   - 异分母分数加减法
   - 通分
