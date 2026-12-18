@@ -546,5 +546,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'tens-and-ones', to: 'numbers-within-1000', label: '百以内满十进一拓展到1000以内数的认识' },
   { from: 'numbers-within-1000', to: 'comparing-numbers-10000', label: '千以内数位概念到万以内先比位数再逐位比较' },
   { from: 'recognizing-2d-shapes', to: 'classification-and-sorting', label: '平面图形识别到按不同标准分类与整理' },
+
+  // 二年级下册课标核心第三批（时分秒进率、万以内组成、加减互逆关系、乘除数量关系、几百几十口算加法）
+  { from: 'clock-reading', to: 'time-units-hms', label: '认钟面到1时=60分与1分=60秒进率' },
+  { from: 'numbers-within-1000', to: 'composition-of-10000', label: '千以内数到万以内数的组成与0占位' },
+  { from: 'addition-subtraction-meaning', to: 'addition-subtraction-relations', label: '加减法意义到一图三式互逆关系与验算' },
+  { from: 'quotient-by-multiplication-table', to: 'multiplication-division-relations', label: '口诀求商到每份数×份数=总数知二求一' },
+  { from: 'composition-of-10000', to: 'hundreds-tens-addition', label: '数的组成到几百几十口算加法与十位进位' },
 ];
 

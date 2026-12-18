@@ -62,6 +62,11 @@ import QuotientFromTableLab from './QuotientFromTableLab';
 import Numbers1000Lab from './Numbers1000Lab';
 import CompareNumbers10000Lab from './CompareNumbers10000Lab';
 import ClassificationSortingLab from './ClassificationSortingLab';
+import TimeUnitsHMSLab from './TimeUnitsHMSLab';
+import NumberComposition10000Lab from './NumberComposition10000Lab';
+import AddSubRelationsLab from './AddSubRelationsLab';
+import MulDivRelationsLab from './MulDivRelationsLab';
+import HundredsTensAddLab from './HundredsTensAddLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -321,6 +326,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CompareNumbers10000Lab />;
     case 'classification-and-sorting':
       return <ClassificationSortingLab />;
+    case 'time-units-hms':
+      return <TimeUnitsHMSLab />;
+    case 'composition-of-10000':
+      return <NumberComposition10000Lab />;
+    case 'addition-subtraction-relations':
+      return <AddSubRelationsLab />;
+    case 'multiplication-division-relations':
+      return <MulDivRelationsLab />;
+    case 'hundreds-tens-addition':
+      return <HundredsTensAddLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
