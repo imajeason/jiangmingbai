@@ -539,5 +539,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'addition-subtraction-meaning', to: 'meaning-of-multiplication', label: '同数连加到乘法的初步认识' },
   { from: 'meaning-of-multiplication', to: 'multiply-add-subtract', label: '表内乘法到乘加乘减与运算顺序' },
   { from: 'meaning-of-division', to: 'division-with-remainder', label: '表内平均分到有余数的除法（余数<除数）' },
+
+  // 二年级上/下册课标核心第二批（7~9口诀、口诀求商、1000以内数、万以内比大小、分类与整理）
+  { from: 'meaning-of-multiplication', to: 'multiplication-table-7-to-9', label: '乘法初步认识到7~9口诀拆格子与减法魔法' },
+  { from: 'meaning-of-division', to: 'quotient-by-multiplication-table', label: '除法意义到想乘法口诀求商' },
+  { from: 'tens-and-ones', to: 'numbers-within-1000', label: '百以内满十进一拓展到1000以内数的认识' },
+  { from: 'numbers-within-1000', to: 'comparing-numbers-10000', label: '千以内数位概念到万以内先比位数再逐位比较' },
+  { from: 'recognizing-2d-shapes', to: 'classification-and-sorting', label: '平面图形识别到按不同标准分类与整理' },
 ];
 
