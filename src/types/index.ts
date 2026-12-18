@@ -18,7 +18,7 @@ export interface SubjectInfo {
 }
 
 export interface ParentGuideStep {
-  stepNumber: number;
+  stepNumber?: number;
   question: string;
   guide: string;
 }

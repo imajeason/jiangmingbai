@@ -131,6 +131,20 @@ export default function ClockReadingLab() {
   const lastAngleRef = useRef<number | null>(null);
   const accumulatedAngleRef = useRef<number>(0);
 
+  // 齿轮联动演示：分针走一整圈，时针只走一大格（1:12 传动）
+  const gearDemoRef = useRef<{ startMin: number; startHourAngle: number } | null>(null);
+  const [gearDemoProgress, setGearDemoProgress] = useState<number | null>(null);
+  const stopGearDemo = () => {
+    setGearDemoProgress(null);
+    gearDemoRef.current = null;
+  };
+  const startGearDemo = () => {
+    setIsAutoPlaying(false);
+    const baseMin = ((totalMinutes % 720) + 720) % 720;
+    gearDemoRef.current = { startMin: baseMin, startHourAngle: hourHandAngle };
+    setGearDemoProgress(0);
+  };
+
   // 自动走针计时器
   useEffect(() => {
     let timer: number;
@@ -149,17 +163,36 @@ export default function ClockReadingLab() {
   const minutes = normalizedMinutes % 60;
 
   // 保持时针与分针角度平滑连续（跨越 12 点时绝不逆时针倒退）
+  // 注意：齿轮联动演示期间由演示 effect 直接驱动角度，跳过此同步避免互相覆盖
   useEffect(() => {
+    if (gearDemoProgress !== null) return;
     const targetHourMod = (normalizedMinutes / 60) * 30;
     const targetMinMod = (normalizedMinutes % 60) * 6;
 
     setHourHandAngle((prev) => getNextContinuousAngle(prev, targetHourMod));
     setMinuteHandAngle((prev) => getNextContinuousAngle(prev, targetMinMod));
-  }, [normalizedMinutes]);
+  }, [normalizedMinutes, gearDemoProgress]);
 
   // 当前时针所在的“小时房间” (1 ~ 12)
   const currentRoom = rawHours === 0 ? 12 : rawHours;
   const nextRoom = (rawHours + 1) % 12 === 0 ? 12 : (rawHours + 1) % 12;
+
+  // 齿轮联动演示驱动：分针转一整圈（60 分钟），时针同步前进 30°（1:12 传动）
+  useEffect(() => {
+    if (gearDemoProgress === null || !gearDemoRef.current) return;
+    if (gearDemoProgress >= 100) {
+      stopGearDemo();
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      const next = Math.min(100, gearDemoProgress + 2);
+      setGearDemoProgress(next);
+      const { startMin, startHourAngle } = gearDemoRef.current!;
+      setTotalMinutes((startMin + (next / 100) * 60) % 720);
+      setHourHandAngle(startHourAngle + (next / 100) * 30);
+    }, 40);
+    return () => clearTimeout(timer);
+  }, [gearDemoProgress]);
 
   // 易错区间：分钟在 45~59 之间（接近下一个小时）
   const isTricky = minutes >= 45;
@@ -191,6 +224,7 @@ export default function ClockReadingLab() {
     const deg = getPointerAngle(e);
     if (deg === null) return;
     setIsAutoPlaying(false);
+    stopGearDemo();
     setIsDragging(true);
     lastAngleRef.current = deg;
     accumulatedAngleRef.current = 0;
@@ -245,9 +279,22 @@ export default function ClockReadingLab() {
   const handleNextQuiz = () => {
     setQuizSelected(null);
     setQuizAnswered(false);
+    stopGearDemo();
     const next = (quizIdx + 1) % QUIZ_BANK.length;
     setQuizIdx(next);
     setTotalMinutes(QUIZ_BANK[next].minutesTotal);
+  };
+
+  // 切换标签页时退出齿轮联动演示，避免演示 effect 与手动设置互相覆盖
+  const handleSwitchTab = (tab: 'explore' | 'quiz') => {
+    setActiveTab(tab);
+    setIsAutoPlaying(false);
+    stopGearDemo();
+    if (tab === 'quiz') {
+      setTotalMinutes(QUIZ_BANK[quizIdx].minutesTotal);
+      setQuizSelected(null);
+      setQuizAnswered(false);
+    }
   };
 
   return (
@@ -261,19 +308,13 @@ export default function ClockReadingLab() {
         <div className={styles.labControls}>
           <button
             className={`${styles.controlBtn} ${activeTab === 'explore' ? styles.controlBtnActive : ''}`}
-            onClick={() => setActiveTab('explore')}
+            onClick={() => handleSwitchTab('explore')}
           >
             🧭 自由拨钟探索
           </button>
           <button
             className={`${styles.controlBtn} ${activeTab === 'quiz' ? styles.controlBtnActive : ''}`}
-            onClick={() => {
-              setActiveTab('quiz');
-              setIsAutoPlaying(false);
-              setTotalMinutes(curQuiz.minutesTotal);
-              setQuizSelected(null);
-              setQuizAnswered(false);
-            }}
+            onClick={() => handleSwitchTab('quiz')}
           >
             🎯 考场易错闯关
           </button>
@@ -285,6 +326,16 @@ export default function ClockReadingLab() {
           >
             {isAutoPlaying ? <Pause size={14} /> : <Play size={14} />}
             <span>{isAutoPlaying ? '暂停' : '连续走针'}</span>
+          </button>
+
+          <button
+            className={`${styles.controlBtn} ${gearDemoProgress !== null ? styles.controlBtnActive : ''}`}
+            onClick={startGearDemo}
+            disabled={gearDemoProgress !== null}
+            title="看分针跑完一整圈，时针只挪一大格"
+          >
+            <Compass size={14} />
+            <span>{gearDemoProgress !== null ? `齿轮联动中 ${gearDemoProgress}%` : '齿轮联动演示'}</span>
           </button>
         </div>
       </div>
@@ -382,10 +433,14 @@ export default function ClockReadingLab() {
 
             {/* 3. 中心的机械咬合齿轮动画（装饰，体现 1:12 齿轮联动机制） */}
             <g opacity="0.35">
-              {/* 大时针齿轮 */}
-              <circle cx="-15" cy="15" r="32" fill="none" stroke="url(#gearGrad)" strokeWidth="6" strokeDasharray="6 4" />
-              {/* 小分针快速齿轮 */}
-              <circle cx="18" cy="-18" r="16" fill="none" stroke="url(#gearGrad)" strokeWidth="4" strokeDasharray="4 3" />
+              {/* 大时针齿轮：随时针角度转动 */}
+              <g transform={`rotate(${hourHandAngle})`}>
+                <circle cx="-15" cy="15" r="32" fill="none" stroke="url(#gearGrad)" strokeWidth="6" strokeDasharray="6 4" />
+              </g>
+              {/* 小分针快速齿轮：随分针角度转动（12 倍速） */}
+              <g transform={`rotate(${minuteHandAngle})`}>
+                <circle cx="18" cy="-18" r="16" fill="none" stroke="url(#gearGrad)" strokeWidth="4" strokeDasharray="4 3" />
+              </g>
             </g>
 
             {/* 4. 60 个外圈刻度线 */}
@@ -561,7 +616,7 @@ export default function ClockReadingLab() {
                   🏠 【{currentRoom} 点的房间】
                 </text>
 
-                <text x="0" y="44" fontSize="11" fill="#475569" width="210">
+                <text x="0" y="44" fontSize="11" fill="#475569">
                   {isTricky
                     ? `时针虽逼近 ${nextRoom}，但未迈过红线门槛！`
                     : `时针稳稳走在 ${currentRoom} 到 ${nextRoom} 的路上。`}
@@ -585,6 +640,7 @@ export default function ClockReadingLab() {
                       cursor="pointer"
                       onClick={() => {
                         setIsAutoPlaying(false);
+                        stopGearDemo();
                         setTotalMinutes(p.minutesTotal);
                       }}
                     >
@@ -734,6 +790,7 @@ export default function ClockReadingLab() {
             value={totalMinutes}
             onChange={(e) => {
               setIsAutoPlaying(false);
+              stopGearDemo();
               setTotalMinutes(Number(e.target.value));
             }}
             className={styles.sliderInput}
@@ -745,6 +802,7 @@ export default function ClockReadingLab() {
           <button
             onClick={() => {
               setIsAutoPlaying(false);
+              stopGearDemo();
               setTotalMinutes(475); // 复位到 7:55
             }}
             style={{

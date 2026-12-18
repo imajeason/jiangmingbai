@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Compass, RotateCw, RotateCcw, RefreshCw, Sun, Moon, Sparkles, HelpCircle, CheckCircle2, Award, FileText } from 'lucide-react';
+import { Compass, RotateCw, RotateCcw, RefreshCw, Sparkles, FileText } from 'lucide-react';
 import styles from '@/styles/animations.module.css';
 import CompassStoryFilm from './CompassStoryFilm';
 
@@ -162,11 +162,18 @@ export default function CompassDirectionsLab() {
 
   // 答题处理
   const currentQuiz = QUIZ_LIST[quizIdx];
+
+  // 进入闯关页签时，把操场小人摆到当前题目的朝向（联动演示）
+  const handleSwitchToQuiz = () => {
+    setActiveTab('quiz');
+    setFacing(currentQuiz.facing);
+  };
+
+  // 答题后把小人转到题目朝向，让孩子对照罗盘验证答案
   const handleAnswerQuiz = (dir: Direction) => {
     if (isAnswered) return;
     setSelectedAnswer(dir);
     setIsAnswered(true);
-    // 联动让操场小人转到对应题意朝向
     setFacing(currentQuiz.facing);
   };
 
@@ -207,10 +214,7 @@ export default function CompassDirectionsLab() {
           </button>
           <button
             className={`${styles.controlBtn} ${activeTab === 'quiz' ? styles.controlBtnActive : ''}`}
-            onClick={() => {
-              setActiveTab('quiz');
-              setFacing(currentQuiz.facing);
-            }}
+            onClick={handleSwitchToQuiz}
           >
             🎯 考场实战闯关
           </button>
@@ -548,7 +552,7 @@ export default function CompassDirectionsLab() {
                   第 {quizIdx + 1} / {QUIZ_LIST.length} 题 · 二年级期中真题
                 </span>
                 <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                  观察左侧或下方人物朝向联动
+                  题目场景：小明{currentQuiz.facing === 'east' ? '面朝东' : currentQuiz.facing === 'south' ? '面朝南' : currentQuiz.facing === 'west' ? '面朝西' : '面朝北'}
                 </span>
               </div>
 

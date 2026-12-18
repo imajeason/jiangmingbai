@@ -30,7 +30,14 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     borderColor: '#bae6fd',
     description: '从十进制与加减数感启蒙，迈向分解质因数、模运算周期、整除密码与裂项对消高阶巧算。',
     slugs: [
+      'recognizing-numbers-11-20',
+      'tens-and-ones',
       'ten-frame-addition-subtraction',
+      'nine-plus-carry',
+      'carry-plus-eight-seven-six',
+      'teen-minus-nine',
+      'teen-minus-eight-seven-six',
+      'understanding-multiples',
       'multiplication-array',
       'addition-multiplication-principles',
       'periodic-patterns',
@@ -71,7 +78,9 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     slugs: [
       'front-back-left-right',
       'compass-directions',
+      'line-ray-segment',
       'hidden-cubes-counting',
+      'area-and-area-units',
       'perimeter-vs-area',
       'irregular-perimeter-translation',
       'pick-theorem-lattice',
@@ -202,7 +211,9 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     borderColor: '#fbcfe8',
     description: '从分数直观切分、天平方程等式性质，进阶单位“1”工程合作、牛吃草动态追及、十字交叉浓度、经济利润打折与浮力物理实验。',
     slugs: [
+      'recognizing-rmb',
       'fractions-basics',
+      'recognizing-decimals',
       'proportional-distribution-sharing',
       'algebraic-equations-basics',
       'work-rate-problem',
@@ -415,5 +426,20 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'counting-segments-handshakes', to: 'birthday-paradox-probability', label: '握手两两配对组合爆发到23人撞生日破半' },
   { from: 'divisibility-rules-math', to: 'kaprekar-constant-6174', label: '9的整除特征与位值原理到6174数字黑洞' },
   { from: 'euler-formula-polyhedron', to: 'mobius-strip-topology', label: '立体拓扑不变量到单侧单边莫比乌斯带' },
+
+  // 课标基础主线（一~三年级数感、进退位、人民币、倍、面积单位、小数与线）
+  { from: 'recognizing-numbers-11-20', to: 'tens-and-ones', label: '捆十计数到十位个位位值制' },
+  { from: 'tens-and-ones', to: 'ten-frame-addition-subtraction', label: '十进制位值到十格阵凑十破十' },
+  { from: 'ten-frame-addition-subtraction', to: 'nine-plus-carry', label: '十格阵整盒思维到9加几借1凑十' },
+  { from: 'nine-plus-carry', to: 'carry-plus-eight-seven-six', label: '借1凑十迁移到8、7、6加几' },
+  { from: 'nine-plus-carry', to: 'teen-minus-nine', label: '20以内进位加逆运算到十几减9破十法' },
+  { from: 'teen-minus-nine', to: 'teen-minus-eight-seven-six', label: '破十法迁移到十几减8、7、6' },
+  { from: 'tens-and-ones', to: 'recognizing-rmb', label: '十进制换算到元角分人民币兑换' },
+  { from: 'multiplication-array', to: 'understanding-multiples', label: '几个几乘法点阵到倍的比率关系' },
+  { from: 'understanding-multiples', to: 'sum-difference-multiple', label: '倍的认识到和差倍线段图模型' },
+  { from: 'line-ray-segment', to: 'counting-segments-handshakes', label: '线段端点定义到数线段握手模型' },
+  { from: 'area-and-area-units', to: 'perimeter-vs-area', label: '面积单位铺格到周长与面积辨析' },
+  { from: 'fractions-basics', to: 'recognizing-decimals', label: '十分之几分数意义到小数初步认识' },
+  { from: 'recognizing-decimals', to: 'repeating-decimal-to-fraction', label: '有限小数认识到无限循环小数化分数' },
 ];
 

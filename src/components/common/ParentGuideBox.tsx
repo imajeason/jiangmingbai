@@ -45,9 +45,9 @@ export default function ParentGuideBox({ topic }: ParentGuideBoxProps) {
           <span>提问三步法（引导孩子自己说出答案）</span>
         </div>
         <div className={styles.stepsGrid}>
-          {parentGuide.steps.map((step) => (
-            <div key={step.stepNumber} className={styles.stepCard}>
-              <div className={styles.stepNum}>{step.stepNumber}</div>
+          {parentGuide.steps.map((step, index) => (
+            <div key={step.stepNumber ?? index} className={styles.stepCard}>
+              <div className={styles.stepNum}>{step.stepNumber ?? index + 1}</div>
               <div className={styles.stepContent}>
                 <div className={styles.stepQuestion}>{step.question}</div>
                 <div className={styles.stepGuide}>👉 辅导提示：{step.guide}</div>

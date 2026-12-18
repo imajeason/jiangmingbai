@@ -88,6 +88,302 @@ export default function TopicCard({ topic }: TopicCardProps) {
           </svg>
         )}
 
+        {topic.animationType === 'nine-plus-carry' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 9加几微缩图：十格阵满盒 + 借1箭头 */}
+            <rect x="14" y="30" width="76" height="38" fill="#f8fafc" stroke="#3b82f6" strokeWidth="1.5" rx="3" />
+            <line x1="14" y1="49" x2="90" y2="49" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="29" y1="30" x2="29" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="44" y1="30" x2="44" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="59" y1="30" x2="59" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="74" y1="30" x2="74" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            {/* 满盒 10 颗：9 蓝 + 1 黄（借入） */}
+            <circle cx="21.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="36.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="51.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="66.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="81.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="21.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="36.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="51.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="66.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="81.5" cy="58.5" r="4.5" fill="#f59e0b" />
+            {/* 借 1 箭头 */}
+            <path d="M 128 42 Q 112 26 96 40" fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="96,40 101,36 102,42" fill="#f59e0b" />
+            {/* 散装剩余 */}
+            <circle cx="122" cy="58" r="4.5" fill="#f59e0b" />
+            <circle cx="136" cy="58" r="4.5" fill="#f59e0b" />
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">9加几：借1凑十</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b45309" fontWeight="700">9+4=10+3=13</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'carry-plus-eight-seven-six' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 8、7、6加几微缩图：十格阵满盒 + 拆2箭头 */}
+            <rect x="14" y="30" width="76" height="38" fill="#f8fafc" stroke="#3b82f6" strokeWidth="1.5" rx="3" />
+            <line x1="14" y1="49" x2="90" y2="49" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="29" y1="30" x2="29" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="44" y1="30" x2="44" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="59" y1="30" x2="59" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="74" y1="30" x2="74" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            {/* 满盒 10 颗：8 蓝 + 2 黄（拆入） */}
+            <circle cx="21.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="36.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="51.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="66.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="81.5" cy="39.5" r="4.5" fill="#3b82f6" />
+            <circle cx="21.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="36.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="51.5" cy="58.5" r="4.5" fill="#3b82f6" />
+            <circle cx="66.5" cy="58.5" r="4.5" fill="#f59e0b" />
+            <circle cx="81.5" cy="58.5" r="4.5" fill="#f59e0b" />
+            {/* 拆 2 箭头 */}
+            <path d="M 128 42 Q 112 26 96 40" fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="96,40 101,36 102,42" fill="#f59e0b" />
+            {/* 散装剩余 */}
+            <circle cx="122" cy="58" r="4.5" fill="#f59e0b" />
+            <circle cx="136" cy="58" r="4.5" fill="#f59e0b" />
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">8、7、6加几：拆几凑十</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b45309" fontWeight="700">8+5=10+3=13</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'teen-minus-nine' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 十几减9微缩图：十格阵破十 + 拿走9颗 */}
+            <rect x="14" y="30" width="76" height="38" fill="#f8fafc" stroke="#3b82f6" strokeWidth="1.5" rx="3" />
+            <line x1="14" y1="49" x2="90" y2="49" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="29" y1="30" x2="29" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="44" y1="30" x2="44" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="59" y1="30" x2="59" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="74" y1="30" x2="74" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            {/* 前 9 格被拿走（红叉），剩 1 颗绿珠 */}
+            <circle cx="21.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="36.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="51.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="66.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="81.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="21.5" cy="58.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="36.5" cy="58.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="51.5" cy="58.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="66.5" cy="58.5" r="4.5" fill="#22c55e" />
+            {/* 散装 3 颗 */}
+            <circle cx="112" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="126" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="140" cy="49" r="4.5" fill="#f59e0b" />
+            {/* 破十箭头 */}
+            <path d="M 100 30 Q 92 20 84 30" fill="none" stroke="#ef4444" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="84,30 89,26 90,32" fill="#ef4444" />
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">十几减9：破十法</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b91c1c" fontWeight="700">13−9=1+3=4</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'teen-minus-eight-seven-six' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 十几减8、7、6微缩图：破十拿走8颗剩2颗 */}
+            <rect x="14" y="30" width="76" height="38" fill="#f8fafc" stroke="#3b82f6" strokeWidth="1.5" rx="3" />
+            <line x1="14" y1="49" x2="90" y2="49" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="29" y1="30" x2="29" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="44" y1="30" x2="44" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="59" y1="30" x2="59" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            <line x1="74" y1="30" x2="74" y2="68" stroke="#bfdbfe" strokeWidth="1" />
+            {/* 前 8 格被拿走（灰），剩 2 颗绿珠 */}
+            <circle cx="21.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="36.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="51.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="66.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="81.5" cy="39.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="21.5" cy="58.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="36.5" cy="58.5" r="4.5" fill="#cbd5e1" />
+            <circle cx="51.5" cy="58.5" r="4.5" fill="#22c55e" />
+            <circle cx="66.5" cy="58.5" r="4.5" fill="#22c55e" />
+            {/* 散装 5 颗 */}
+            <circle cx="108" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="120" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="132" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="144" cy="49" r="4.5" fill="#f59e0b" />
+            <circle cx="126" cy="64" r="4.5" fill="#f59e0b" />
+            {/* 破十箭头 */}
+            <path d="M 100 30 Q 92 20 84 30" fill="none" stroke="#ef4444" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="84,30 89,26 90,32" fill="#ef4444" />
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">十几减8、7、6：破十通用</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b91c1c" fontWeight="700">15−8=2+5=7</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'tens-and-ones' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 十位和个位微缩图：1捆 + 3根散装 → 数位表 1|3 */}
+            {/* 左：捆好的十 */}
+            <rect x="16" y="34" width="26" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+            <line x1="16" y1="46" x2="42" y2="46" stroke="#b45309" strokeWidth="2" />
+            <line x1="16" y1="62" x2="42" y2="62" stroke="#b45309" strokeWidth="2" />
+            <text x="29" y="57" textAnchor="middle" fontSize="8" fontWeight="900" fill="#1d4ed8">10</text>
+            {/* 散装 3 根 */}
+            <line x1="52" y1="36" x2="52" y2="72" stroke="#22c55e" strokeWidth="2.5" />
+            <line x1="60" y1="36" x2="60" y2="72" stroke="#22c55e" strokeWidth="2.5" />
+            <line x1="68" y1="36" x2="68" y2="72" stroke="#22c55e" strokeWidth="2.5" />
+            {/* 箭头 */}
+            <path d="M 78 54 Q 90 44 100 54" fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="100,54 95,50 94,56" fill="#f59e0b" />
+            {/* 右：数位表 */}
+            <rect x="106" y="34" width="22" height="40" rx="3" fill="#ffffff" stroke="#3b82f6" strokeWidth="1.5" />
+            <rect x="130" y="34" width="22" height="40" rx="3" fill="#ffffff" stroke="#22c55e" strokeWidth="1.5" />
+            <text x="117" y="46" textAnchor="middle" fontSize="7" fontWeight="800" fill="#2563eb">十位</text>
+            <text x="141" y="46" textAnchor="middle" fontSize="7" fontWeight="800" fill="#15803d">个位</text>
+            <text x="117" y="66" textAnchor="middle" fontSize="14" fontWeight="900" fill="#1d4ed8" fontFamily="var(--font-mono)">1</text>
+            <text x="141" y="66" textAnchor="middle" fontSize="14" fontWeight="900" fill="#15803d" fontFamily="var(--font-mono)">3</text>
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">十位和个位：捆一捆</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b45309" fontWeight="700">13 = 1个十 + 3个一</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'recognizing-numbers-11-20' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 11～20各数的认识微缩图：1捆+7根 → 写作17读作十七 */}
+            {/* 左：捆好的十 */}
+            <rect x="16" y="34" width="26" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+            <line x1="16" y1="46" x2="42" y2="46" stroke="#b45309" strokeWidth="2" />
+            <line x1="16" y1="62" x2="42" y2="62" stroke="#b45309" strokeWidth="2" />
+            <text x="29" y="57" textAnchor="middle" fontSize="8" fontWeight="900" fill="#1d4ed8">10</text>
+            {/* 散装 7 根 */}
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <line key={i} x1={52 + i * 7} y1="36" x2={52 + i * 7} y2="72" stroke="#22c55e" strokeWidth="2.5" />
+            ))}
+            {/* 箭头 */}
+            <path d="M 104 54 Q 114 44 122 54" fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="3 2" />
+            <polygon points="122,54 117,50 116,56" fill="#f59e0b" />
+            {/* 右：读写卡片 */}
+            <rect x="126" y="34" width="30" height="40" rx="4" fill="#ffffff" stroke="#3b82f6" strokeWidth="1.5" />
+            <text x="141" y="50" textAnchor="middle" fontSize="8" fontWeight="800" fill="#2563eb">写作</text>
+            <text x="141" y="68" textAnchor="middle" fontSize="15" fontWeight="900" fill="#1d4ed8" fontFamily="var(--font-mono)">17</text>
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">11～20各数的认识</text>
+            <text x="80" y="88" textAnchor="middle" fontSize="9" fill="#b45309" fontWeight="700">1捆+7根=17 读作十七</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'recognizing-rmb' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 认识人民币微缩图：50+20+10 凑 80 元，付 100 找 20 */}
+            {/* 三张纸币 */}
+            <rect x="14" y="30" width="34" height="20" rx="3" fill="#dcfce7" stroke="#16a34a" strokeWidth="1.5" />
+            <text x="31" y="44" textAnchor="middle" fontSize="10" fontWeight="900" fill="#15803d">50</text>
+            <rect x="54" y="30" width="34" height="20" rx="3" fill="#fef3c7" stroke="#d97706" strokeWidth="1.5" />
+            <text x="71" y="44" textAnchor="middle" fontSize="10" fontWeight="900" fill="#b45309">20</text>
+            <rect x="94" y="30" width="34" height="20" rx="3" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+            <text x="111" y="44" textAnchor="middle" fontSize="10" fontWeight="900" fill="#1d4ed8">10</text>
+            {/* 加号 */}
+            <text x="50" y="44" textAnchor="middle" fontSize="10" fontWeight="800" fill="#64748b">+</text>
+            <text x="90" y="44" textAnchor="middle" fontSize="10" fontWeight="800" fill="#64748b">+</text>
+            {/* 结果 */}
+            <text x="80" y="68" textAnchor="middle" fontSize="10" fontWeight="800" fill="#16a34a">50+20+10=80元</text>
+            <text x="80" y="82" textAnchor="middle" fontSize="9" fontWeight="700" fill="#b45309">付100元 找回20元</text>
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">认识人民币：凑钱找零</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'understanding-multiples' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 倍的认识微缩图：每2个一份圈3份，6是2的3倍 */}
+            {/* 第一行：1份量（蓝） */}
+            <circle cx="30" cy="32" r="8" fill="#3b82f6" />
+            <circle cx="50" cy="32" r="8" fill="#3b82f6" />
+            <text x="70" y="36" fontSize="9" fontWeight="700" fill="#2563eb">1份量</text>
+            {/* 下面3行：每行2个（橙），圈起来 */}
+            {[0, 1, 2].map((row) => (
+              <g key={row}>
+                <circle cx="30" cy={52 + row * 16} r="7" fill="#f97316" />
+                <circle cx="48" cy={52 + row * 16} r="7" fill="#f97316" />
+                <ellipse cx="39" cy={52 + row * 16} rx="16" ry="10" fill="none" stroke="#16a34a" strokeWidth="1.5" strokeDasharray="3 2" />
+              </g>
+            ))}
+            <text x="112" y="52" textAnchor="middle" fontSize="9" fontWeight="800" fill="#16a34a">3份</text>
+            <text x="112" y="66" textAnchor="middle" fontSize="9" fontWeight="800" fill="#ea580c">6是2的3倍</text>
+            <text x="80" y="18" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">倍的认识：几个几</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'area-and-area-units' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 面积和面积单位微缩图：铺方格数格子 */}
+            {/* 小长方形 3×2 格 */}
+            <rect x="14" y="30" width="42" height="28" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.5" />
+            {[1, 2].map((c) => (
+              <line key={`sc${c}`} x1={14 + c * 14} y1="30" x2={14 + c * 14} y2="58" stroke="#2563eb" strokeWidth="0.8" />
+            ))}
+            <line x1="14" y1="44" x2="56" y2="44" stroke="#2563eb" strokeWidth="0.8" />
+            <text x="35" y="70" textAnchor="middle" fontSize="8" fontWeight="800" fill="#2563eb">6格</text>
+            {/* 大长方形 5×3 格 */}
+            <rect x="76" y="26" width="70" height="42" fill="#fef3c7" stroke="#d97706" strokeWidth="1.5" />
+            {[1, 2, 3, 4].map((c) => (
+              <line key={`bc${c}`} x1={76 + c * 14} y1="26" x2={76 + c * 14} y2="68" stroke="#d97706" strokeWidth="0.8" />
+            ))}
+            {[1, 2].map((r) => (
+              <line key={`br${r}`} x1="76" y1={26 + r * 14} x2="146" y2={26 + r * 14} stroke="#d97706" strokeWidth="0.8" />
+            ))}
+            <text x="111" y="80" textAnchor="middle" fontSize="8" fontWeight="800" fill="#b45309">15格</text>
+            <text x="80" y="18" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">面积和面积单位</text>
+            <text x="80" y="92" textAnchor="middle" fontSize="8" fontWeight="700" fill="#16a34a">铺方格 数格子 比大小</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'recognizing-decimals' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 认识小数微缩图：长条分10份涂5份 = 0.5 */}
+            {/* 长条 10 格 */}
+            {Array.from({ length: 10 }).map((_, i) => (
+              <rect
+                key={i}
+                x={14 + i * 13}
+                y="30"
+                width="13"
+                height="20"
+                fill={i < 5 ? '#f97316' : '#f1f5f9'}
+                stroke={i < 5 ? '#c2410c' : '#94a3b8'}
+                strokeWidth="0.8"
+              />
+            ))}
+            <text x="79" y="62" textAnchor="middle" fontSize="9" fontWeight="700" fill="#ea580c">涂5份 = 0.5</text>
+            {/* 小数结构 */}
+            <text x="79" y="80" textAnchor="middle" fontSize="14" fontWeight="900" fill="#1d4ed8" fontFamily="var(--font-mono)">1.5</text>
+            <text x="52" y="80" textAnchor="middle" fontSize="7" fontWeight="700" fill="#2563eb">整数</text>
+            <text x="106" y="80" textAnchor="middle" fontSize="7" fontWeight="700" fill="#ea580c">小数</text>
+            <text x="80" y="20" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">认识小数：十分之几</text>
+          </svg>
+        )}
+
+        {topic.animationType === 'line-ray-segment' && (
+          <svg viewBox="0 0 160 100" width="130" height="80">
+            {/* 线段射线直线微缩图 */}
+            <defs>
+              <marker id="tcLrArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155" />
+              </marker>
+            </defs>
+            {/* 线段：2端点 */}
+            <line x1="20" y1="30" x2="70" y2="30" stroke="#2563eb" strokeWidth="2.5" />
+            <circle cx="20" cy="30" r="3.5" fill="#dc2626" />
+            <circle cx="70" cy="30" r="3.5" fill="#dc2626" />
+            <text x="45" y="22" textAnchor="middle" fontSize="8" fontWeight="800" fill="#2563eb">线段 2端点</text>
+            {/* 射线：1端点 */}
+            <line x1="20" y1="52" x2="70" y2="52" stroke="#ea580c" strokeWidth="2.5" markerEnd="url(#tcLrArrow)" />
+            <circle cx="20" cy="52" r="3.5" fill="#dc2626" />
+            <text x="45" y="66" textAnchor="middle" fontSize="8" fontWeight="800" fill="#ea580c">射线 1端点</text>
+            {/* 直线：0端点 */}
+            <line x1="15" y1="82" x2="75" y2="82" stroke="#16a34a" strokeWidth="2.5" markerStart="url(#tcLrArrow)" markerEnd="url(#tcLrArrow)" />
+            <text x="45" y="95" textAnchor="middle" fontSize="8" fontWeight="800" fill="#16a34a">直线 0端点</text>
+            {/* 右侧对比 */}
+            <text x="118" y="34" textAnchor="middle" fontSize="8" fontWeight="700" fill="#334155">端点个数</text>
+            <text x="118" y="46" textAnchor="middle" fontSize="8" fontWeight="700" fill="#334155">2 / 1 / 0</text>
+            <text x="118" y="62" textAnchor="middle" fontSize="8" fontWeight="700" fill="#334155">只有线段</text>
+            <text x="118" y="74" textAnchor="middle" fontSize="8" fontWeight="700" fill="#334155">能量长度</text>
+            <text x="118" y="18" textAnchor="middle" fontSize="9" fill="#2563eb" fontWeight="700">线段射线直线</text>
+          </svg>
+        )}
+
         {topic.animationType === 'transfer-and-balance' && (
           <svg viewBox="0 0 160 100" width="130" height="80">
             {/* 天平微缩图 */}
@@ -2334,7 +2630,7 @@ export default function TopicCard({ topic }: TopicCardProps) {
         )}
 
         {/* 默认精致兜底（保证任何新增知识点都不会有空白卡片） */}
-        {!['circle-area', 'pythagorean-theorem', 'buoyancy-archimedes', 'clock-reading', 'ten-frame', 'transfer-and-balance', 'line-up-ordering', 'front-back-left-right', 'compass-directions', 'multiplication-array', 'hidden-cubes-counting', 'chicken-rabbit-cage', 'triangle-area-parallelogram', 'perimeter-vs-area', 'cube-nets-folding', 'speed-meeting-chasing', 'cylinder-cone-volume', 'fractions-basics', 'tree-planting-intervals', 'sum-difference-multiple', 'surplus-and-deficiency', 'work-rate-problem', 'newton-cow-pasture', 'algebraic-equations-basics', 'river-boat-motion', 'train-bridge-crossing', 'average-benchmark', 'inclusion-exclusion-venn', 'inclusion-exclusion', 'age-difference', 'age-difference-problem', 'periodic-patterns', 'repeating-patterns-modulo', 'circular-track', 'circular-track-problem', 'reverse-thinking', 'reverse-thinking-reduction', 'magic-square', 'magic-square-number-array', 'cube-coloring', 'cube-coloring-cutting', 'pigeonhole-principle', 'arithmetic-progression', 'arithmetic-progression-gauss', 'irregular-perimeter', 'irregular-perimeter-translation', 'distributive-law', 'distributive-law-area', 'substitution-elimination', 'substitution-elimination-method', 'ratio-concentration', 'ratio-concentration-problem', 'clock-angle-pursuit', 'clock-angle-problem', 'clock-hands-pursuit', 'butterfly-model', 'butterfly-model-geometry', 'trapezoid-butterfly-model', 'counting-segments-handshakes', 'handshake-counting-model', 'counting-segments', 'fraction-telescoping-sum', 'telescoping-fractions', 'fraction-telescoping', 'bird-head-model', 'bird-head-model-geometry', 'shared-angle-model', 'square-formation', 'square-formation-problem', 'matrix-square-formation', 'prime-factorization-lcm-gcd', 'prime-factorization-short-division', 'prime-factorization', 'divisibility-rules-math', 'divisibility-rules', 'divisibility-criterion', 'swallowtail-model', 'swallowtail-model-geometry', 'swallowtail-theorem', 'profit-loss-discount', 'profit-and-loss', 'economic-profit-problem', 'repeated-meeting-motion', 'repeated-meeting', 'turnback-motion', 'addition-multiplication-principles', 'addition-multiplication-principle', 'combinatorics-principles', 'half-model-geometry', 'half-model', 'equal-area-transformation', 'mistake-correction-arithmetic', 'mistake-correction', 'careless-mistake-arithmetic', 'proportional-distribution-sharing', 'proportional-sharing', 'continuous-ratio-unification', 'logic-reasoning-truth-lie', 'logic-truth-lie', 'truth-and-lie-reasoning', 'vertical-cryptarithm-math-puzzle', 'vertical-cryptarithm', 'cryptarithm-puzzle', 'escalator-motion-problem', 'escalator-motion', 'escalator-problem', 'optimization-pancake-scheduling', 'pancake-optimization', 'pancake-problem', 'three-set-venn-diagram', 'three-set-venn', 'three-set-inclusion-exclusion', 'fast-slow-clock-problem', 'fast-slow-clock', 'pick-theorem-lattice', 'pick-theorem', 'queuing-tian-ji-strategy', 'queuing-strategy', 'tian-ji-horse-racing', 'modular-congruence-arithmetic', 'modular-congruence', 'chinese-remainder-theorem', 'chinese-remainder', 'han-xin-counting', 'kite-quadrilateral-geometry', 'kite-model', 'quadrilateral-diagonal-ratio', 'grid-shortest-path-counting', 'grid-shortest-path', 'street-grid-counting', 'circle-square-yin-yang-area', 'circle-square-area', 'leaf-flower-area', 'power-last-digit-periodicity', 'power-last-digit', 'last-digit-period', 'defining-new-operations', 'defined-operations', 'new-math-operations', 'water-tank-pipes-problem', 'water-pipe-problem', 'tank-pipes-problem', 'trailing-zeros-factorial', 'trailing-zeros', 'factorial-zeros', 'radiant-number-array-puzzle', 'radiant-number-array', 'number-array-puzzle', 'map-coloring-combinatorics', 'map-coloring', 'color-regions-puzzle', 'cylinder-cutting-surface-area', 'cylinder-cutting', 'cylinder-cross-section', 'river-crossing-puzzle', 'river-crossing', 'bridge-and-torch', 'snail-climbing-well', 'snail-well', 'frog-climbing-well', 'cube-hole-drilling-surface-area', 'cube-hole-drilling', 'cube-drilling', 'divisibility-by-7-11-13', 'divisibility-7-11-13', 'divisibility-rules-1001', 'zhao-shuang-string-figure', 'zhao-shuang', 'pythagorean-puzzle', 'tiered-pricing-taxi-fare', 'tiered-pricing', 'taxi-fare-problem', 'hourglass-pyramid-geometry', 'hourglass-pyramid', 'hourglass-model', 'repeating-decimal-to-fraction', 'repeating-decimals', 'decimals-to-fractions', 'bash-game-strategy', 'bash-game', 'take-away-stones', 'counterfeit-coin-balance', 'counterfeit-coin', 'balance-scale-fake-coin', 'euclidean-algorithm-gcd', 'euclidean-algorithm', 'euclidean-gcd', 'geometric-progression-sum', 'geometric-progression', 'geometric-series', 'submerged-volume-water-level', 'submerged-volume', 'water-level-rise', 'hound-pursues-rabbit', 'hound-rabbit-pursuit', 'dog-chases-rabbit', 'shuttle-bus-pickup-problem', 'shuttle-bus-pickup', 'bus-pickup-problem', 'worst-case-pigeonhole-balls', 'worst-case-pigeonhole', 'guaranteed-ball-draw', 'boat-drift-stream-reference', 'boat-drift-reference', 'stream-drift-hat', 'stars-and-bars-combinatorics', 'stars-and-bars', 'divider-method', 'cavalieri-zu-geng-principle', 'cavalieri-principle', 'zu-geng-principle', 'mini-sudoku-logic-grid', 'mini-sudoku', 'sudoku-logic-grid', 'pascal-yang-hui-triangle', 'yang-hui-triangle', 'pascal-triangle', 'derangement-letter-envelope', 'derangement-problem', 'bernoulli-letter-envelope', 'cone-surface-shortest-path', 'cone-surface-path', 'cone-ant-shortest-path', 'messenger-army-motion', 'messenger-army', 'courier-army-motion', 'water-pouring-measure-puzzle', 'poisson-wine-puzzle', 'water-pouring-puzzle', 'boomerang-arrowhead-angle', 'boomerang-angle', 'arrowhead-angle', 'three-view-cube-reconstruction', 'three-view-cube', 'three-views-cubes', 'nim-game-binary-xor', 'nim-game', 'nim-game-matches', 'bus-dispatch-interval', 'bus-interval-problem', 'bus-dispatch', 'ramsey-theory-party-problem', 'ramsey-party-problem', 'ramsey-theory', 'liu-hui-pi-cutting-circle', 'liu-hui-pi', 'cutting-circle-pi', 'trains-crossing-each-other', 'trains-crossing', 'train-overtaking', 'rolling-circle-swept-area', 'rolling-circle', 'rolling-coin-swept-area', 'tower-of-hanoi-recursion', 'tower-of-hanoi', 'hanoi-tower', 'binary-magic-cards-puzzle', 'binary-magic-cards', 'magic-cards-puzzle', 'fibonacci-rabbit-sequence', 'fibonacci-sequence', 'fibonacci-spiral', 'triangle-centroid-six-areas', 'triangle-centroid', 'centroid-six-areas', 'catalan-number-combinatorics', 'catalan-number', 'catalan-numbers', 'wythoff-game-golden-ratio', 'wythoff-game', 'singular-position', 'logic-grid-deduction-puzzle', 'logic-grid-puzzle', 'einstein-puzzle', 'euler-formula-polyhedron', 'euler-polyhedron', 'polyhedron-euler-formula', 'fermat-point-triangle', 'fermat-point', 'torricelli-point', 'josephus-problem-elimination', 'josephus-problem', 'josephus-ring', 'magic-hexagon-puzzle', 'magic-hexagon', 'adams-hexagon', 'frog-jumping-probability', 'frog-jumping', 'random-walk-frog', 'farey-sequence-mediant', 'farey-sequence', 'farey-mediant', 'collatz-conjecture-3n1', 'collatz-conjecture', 'collatz-3n1', 'golden-rectangle-spiral-cut', 'golden-rectangle-cut', 'golden-rectangle', 'bridges-of-konigsberg-euler-path', 'bridges-of-konigsberg', 'seven-bridges-konigsberg', 'chessboard-tromino-tiling', 'defective-chessboard-tiling', 'chessboard-tiling', 'sierpinski-triangle-fractal', 'sierpinski-triangle', 'sierpinski-fractal', 'twelve-coins-balance-puzzle', 'twelve-coins-balance', 'twelve-coins-puzzle', 'euclidean-extended-bezout', 'extended-euclid', 'bezout-identity', 'manhattan-taxicab-geometry', 'taxicab-geometry', 'manhattan-distance', 'pascals-hexagon-conic', 'pascals-hexagon', 'pascal-mystic-hexagram', 'monty-hall-three-doors', 'monty-hall', 'three-doors-problem', 'koch-snowflake-fractal', 'koch-snowflake', 'koch-curve', 'birthday-paradox-probability', 'birthday-paradox', 'birthday-problem', 'kaprekar-constant-6174', 'kaprekar-6174', 'kaprekar-black-hole', 'mobius-strip-topology', 'mobius-strip', 'mobius-band'].includes(topic.animationType) && (
+        {!['circle-area', 'pythagorean-theorem', 'buoyancy-archimedes', 'clock-reading', 'ten-frame', 'nine-plus-carry', 'carry-plus-eight-seven-six', 'teen-minus-nine', 'teen-minus-eight-seven-six', 'tens-and-ones', 'recognizing-numbers-11-20', 'recognizing-rmb', 'understanding-multiples', 'area-and-area-units', 'recognizing-decimals', 'line-ray-segment', 'transfer-and-balance', 'line-up-ordering', 'front-back-left-right', 'compass-directions', 'multiplication-array', 'hidden-cubes-counting', 'chicken-rabbit-cage', 'triangle-area-parallelogram', 'perimeter-vs-area', 'cube-nets-folding', 'speed-meeting-chasing', 'cylinder-cone-volume', 'fractions-basics', 'tree-planting-intervals', 'sum-difference-multiple', 'surplus-and-deficiency', 'work-rate-problem', 'newton-cow-pasture', 'algebraic-equations-basics', 'river-boat-motion', 'train-bridge-crossing', 'average-benchmark', 'inclusion-exclusion-venn', 'inclusion-exclusion', 'age-difference', 'age-difference-problem', 'periodic-patterns', 'repeating-patterns-modulo', 'circular-track', 'circular-track-problem', 'reverse-thinking', 'reverse-thinking-reduction', 'magic-square', 'magic-square-number-array', 'cube-coloring', 'cube-coloring-cutting', 'pigeonhole-principle', 'arithmetic-progression', 'arithmetic-progression-gauss', 'irregular-perimeter', 'irregular-perimeter-translation', 'distributive-law', 'distributive-law-area', 'substitution-elimination', 'substitution-elimination-method', 'ratio-concentration', 'ratio-concentration-problem', 'clock-angle-pursuit', 'clock-angle-problem', 'clock-hands-pursuit', 'butterfly-model', 'butterfly-model-geometry', 'trapezoid-butterfly-model', 'counting-segments-handshakes', 'handshake-counting-model', 'counting-segments', 'fraction-telescoping-sum', 'telescoping-fractions', 'fraction-telescoping', 'bird-head-model', 'bird-head-model-geometry', 'shared-angle-model', 'square-formation', 'square-formation-problem', 'matrix-square-formation', 'prime-factorization-lcm-gcd', 'prime-factorization-short-division', 'prime-factorization', 'divisibility-rules-math', 'divisibility-rules', 'divisibility-criterion', 'swallowtail-model', 'swallowtail-model-geometry', 'swallowtail-theorem', 'profit-loss-discount', 'profit-and-loss', 'economic-profit-problem', 'repeated-meeting-motion', 'repeated-meeting', 'turnback-motion', 'addition-multiplication-principles', 'addition-multiplication-principle', 'combinatorics-principles', 'half-model-geometry', 'half-model', 'equal-area-transformation', 'mistake-correction-arithmetic', 'mistake-correction', 'careless-mistake-arithmetic', 'proportional-distribution-sharing', 'proportional-sharing', 'continuous-ratio-unification', 'logic-reasoning-truth-lie', 'logic-truth-lie', 'truth-and-lie-reasoning', 'vertical-cryptarithm-math-puzzle', 'vertical-cryptarithm', 'cryptarithm-puzzle', 'escalator-motion-problem', 'escalator-motion', 'escalator-problem', 'optimization-pancake-scheduling', 'pancake-optimization', 'pancake-problem', 'three-set-venn-diagram', 'three-set-venn', 'three-set-inclusion-exclusion', 'fast-slow-clock-problem', 'fast-slow-clock', 'pick-theorem-lattice', 'pick-theorem', 'queuing-tian-ji-strategy', 'queuing-strategy', 'tian-ji-horse-racing', 'modular-congruence-arithmetic', 'modular-congruence', 'chinese-remainder-theorem', 'chinese-remainder', 'han-xin-counting', 'kite-quadrilateral-geometry', 'kite-model', 'quadrilateral-diagonal-ratio', 'grid-shortest-path-counting', 'grid-shortest-path', 'street-grid-counting', 'circle-square-yin-yang-area', 'circle-square-area', 'leaf-flower-area', 'power-last-digit-periodicity', 'power-last-digit', 'last-digit-period', 'defining-new-operations', 'defined-operations', 'new-math-operations', 'water-tank-pipes-problem', 'water-pipe-problem', 'tank-pipes-problem', 'trailing-zeros-factorial', 'trailing-zeros', 'factorial-zeros', 'radiant-number-array-puzzle', 'radiant-number-array', 'number-array-puzzle', 'map-coloring-combinatorics', 'map-coloring', 'color-regions-puzzle', 'cylinder-cutting-surface-area', 'cylinder-cutting', 'cylinder-cross-section', 'river-crossing-puzzle', 'river-crossing', 'bridge-and-torch', 'snail-climbing-well', 'snail-well', 'frog-climbing-well', 'cube-hole-drilling-surface-area', 'cube-hole-drilling', 'cube-drilling', 'divisibility-by-7-11-13', 'divisibility-7-11-13', 'divisibility-rules-1001', 'zhao-shuang-string-figure', 'zhao-shuang', 'pythagorean-puzzle', 'tiered-pricing-taxi-fare', 'tiered-pricing', 'taxi-fare-problem', 'hourglass-pyramid-geometry', 'hourglass-pyramid', 'hourglass-model', 'repeating-decimal-to-fraction', 'repeating-decimals', 'decimals-to-fractions', 'bash-game-strategy', 'bash-game', 'take-away-stones', 'counterfeit-coin-balance', 'counterfeit-coin', 'balance-scale-fake-coin', 'euclidean-algorithm-gcd', 'euclidean-algorithm', 'euclidean-gcd', 'geometric-progression-sum', 'geometric-progression', 'geometric-series', 'submerged-volume-water-level', 'submerged-volume', 'water-level-rise', 'hound-pursues-rabbit', 'hound-rabbit-pursuit', 'dog-chases-rabbit', 'shuttle-bus-pickup-problem', 'shuttle-bus-pickup', 'bus-pickup-problem', 'worst-case-pigeonhole-balls', 'worst-case-pigeonhole', 'guaranteed-ball-draw', 'boat-drift-stream-reference', 'boat-drift-reference', 'stream-drift-hat', 'stars-and-bars-combinatorics', 'stars-and-bars', 'divider-method', 'cavalieri-zu-geng-principle', 'cavalieri-principle', 'zu-geng-principle', 'mini-sudoku-logic-grid', 'mini-sudoku', 'sudoku-logic-grid', 'pascal-yang-hui-triangle', 'yang-hui-triangle', 'pascal-triangle', 'derangement-letter-envelope', 'derangement-problem', 'bernoulli-letter-envelope', 'cone-surface-shortest-path', 'cone-surface-path', 'cone-ant-shortest-path', 'messenger-army-motion', 'messenger-army', 'courier-army-motion', 'water-pouring-measure-puzzle', 'poisson-wine-puzzle', 'water-pouring-puzzle', 'boomerang-arrowhead-angle', 'boomerang-angle', 'arrowhead-angle', 'three-view-cube-reconstruction', 'three-view-cube', 'three-views-cubes', 'nim-game-binary-xor', 'nim-game', 'nim-game-matches', 'bus-dispatch-interval', 'bus-interval-problem', 'bus-dispatch', 'ramsey-theory-party-problem', 'ramsey-party-problem', 'ramsey-theory', 'liu-hui-pi-cutting-circle', 'liu-hui-pi', 'cutting-circle-pi', 'trains-crossing-each-other', 'trains-crossing', 'train-overtaking', 'rolling-circle-swept-area', 'rolling-circle', 'rolling-coin-swept-area', 'tower-of-hanoi-recursion', 'tower-of-hanoi', 'hanoi-tower', 'binary-magic-cards-puzzle', 'binary-magic-cards', 'magic-cards-puzzle', 'fibonacci-rabbit-sequence', 'fibonacci-sequence', 'fibonacci-spiral', 'triangle-centroid-six-areas', 'triangle-centroid', 'centroid-six-areas', 'catalan-number-combinatorics', 'catalan-number', 'catalan-numbers', 'wythoff-game-golden-ratio', 'wythoff-game', 'singular-position', 'logic-grid-deduction-puzzle', 'logic-grid-puzzle', 'einstein-puzzle', 'euler-formula-polyhedron', 'euler-polyhedron', 'polyhedron-euler-formula', 'fermat-point-triangle', 'fermat-point', 'torricelli-point', 'josephus-problem-elimination', 'josephus-problem', 'josephus-ring', 'magic-hexagon-puzzle', 'magic-hexagon', 'adams-hexagon', 'frog-jumping-probability', 'frog-jumping', 'random-walk-frog', 'farey-sequence-mediant', 'farey-sequence', 'farey-mediant', 'collatz-conjecture-3n1', 'collatz-conjecture', 'collatz-3n1', 'golden-rectangle-spiral-cut', 'golden-rectangle-cut', 'golden-rectangle', 'bridges-of-konigsberg-euler-path', 'bridges-of-konigsberg', 'seven-bridges-konigsberg', 'chessboard-tromino-tiling', 'defective-chessboard-tiling', 'chessboard-tiling', 'sierpinski-triangle-fractal', 'sierpinski-triangle', 'sierpinski-fractal', 'twelve-coins-balance-puzzle', 'twelve-coins-balance', 'twelve-coins-puzzle', 'euclidean-extended-bezout', 'extended-euclid', 'bezout-identity', 'manhattan-taxicab-geometry', 'taxicab-geometry', 'manhattan-distance', 'pascals-hexagon-conic', 'pascals-hexagon', 'pascal-mystic-hexagram', 'monty-hall-three-doors', 'monty-hall', 'three-doors-problem', 'koch-snowflake-fractal', 'koch-snowflake', 'koch-curve', 'birthday-paradox-probability', 'birthday-paradox', 'birthday-problem', 'kaprekar-constant-6174', 'kaprekar-6174', 'kaprekar-black-hole', 'mobius-strip-topology', 'mobius-strip', 'mobius-band'].includes(topic.animationType) && (
           <svg viewBox="0 0 160 100" width="130" height="80">
             <rect x="25" y="20" width="110" height="60" rx="8" fill="#f0f9ff" stroke="#bae6fd" strokeWidth="1.5" />
             <circle cx="80" cy="46" r="16" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="1.5" />
