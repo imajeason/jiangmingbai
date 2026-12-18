@@ -532,5 +532,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'multiplication-array', to: 'order-of-operations-parentheses', label: '表内乘法到先乘除后加减与小括号优先权' },
   { from: 'addition-multiplication-principles', to: 'outfit-combinations-pairing', label: '乘法原理启蒙到有序连线枚举搭配问题' },
   { from: 'acute-right-obtuse-angles', to: 'perpendicular-lines-distance', label: '直角90°概念到互相垂直与垂线段最短' },
+
+  // 二年级上/下册课标核心（认识米、认识线段、乘法的初步认识、乘加乘减、有余数的除法）
+  { from: 'measuring-centimeters', to: 'knowing-meters', label: '认识厘米到1米=100厘米及单位选择' },
+  { from: 'measuring-centimeters', to: 'line-segment-basics', label: '用尺量到拉直毛线认识线段两个端点' },
+  { from: 'addition-subtraction-meaning', to: 'meaning-of-multiplication', label: '同数连加到乘法的初步认识' },
+  { from: 'meaning-of-multiplication', to: 'multiply-add-subtract', label: '表内乘法到乘加乘减与运算顺序' },
+  { from: 'meaning-of-division', to: 'division-with-remainder', label: '表内平均分到有余数的除法（余数<除数）' },
 ];
 

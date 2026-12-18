@@ -215,6 +215,11 @@ MANUAL_MAP = {
     'dividing-by-decimal': [('cnm_p138', '一个数除以小数')],
     # --- 2026-12 本地模型协作第 7 批：6 个一~四年级核心课标知识点 ---
     'tangram-shapes-puzzle': [('cnm_p255', '七巧板')],
+    'knowing-meters': [('cnm_p041', '认识米及用米量')],
+    'line-segment-basics': [('cnm_p265', '认识线段')],
+    'meaning-of-multiplication': [('cnm_p038', '乘法的初步认识')],
+    'multiply-add-subtract': [('cnm_p057', '乘加、乘减')],
+    'division-with-remainder': [('cnm_p051', '用口诀求商和余数')],
     'length-units-mm-dm-km': [('cnm_p067', '毫米的认识'), ('cnm_p068', '分米的认识及单位换算')],
     'order-of-operations-parentheses': [('cnm_p058', '含有小括号的两级运算')],
     'outfit-combinations-pairing': [('cnm_p095', '搭配问题')],

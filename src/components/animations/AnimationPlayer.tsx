@@ -52,6 +52,11 @@ import LengthUnitsLab from './LengthUnitsLab';
 import OrderOfOperationsLab from './OrderOfOperationsLab';
 import CombinationsPairingLab from './CombinationsPairingLab';
 import PerpendicularLinesLab from './PerpendicularLinesLab';
+import MeterRulerLab from './MeterRulerLab';
+import LineSegmentLab from './LineSegmentLab';
+import MultiplicationIntroLab from './MultiplicationIntroLab';
+import MultiplyAddSubLab from './MultiplyAddSubLab';
+import DivisionRemainderLab from './DivisionRemainderLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -291,6 +296,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CombinationsPairingLab />;
     case 'perpendicular-lines-distance':
       return <PerpendicularLinesLab />;
+    case 'knowing-meters':
+      return <MeterRulerLab />;
+    case 'line-segment-basics':
+      return <LineSegmentLab />;
+    case 'meaning-of-multiplication':
+      return <MultiplicationIntroLab />;
+    case 'multiply-add-subtract':
+      return <MultiplyAddSubLab />;
+    case 'division-with-remainder':
+      return <DivisionRemainderLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
