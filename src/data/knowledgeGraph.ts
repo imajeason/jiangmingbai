@@ -553,5 +553,9 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'addition-subtraction-meaning', to: 'addition-subtraction-relations', label: '加减法意义到一图三式互逆关系与验算' },
   { from: 'quotient-by-multiplication-table', to: 'multiplication-division-relations', label: '口诀求商到每份数×份数=总数知二求一' },
   { from: 'composition-of-10000', to: 'hundreds-tens-addition', label: '数的组成到几百几十口算加法与十位进位' },
+
+  // 乘法表全景与速算进阶（九九乘法表 → 十九以内印度乘法表）
+  { from: 'multiplication-table-7-to-9', to: 'multiplication-table-9x9', label: '7~9口诀汇总到完整九九乘法表45句与对称背诵诀窍' },
+  { from: 'multiplication-table-9x9', to: 'multiplication-table-19x19', label: '九九乘法表进阶到19×19印度乘法速算与高频平方数' },
 ];
 
