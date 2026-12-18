@@ -201,6 +201,12 @@ MANUAL_MAP = {
     'circle-circumference-pi': [('cnm_p190', '圆的周长')],
     'fraction-multiplication-grid': [('cnm_p178', '一个数乘分数')],
     'negative-numbers-numberline': [('cnm_p201', '认识负数')],
+    # --- 2026-12 本地模型协作第 5 批：5 个六年级核心课标知识点 ---
+    'fraction-division-reciprocal': [('cnm_p183', '分数除法')],
+    'percentage-meaning-grid': [('cnm_p194', '百分数的意义')],
+    'proportion-cross-product': [('cnm_p210', '比例的意义和基本性质')],
+    'direct-proportion-graph': [('cnm_p213', '正比例')],
+    'inverse-proportion-curve': [('cnm_p214', '反比例')],
 }
 
 # 自动匹配阈值

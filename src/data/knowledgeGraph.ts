@@ -231,10 +231,15 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'equivalent-fractions-property',
       'unlike-denominator-fractions',
       'fraction-multiplication-grid',
+      'fraction-division-reciprocal',
+      'percentage-meaning-grid',
       'recognizing-decimals',
       'decimal-point-shift',
       'negative-numbers-numberline',
       'proportional-distribution-sharing',
+      'proportion-cross-product',
+      'direct-proportion-graph',
+      'inverse-proportion-curve',
       'algebraic-equations-basics',
       'work-rate-problem',
       'water-tank-pipes-problem',
@@ -495,5 +500,13 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'circle-circumference-pi', to: 'circle-area', label: '圆周长公式到圆面积转化推导' },
   { from: 'equivalent-fractions-property', to: 'fraction-multiplication-grid', label: '分数涂色网格到分数乘分数面积模型' },
   { from: 'decimal-point-shift', to: 'negative-numbers-numberline', label: '数轴与小数扩展到0为界正负数大小比较' },
+
+  // 六年级核心（分数除法、百分数、比例性质、正比例与反比例）
+  { from: 'fraction-multiplication-grid', to: 'fraction-division-reciprocal', label: '分数乘法网格到除以分数等于乘倒数' },
+  { from: 'equivalent-fractions-property', to: 'percentage-meaning-grid', label: '分母统一为100引出百分数意义与百格阵' },
+  { from: 'percentage-meaning-grid', to: 'profit-loss-discount', label: '百分数概念到打折与经济利润计算' },
+  { from: 'proportional-distribution-sharing', to: 'proportion-cross-product', label: '比的意义到比例等式与内项积等于外项积' },
+  { from: 'proportion-cross-product', to: 'direct-proportion-graph', label: '比例关系到商一定的正比例直线图像' },
+  { from: 'direct-proportion-graph', to: 'inverse-proportion-curve', label: '正比例直线对比积一定的反比例双曲线' },
 ];
 

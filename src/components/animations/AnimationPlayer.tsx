@@ -37,6 +37,11 @@ import OrderedPairLab from './OrderedPairLab';
 import CircleCircumferenceLab from './CircleCircumferenceLab';
 import FractionMultiplyLab from './FractionMultiplyLab';
 import NegativeNumbersLab from './NegativeNumbersLab';
+import FractionDivisionLab from './FractionDivisionLab';
+import PercentageGridLab from './PercentageGridLab';
+import ProportionScaleLab from './ProportionScaleLab';
+import DirectProportionLab from './DirectProportionLab';
+import InverseProportionLab from './InverseProportionLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -246,6 +251,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <FractionMultiplyLab />;
     case 'negative-numbers-numberline':
       return <NegativeNumbersLab />;
+    case 'fraction-division-reciprocal':
+      return <FractionDivisionLab />;
+    case 'percentage-meaning-grid':
+      return <PercentageGridLab />;
+    case 'proportion-cross-product':
+      return <ProportionScaleLab />;
+    case 'direct-proportion-graph':
+      return <DirectProportionLab />;
+    case 'inverse-proportion-curve':
+      return <InverseProportionLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
