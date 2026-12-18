@@ -22,6 +22,11 @@ import Shapes3DLab from './Shapes3DLab';
 import Shapes2DLab from './Shapes2DLab';
 import CentimeterRulerLab from './CentimeterRulerLab';
 import DivisionMeaningLab from './DivisionMeaningLab';
+import AnglesTypeLab from './AnglesTypeLab';
+import RectSquareAreaLab from './RectSquareAreaLab';
+import SameDenomFractionLab from './SameDenomFractionLab';
+import TriangleInequalityLab from './TriangleInequalityLab';
+import TriangleAngleSumLab from './TriangleAngleSumLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -201,6 +206,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CentimeterRulerLab />;
     case 'meaning-of-division':
       return <DivisionMeaningLab />;
+    case 'acute-right-obtuse-angles':
+      return <AnglesTypeLab />;
+    case 'rectangle-square-area':
+      return <RectSquareAreaLab />;
+    case 'same-denominator-fractions':
+      return <SameDenomFractionLab />;
+    case 'triangle-inequality':
+      return <TriangleInequalityLab />;
+    case 'triangle-angle-sum':
+      return <TriangleAngleSumLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

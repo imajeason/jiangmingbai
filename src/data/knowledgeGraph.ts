@@ -86,7 +86,11 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'measuring-centimeters',
       'hidden-cubes-counting',
       'area-and-area-units',
+      'rectangle-square-area',
       'perimeter-vs-area',
+      'acute-right-obtuse-angles',
+      'triangle-inequality',
+      'triangle-angle-sum',
       'irregular-perimeter-translation',
       'pick-theorem-lattice',
       'triangle-area-parallelogram',
@@ -218,6 +222,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
     slugs: [
       'recognizing-rmb',
       'fractions-basics',
+      'same-denominator-fractions',
       'recognizing-decimals',
       'proportional-distribution-sharing',
       'algebraic-equations-basics',
@@ -454,5 +459,14 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'line-ray-segment', to: 'measuring-centimeters', label: '线段有端点可测量到厘米尺与断尺法' },
   { from: 'multiplication-array', to: 'meaning-of-division', label: '乘法点阵逆运算到平均分等分除与包含除' },
   { from: 'meaning-of-division', to: 'repeating-patterns-modulo', label: '表内整除平均分到有余数的除法周期' },
+
+  // 三四年级课标核心（角的分类、长正方形面积、同分母分数加减、三角形三边关系与内角和）
+  { from: 'line-ray-segment', to: 'acute-right-obtuse-angles', label: '射线引出角的概念与锐角直角钝角分类' },
+  { from: 'area-and-area-units', to: 'rectangle-square-area', label: '1cm²铺格直观推出长方形面积=长×宽' },
+  { from: 'rectangle-square-area', to: 'triangle-area-parallelogram', label: '长方形面积公式推导平行四边形与三角形面积' },
+  { from: 'fractions-basics', to: 'same-denominator-fractions', label: '几分之一概念到同分母分数加减法' },
+  { from: 'recognizing-2d-shapes', to: 'triangle-inequality', label: '平面三角形认识到三边之和大于第三边' },
+  { from: 'triangle-inequality', to: 'triangle-angle-sum', label: '三角形围成条件到内角和恒等于180°' },
+  { from: 'triangle-angle-sum', to: 'boomerang-arrowhead-angle', label: '三角形内角和180°拓展到凹四边形飞镖角' },
 ];
 

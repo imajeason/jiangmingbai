@@ -183,6 +183,12 @@ MANUAL_MAP = {
     'recognizing-2d-shapes': [('cnm_p023', '认识平面图形')],
     'measuring-centimeters': [('cnm_p040', '认识厘米及用厘米量')],
     'meaning-of-division': [('cnm_p043', '除法的意义')],
+    # --- 2026-12 本地模型协作第 2 批：5 个三/四年级核心课标知识点 ---
+    'acute-right-obtuse-angles': [('cnm_p101', '直角、锐角、钝角')],
+    'rectangle-square-area': [('cnm_p089', '长方形和正方形的面积')],
+    'same-denominator-fractions': [('cnm_p080', '同分母分数的加减法')],
+    'triangle-inequality': [('cnm_p123', '三角形的三边关系')],
+    'triangle-angle-sum': [('cnm_p124', '三角形的内角和')],
 }
 
 # 自动匹配阈值
