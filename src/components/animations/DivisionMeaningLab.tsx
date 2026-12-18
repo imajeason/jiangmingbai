@@ -84,7 +84,7 @@ export default function DivisionMeaningLab() {
   // 苹果堆坐标（每行 6 个）
   const applePos = (i: number) => ({
     x: 62 + (i % 6) * 46,
-    y: 112 + Math.floor(i / 6) * 46,
+    y: 112 + Math.floor(i / 6) * 38,
   });
 
   // 容器（盘子 / 袋子）坐标
@@ -227,7 +227,7 @@ export default function DivisionMeaningLab() {
                 </g>
               );
             })}
-            <text x="180" y="228" textAnchor="middle" fontSize="13" fontWeight="900" fill="#b91c1c" fontFamily="var(--font-mono)">
+            <text x="180" y="232" textAnchor="middle" fontSize="13" fontWeight="900" fill="#b91c1c" fontFamily="var(--font-mono)">
               {step >= 2 ? `还剩 ${total - distributedCount} 个没分` : `一共 ${total} 个`}
             </text>
           </g>
@@ -286,9 +286,11 @@ export default function DivisionMeaningLab() {
                     >
                       {`盘子 ${k + 1}`}
                     </text>
-                    {Array.from({ length: filledPerBox }).map((__, j) => (
-                      <circle key={j} cx={pos.x + 32 + j * 20} cy={pos.y + 34} r="10" fill="url(#dmApple)" />
-                    ))}
+                    {Array.from({ length: filledPerBox }).map((__, j) => {
+                      const spread = filledPerBox > 4 ? 17 : 20;
+                      const startX = pos.x + 60 - ((filledPerBox - 1) * spread) / 2;
+                      return <circle key={j} cx={startX + j * spread} cy={pos.y + 34} r="9" fill="url(#dmApple)" />;
+                    })}
                     {step >= 3 && (
                       <text
                         x={pos.x + 60}
@@ -331,9 +333,11 @@ export default function DivisionMeaningLab() {
                     >
                       {`袋子 ${k + 1}`}
                     </text>
-                    {Array.from({ length: filledPerBox }).map((__, j) => (
-                      <circle key={j} cx={pos.x + 32 + j * 20} cy={pos.y + 42} r="10" fill="url(#dmApple)" />
-                    ))}
+                    {Array.from({ length: filledPerBox }).map((__, j) => {
+                      const spread = filledPerBox > 4 ? 16 : 19;
+                      const startX = pos.x + 60 - ((filledPerBox - 1) * spread) / 2;
+                      return <circle key={j} cx={startX + j * spread} cy={pos.y + 42} r="9" fill="url(#dmApple)" />;
+                    })}
                     {step >= 3 && (
                       <text
                         x={pos.x + 60}

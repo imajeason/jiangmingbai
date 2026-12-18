@@ -63,9 +63,10 @@ export default function FractionDivisionLab() {
   const renderContain = () => {
     const { a, b, c, d, result } = cp;
     const cx = 210, cy = 168, R = 105;
+    const countedLimit = step >= 3 ? result : step === 2 ? Math.max(1, Math.floor(result / 2)) : 0;
     const slices = Array.from({ length: d }, (_, i) => ({
       filled: i < Math.round((a / b) * d),
-      counted: step >= 2 && i <= (step - 2),
+      counted: step >= 2 && i < countedLimit,
     }));
 
     return (
@@ -171,7 +172,7 @@ export default function FractionDivisionLab() {
               <circle cx="8" cy="8" r="8" fill="#f59e0b" />
               <text x="8" y="12" textAnchor="middle" fontSize="10" fontWeight="900" fill="#fff">3</text>
               <text x="24" y="13" fontSize="13" fontWeight="700" fill="#b45309">
-                {`橙色块 = 已数出的 ${c}/${d}，共 ${Math.min(step - 1, result)} 个`}
+                {`橙色块 = 已数出的 ${c}/${d}，共 ${countedLimit} 个`}
               </text>
             </g>
           )}

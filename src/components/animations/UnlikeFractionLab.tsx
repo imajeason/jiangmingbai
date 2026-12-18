@@ -79,7 +79,8 @@ export default function UnlikeFractionLab() {
     oy: number,
     cols: number,
     rows: number,
-    filledCols: number[],
+    filledCols: number,
+    filledRows: number,
     fillColor: string,
     strokeColor: string,
     showLabels: boolean
@@ -91,7 +92,7 @@ export default function UnlikeFractionLab() {
       for (let col = 0; col < cols; col++) {
         const x = ox + col * cw;
         const y = oy + r * rh;
-        const isFilled = filledCols.includes(col);
+        const isFilled = col < filledCols && r < filledRows;
         cells.push(
           <rect
             key={`c${r}-${col}`}
@@ -126,9 +127,8 @@ export default function UnlikeFractionLab() {
     return cells;
   };
 
-  const leftFilledCols: number[] = Array.from({ length: a }, (_, i) => i);
-  const rightFilledRows: number[] = Array.from({ length: c }, (_, i) => i);
-  const resultFilledCols: number[] = Array.from({ length: Math.abs(resultNum) }, (_, i) => i);
+  const factorA = L / b;
+  const factorC = L / d;
 
   return (
     <div className={styles.labContainer}>
@@ -175,8 +175,8 @@ export default function UnlikeFractionLab() {
           {/* ====== 左侧正方形 a/b ====== */}
           <g>
             <rect x={LX - 2} y={SY - 2} width={SQ + 4} height={SQ + 4} rx="4" fill="#f8fafc" stroke="#3b82f6" strokeWidth="2.5" />
-            {step === 0 && renderGrid(LX, SY, b, 1, leftFilledCols, '#3b82f6', '#93c5fd', true)}
-            {step >= 1 && renderGrid(LX, SY, L, b, leftFilledCols, '#3b82f6', '#93c5fd', false)}
+            {step === 0 && renderGrid(LX, SY, b, 1, a, 1, '#3b82f6', '#93c5fd', true)}
+            {step >= 1 && renderGrid(LX, SY, b, factorA, a, factorA, '#3b82f6', '#93c5fd', false)}
             <text x={LX + SQ / 2} y={SY + SQ + 20} textAnchor="middle" fontSize="16" fontWeight="900" fill="#1d4ed8" fontFamily="var(--font-mono)">
               {step === 0 ? `${a}/${b}` : `${na}/${L}`}
             </text>
@@ -188,8 +188,8 @@ export default function UnlikeFractionLab() {
           {/* ====== 右侧正方形 c/d ====== */}
           <g>
             <rect x={RX - 2} y={SY - 2} width={SQ + 4} height={SQ + 4} rx="4" fill="#fffbeb" stroke="#f59e0b" strokeWidth="2.5" />
-            {step === 0 && renderGrid(RX, SY, 1, d, rightFilledRows, '#f59e0b', '#fcd34d', true)}
-            {step >= 1 && renderGrid(RX, SY, d, L, rightFilledRows, '#f59e0b', '#fcd34d', false)}
+            {step === 0 && renderGrid(RX, SY, 1, d, 1, c, '#f59e0b', '#fcd34d', false)}
+            {step >= 1 && renderGrid(RX, SY, factorC, d, factorC, c, '#f59e0b', '#fcd34d', false)}
             <text x={RX + SQ / 2} y={SY + SQ + 20} textAnchor="middle" fontSize="16" fontWeight="900" fill="#b45309" fontFamily="var(--font-mono)">
               {step === 0 ? `${c}/${d}` : `${nc}/${L}`}
             </text>
@@ -210,7 +210,7 @@ export default function UnlikeFractionLab() {
                 =
               </text>
               <rect x={RESX - 2} y={SY - 2} width={SQ + 4} height={SQ + 4} rx="4" fill="#ecfdf5" stroke="#22c55e" strokeWidth="2.5" />
-              {renderGrid(RESX, SY, L, 1, resultFilledCols, '#22c55e', '#86efac', false)}
+              {renderGrid(RESX, SY, L, 1, Math.abs(resultNum), 1, '#22c55e', '#86efac', false)}
               <text x={RESX + SQ / 2} y={SY + SQ + 20} textAnchor="middle" fontSize="16" fontWeight="900" fill="#15803d" fontFamily="var(--font-mono)">
                 {`${finalN}/${finalD}`}
               </text>

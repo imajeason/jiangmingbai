@@ -191,8 +191,7 @@ export default function RotationMotionLab() {
     const sy = cy + r * Math.sin(sRad);
     const ex = cx + r * Math.cos(eRad);
     const ey = cy + r * Math.sin(eRad);
-    let sweep = endDeg - startDeg;
-    if (sweep < 0) sweep += 360;
+    const sweep = Math.abs(endDeg - startDeg);
     const largeArc = sweep > 180 ? 1 : 0;
     const sweepFlag = direction === 'cw' ? 1 : 0;
     return `M ${sx} ${sy} A ${r} ${r} 0 ${largeArc} ${sweepFlag} ${ex} ${ey}`;

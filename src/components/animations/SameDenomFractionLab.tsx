@@ -87,7 +87,7 @@ export default function SameDenomFractionLab() {
   };
 
   const sliceAngle: number = 360 / n;
-  const pieR: number = 58;
+  const pieR: number = 46;
   const barW: number = 240;
   const segW: number = barW / n;
   const blueColor: string = '#3b82f6';
@@ -170,7 +170,7 @@ export default function SameDenomFractionLab() {
 
       {/* 核心 SVG 实验工作台 */}
       <div className={styles.canvasWrapper} style={{ minHeight: '460px', padding: '12px' }}>
-        <svg viewBox="0 0 720 420" width="100%" height="420" style={{ maxWidth: '720px' }}>
+        <svg viewBox="0 0 720 450" width="100%" height="450" style={{ maxWidth: '720px' }}>
           {/* 题目标题 */}
           <text x="360" y="28" textAnchor="middle" fontSize="24" fontWeight="900" fill="#0f172a" fontFamily="var(--font-mono)">
             {formulaText.replace(/= .+$/, '= ?')}
@@ -186,29 +186,29 @@ export default function SameDenomFractionLab() {
             </text>
 
             {/* 第一个分数 */}
-            {renderPie(75, 70, a, blueColor)}
-            <text x="75" y="142" textAnchor="middle" fontSize="16" fontWeight="900" fill={blueColor} fontFamily="var(--font-mono)">
+            {renderPie(75, 62, a, blueColor)}
+            <text x="75" y="122" textAnchor="middle" fontSize="16" fontWeight="900" fill={blueColor} fontFamily="var(--font-mono)">
               {a}/{n}
             </text>
 
             {/* 运算符 */}
-            <text x="75" y="168" textAnchor="middle" fontSize="22" fontWeight="900" fill="#334155">
+            <text x="75" y="146" textAnchor="middle" fontSize="22" fontWeight="900" fill="#334155">
               {opSymbol}
             </text>
 
             {/* 第二个分数 */}
-            {renderPie(75, 238, b, orangeColor)}
-            <text x="75" y="310" textAnchor="middle" fontSize="16" fontWeight="900" fill={orangeColor} fontFamily="var(--font-mono)">
+            {renderPie(75, 202, b, orangeColor)}
+            <text x="75" y="262" textAnchor="middle" fontSize="16" fontWeight="900" fill={orangeColor} fontFamily="var(--font-mono)">
               {b}/{n}
             </text>
 
             {/* 合并/结果视图 */}
             {showMerged && !showResult && (
               <g>
-                <text x="75" y="340" textAnchor="middle" fontSize="12" fontWeight="800" fill="#64748b">
+                <text x="75" y="286" textAnchor="middle" fontSize="12" fontWeight="800" fill="#64748b">
                   ▼ 合并后 ▼
                 </text>
-                {renderPie(75, 395, resultNum, greenColor)}
+                {renderPie(75, 338, resultNum, greenColor)}
               </g>
             )}
           </g>

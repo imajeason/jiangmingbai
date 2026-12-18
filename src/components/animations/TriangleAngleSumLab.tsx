@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Sparkles, Play, Pause, RotateCcw, HelpCircle } from 'lucide-react';
+import { Sparkles, Play, Pause, RotateCcw } from 'lucide-react';
 import styles from '@/styles/animations.module.css';
 
 interface TrianglePreset {
@@ -17,29 +17,21 @@ const TRIANGLE_PRESETS: TrianglePreset[] = [
 ];
 
 const DEG = Math.PI / 180;
-const SECTOR_R = 32;
-const TARGET_Y = 310;
-const LINE_Y = TARGET_Y + 50;
+const SECTOR_R = 34;
+const LINE_Y = 328;
 
-function buildTrianglePath(angles: [number, number, number]): string {
-  const aRad = angles[0] * DEG;
-  const bRad = angles[1] * DEG;
-  const cRad = Math.PI - aRad - bRad;
-  const sideA = Math.sin(cRad);
-  const sideB = Math.sin(aRad);
-  const scale = 260 / sideA;
-  const Bx = sideB * scale;
-  const Cx = Bx + Math.cos(bRad) * sideA * scale;
-  const Cy = Math.sin(bRad) * sideA * scale;
-  return `M 0 0 L ${Bx.toFixed(1)} 0 L ${Cx.toFixed(1)} ${Cy.toFixed(1)} Z`;
-}
-
-function sectorPath(angleDeg: number, radius: number): string {
-  const endRad = angleDeg * DEG;
-  const ex = Math.cos(endRad) * radius;
-  const ey = -Math.sin(endRad) * radius;
-  const largeArc = angleDeg > 180 ? 1 : 0;
-  return `M 0 0 L ${radius} 0 A ${radius} ${radius} 0 ${largeArc} 0 ${ex.toFixed(2)} ${ey.toFixed(2)} Z`;
+// 根据 SVG 顺时针角度（0°向右，-90°向上，180°向左）绘制从 startDeg 到 endDeg 的扇形路径
+function sectorArcPath(startDeg: number, endDeg: number, radius: number): string {
+  const sRad = startDeg * DEG;
+  const eRad = endDeg * DEG;
+  const sx = Math.cos(sRad) * radius;
+  const sy = Math.sin(sRad) * radius;
+  const ex = Math.cos(eRad) * radius;
+  const ey = Math.sin(eRad) * radius;
+  const sweep = endDeg - startDeg;
+  const largeArc = Math.abs(sweep) > 180 ? 1 : 0;
+  const sweepFlag = sweep >= 0 ? 1 : 0;
+  return `M 0 0 L ${sx.toFixed(2)} ${sy.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} ${sweepFlag} ${ex.toFixed(2)} ${ey.toFixed(2)} Z`;
 }
 
 export default function TriangleAngleSumLab() {
@@ -57,9 +49,9 @@ export default function TriangleAngleSumLab() {
             setIsPlaying(false);
             return 100;
           }
-          return Math.min(prev + 1, 100);
+          return Math.min(prev + 1.5, 100);
         });
-      }, 35);
+      }, 30);
     }
     return () => clearInterval(timer);
   }, [isPlaying]);
@@ -74,20 +66,22 @@ export default function TriangleAngleSumLab() {
   const handleAngleAChange = useCallback((val: number) => {
     setPresetIndex(-1);
     setCustomAngles((prev) => {
-      const a = Math.max(15, Math.min(150, val));
-      const b = Math.max(15, Math.min(180 - a - 15, prev[1]));
+      const a = Math.max(20, Math.min(130, val));
+      const b = Math.max(20, Math.min(180 - a - 20, prev[1]));
       return [a, b, 180 - a - b];
     });
     setTearProgress(0);
+    setIsPlaying(false);
   }, []);
 
   const handleAngleBChange = useCallback((val: number) => {
     setPresetIndex(-1);
     setCustomAngles((prev) => {
-      const b = Math.max(15, Math.min(180 - prev[0] - 15, val));
+      const b = Math.max(20, Math.min(180 - prev[0] - 20, val));
       return [prev[0], b, 180 - prev[0] - b];
     });
     setTearProgress(0);
+    setIsPlaying(false);
   }, []);
 
   const handleReset = useCallback(() => {
@@ -99,91 +93,81 @@ export default function TriangleAngleSumLab() {
 
   const [angleA, angleB] = customAngles;
   const angleC = 180 - angleA - angleB;
-  const angles: [number, number, number] = [angleA, angleB, angleC];
-  const triPath = buildTrianglePath(angles);
 
-  // Triangle vertex positions (SVG coords)
+  // 用正弦定理严格计算三角形三个顶点坐标（底边 AB 水平，C 点在上方）
+  const baseLen = 220;
   const aRad = angleA * DEG;
   const bRad = angleB * DEG;
-  const cRad = Math.PI - aRad - bRad;
-  const sideA = Math.sin(cRad);
-  const scale = 260 / sideA;
-  const Bx = Math.sin(aRad) * scale;
-  const Cx = Bx + Math.cos(bRad) * sideA * scale;
-  const Cy = Math.sin(bRad) * sideA * scale;
+  const cRad = angleC * DEG;
+  const sideAC = baseLen * (Math.sin(bRad) / Math.sin(cRad));
+  const rawCx = sideAC * Math.cos(aRad);
+  const rawCy = -sideAC * Math.sin(aRad);
 
-  // Triangle bounding box for centering
-  const triMinX = -10;
-  const triMaxX = Cx + 10;
-  const triMinY = -SECTOR_R - 10;
-  const triMaxY = Cy + SECTOR_R + 10;
-  const triW = triMaxX - triMinX;
-  const triH = triMaxY - triMinY;
-  const triOffsetX = 360 - (triMinX + triMaxX) / 2;
-  const triOffsetY = 155 - (triMinY + triMaxY) / 2;
+  // 若钝角三角形过高或向左伸出太多，按比例自适应缩放以保证稳稳居中在上方画布内
+  const minX = Math.min(0, rawCx);
+  const maxX = Math.max(baseLen, rawCx);
+  const rawW = maxX - minX;
+  const rawH = -rawCy;
+  const fitScale = Math.min(1, 340 / rawW, 145 / rawH);
 
-  // Target positions for the three sectors on the line
-  const targetPositions: [number, number][] = [
-    [360 - angleA * 1.8, LINE_Y],
-    [360 - angleA * 1.8 + angleB * 1.8, LINE_Y],
-    [360 - angleA * 1.8 + angleB * 1.8 + angleC * 1.8, LINE_Y],
+  const Bx = baseLen * fitScale;
+  const Cx = rawCx * fitScale;
+  const Cy = rawCy * fitScale;
+
+  const sMinX = Math.min(0, Cx);
+  const sMaxX = Math.max(Bx, Cx);
+  const triOffsetX = 360 - (sMinX + sMaxX) / 2;
+  const triOffsetY = 215; // 底边 y = 215
+
+  const ax = triOffsetX;
+  const ay = triOffsetY;
+  const bx = triOffsetX + Bx;
+  const by = triOffsetY;
+  const cx = triOffsetX + Cx;
+  const cy = triOffsetY + Cy;
+
+  // 三个扇形在原三角形里的精确跨度（SVG 角度：0°向右，-90°向上）
+  // A 在左下角：边 AB 向右 (0°)，边 AC 方向 (-angleA°) => 扇形 [-angleA, 0]
+  // B 在右下角：边 BA 向左 (-180°)，边 BC 方向 (-180° + angleB°) => 扇形 [-180, -180 + angleB]
+  // C 在上方：边 CA 方向 (180 - angleA)°，边 CB 方向 (angleB)° => 扇形 [angleB, 180 - angleA]
+  const sectorConfigs = [
+    {
+      label: `${angleA}°`,
+      sx: ax,
+      sy: ay,
+      span: angleA,
+      srcStart: -angleA,
+      dstStart: -180,
+      fill: '#ef4444',
+      stroke: '#b91c1c',
+    },
+    {
+      label: `${angleB}°`,
+      sx: bx,
+      sy: by,
+      span: angleB,
+      srcStart: -180,
+      dstStart: -180 + angleA,
+      fill: '#3b82f6',
+      stroke: '#1d4ed8',
+    },
+    {
+      label: `${angleC}°`,
+      sx: cx,
+      sy: cy,
+      span: angleC,
+      srcStart: angleB,
+      dstStart: -180 + angleA + angleB,
+      fill: '#22c55e',
+      stroke: '#15803d',
+    },
   ];
-
-  // Source positions (triangle vertices)
-  const sourcePositions: [number, number][] = [
-    [triOffsetX, triOffsetY],
-    [triOffsetX + Bx, triOffsetY],
-    [triOffsetX + Cx, triOffsetY + Cy],
-  ];
-
-  // Target rotations (cumulative start angles for each sector on the line)
-  const targetRotations = [180, 180 - angleB, 180 - angleC];
 
   const t = tearProgress / 100;
   const easeT = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-  const sectorColors = [
-    { fill: '#ef4444', stroke: '#b91c1c', text: '#dc2626' },
-    { fill: '#3b82f6', stroke: '#1d4ed8', text: '#2563eb' },
-    { fill: '#22c55e', stroke: '#15803d', text: '#16a34a' },
-  ];
-
-  const renderSector = (idx: number) => {
-    const [sx, sy] = sourcePositions[idx];
-    const [tx, ty] = targetPositions[idx];
-    const cx = sx + (tx - sx) * easeT;
-    const cy = sy + (ty - sy) * easeT;
-    const rot = 0 + (targetRotations[idx] - 0) * easeT;
-    const col = sectorColors[idx];
-    const path = sectorPath(angles[idx], SECTOR_R);
-
-    // Label position: midpoint of the sector arc
-    const midAngle = (angles[idx] / 2) * DEG;
-    const labelR = SECTOR_R * 0.65;
-    const lx = Math.cos(midAngle - rot * DEG) * labelR;
-    const ly = -Math.sin(midAngle - rot * DEG) * labelR;
-
-    return (
-      <g key={idx} transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})`}>
-        <path d={path} fill={col.fill} stroke={col.stroke} strokeWidth="2" opacity="0.85" />
-        <text
-          x={lx.toFixed(1)}
-          y={(ly + 4).toFixed(1)}
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="900"
-          fill="#ffffff"
-          style={{ pointerEvents: 'none' }}
-        >
-          {angles[idx]}°
-        </text>
-      </g>
-    );
-  };
-
   return (
     <div className={styles.labContainer}>
-      {/* Toolbar */}
       <div className={styles.labToolbar}>
         <div className={styles.labTitle}>
           <Sparkles size={18} color="#2563eb" />
@@ -199,60 +183,65 @@ export default function TriangleAngleSumLab() {
         </div>
       </div>
 
-      {/* SVG Canvas */}
       <div className={styles.canvasWrapper} style={{ minHeight: '430px', padding: '16px' }}>
         <svg viewBox="0 0 720 400" width="100%" height="400" style={{ maxWidth: '720px' }}>
-          {/* Title */}
-          <text x="360" y="28" textAnchor="middle" fontSize="22" fontWeight="900" fill="#0f172a">
-            {'三角形内角和验证'}
+          {/* 标题与实时度数 */}
+          <text x="360" y="26" textAnchor="middle" fontSize="18" fontWeight="900" fill="#0f172a">
+            三角形内角和验证（撕角拼平角）
           </text>
-          <text x="360" y="50" textAnchor="middle" fontSize="12" fontWeight="700" fill="#475569">
-            {`∠A = ${angleA}°  ∠B = ${angleB}°  ∠C = ${angleC}°  →  和 = ${angleA + angleB + angleC}°`}
+          <text x="360" y="48" textAnchor="middle" fontSize="13" fontWeight="700" fill="#475569">
+            {`∠A = ${angleA}°   ∠B = ${angleB}°   ∠C = ${angleC}°   →   ∠A + ∠B + ∠C = 180°`}
           </text>
 
-          {/* Triangle outline (fades as tear progresses) */}
-          <g transform={`translate(${triOffsetX}, ${triOffsetY})`}>
-            <path
-              d={triPath}
-              fill="none"
-              stroke="#334155"
-              strokeWidth="2.5"
-              opacity={Math.max(0, 1 - easeT * 1.5)}
-            />
-            {/* Vertex labels */}
-            <text x="-8" y="-12" textAnchor="middle" fontSize="13" fontWeight="900" fill="#dc2626" opacity={Math.max(0, 1 - easeT * 2)}>A</text>
-            <text x={Bx} y="-12" textAnchor="middle" fontSize="13" fontWeight="900" fill="#2563eb" opacity={Math.max(0, 1 - easeT * 2)}>B</text>
-            <text x={Cx + 8} y={Cy - 8} textAnchor="middle" fontSize="13" fontWeight="900" fill="#16a34a" opacity={Math.max(0, 1 - easeT * 2)}>C</text>
-          </g>
+          {/* 基准平角直线 */}
+          <line x1="120" y1={LINE_Y} x2="600" y2={LINE_Y} stroke="#cbd5e1" strokeWidth="2" strokeDasharray="6 4" />
+          <circle cx="360" cy={LINE_Y} r="4" fill="#64748b" />
+          <text x="612" y={LINE_Y + 4} fontSize="11.5" fontWeight="700" fill="#64748b">平角线 (180°)</text>
 
-          {/* Three animated sectors */}
-          {renderSector(0)}
-          {renderSector(1)}
-          {renderSector(2)}
+          {/* 原始三角形轮廓 */}
+          <polygon
+            points={`${ax},${ay} ${bx},${by} ${cx},${cy}`}
+            fill="rgba(59,130,246,0.06)"
+            stroke="#334155"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            opacity={Math.max(0.18, 1 - easeT * 0.85)}
+          />
+          <text x={ax - 14} y={ay + 14} textAnchor="middle" fontSize="13" fontWeight="900" fill="#dc2626" opacity={Math.max(0, 1 - easeT * 2)}>A</text>
+          <text x={bx + 14} y={by + 14} textAnchor="middle" fontSize="13" fontWeight="900" fill="#2563eb" opacity={Math.max(0, 1 - easeT * 2)}>B</text>
+          <text x={cx} y={cy - 12} textAnchor="middle" fontSize="13" fontWeight="900" fill="#16a34a" opacity={Math.max(0, 1 - easeT * 2)}>C</text>
 
-          {/* Target line (appears during tear) */}
-          {tearProgress > 5 && (
-            <g opacity={Math.min(1, (tearProgress - 5) / 30)}>
-              <line x1="60" y1={LINE_Y} x2="660" y2={LINE_Y} stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="6 4" />
-              <text x="670" y={LINE_Y + 4} fontSize="11" fontWeight="700" fill="#64748b">平角</text>
-            </g>
-          )}
+          {/* 三个严格共点无缝拼接的动态扇形内角 */}
+          {sectorConfigs.map((cfg, idx) => {
+            const curX = cfg.sx + (360 - cfg.sx) * easeT;
+            const curY = cfg.sy + (LINE_Y - cfg.sy) * easeT;
+            const curStart = cfg.srcStart + (cfg.dstStart - cfg.srcStart) * easeT;
+            const curEnd = curStart + cfg.span;
+            const path = sectorArcPath(curStart, curEnd, SECTOR_R);
+            const midRad = ((curStart + curEnd) / 2) * DEG;
+            const lx = Math.cos(midRad) * (SECTOR_R * 0.64);
+            const ly = Math.sin(midRad) * (SECTOR_R * 0.64);
 
-          {/* Result banner */}
-          {tearProgress >= 95 && (
-            <g>
-              <rect x="160" y={LINE_Y + 18} width="400" height="48" rx="10" fill="#ecfdf5" stroke="#22c55e" strokeWidth="2.5" />
-              <text x="360" y={LINE_Y + 38} textAnchor="middle" fontSize="16" fontWeight="900" fill="#15803d">
-                {`${angleA}° + ${angleB}° + ${angleC}° = 180°`}
-              </text>
-              <text x="360" y={LINE_Y + 56} textAnchor="middle" fontSize="12" fontWeight="700" fill="#166534">
-                三个内角拼成一个平角，三角形内角和恒为 180°！
-              </text>
-            </g>
-          )}
+            return (
+              <g key={idx} transform={`translate(${curX.toFixed(1)}, ${curY.toFixed(1)})`}>
+                <path d={path} fill={cfg.fill} stroke={cfg.stroke} strokeWidth="2" opacity="0.88" />
+                <text
+                  x={lx.toFixed(1)}
+                  y={(ly + 4).toFixed(1)}
+                  textAnchor="middle"
+                  fontSize="10.5"
+                  fontWeight="900"
+                  fill="#ffffff"
+                  style={{ pointerEvents: 'none' }}
+                >
+                  {cfg.label}
+                </text>
+              </g>
+            );
+          })}
 
-          {/* Legend */}
-          <g transform="translate(20, 70)">
+          {/* 图例 */}
+          <g transform="translate(24, 72)">
             <rect x="0" y="0" width="14" height="14" rx="3" fill="#ef4444" />
             <text x="20" y="12" fontSize="12" fontWeight="700" fill="#dc2626">{`∠A = ${angleA}°`}</text>
             <rect x="0" y="22" width="14" height="14" rx="3" fill="#3b82f6" />
@@ -261,20 +250,24 @@ export default function TriangleAngleSumLab() {
             <text x="20" y="56" fontSize="12" fontWeight="700" fill="#16a34a">{`∠C = ${angleC}°`}</text>
           </g>
 
-          {/* Help hint */}
-          {tearProgress === 0 && (
-            <g transform="translate(540, 80)">
-              <HelpCircle size={16} color="#94a3b8" />
-              <text x="22" y="12" fontSize="11" fontWeight="600" fill="#94a3b8">拖动下方滑块撕角</text>
+          {/* 拼成平角结果横幅 */}
+          {tearProgress >= 95 && (
+            <g transform="translate(160, 344)">
+              <rect x="0" y="0" width="400" height="44" rx="10" fill="#ecfdf5" stroke="#22c55e" strokeWidth="2" />
+              <text x="200" y="20" textAnchor="middle" fontSize="14.5" fontWeight="900" fill="#15803d">
+                {`${angleA}° + ${angleB}° + ${angleC}° = 180°`}
+              </text>
+              <text x="200" y="36" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#166534">
+                三个内角无缝拼成一个半圆平角，内角和恒等于 180°！
+              </text>
             </g>
           )}
         </svg>
       </div>
 
-      {/* Controls Panel */}
+      {/* 底部控制面板 */}
       <div className={styles.sliderPanel}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', width: '100%' }}>
-          {/* Preset buttons */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.825rem', fontWeight: 600, color: '#64748b' }}>切换三角形：</span>
             {TRIANGLE_PRESETS.map((p, idx) => (
@@ -289,91 +282,64 @@ export default function TriangleAngleSumLab() {
             ))}
           </div>
 
-          {/* Angle sliders */}
-          <div className={styles.sliderGroup}>
-            <div className={styles.sliderLabel}>
-              <span style={{ color: '#dc2626', fontWeight: 800 }}>∠A</span>
-              <span className={styles.sliderValue}>{angleA}°</span>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
+            <div className={styles.sliderGroup}>
+              <label className={styles.sliderLabel}>∠A ({angleA}°)</label>
+              <input
+                type="range"
+                min={20}
+                max={130}
+                value={angleA}
+                onChange={(e) => handleAngleAChange(Number(e.target.value))}
+                className={styles.sliderInput}
+              />
             </div>
-            <input
-              type="range"
-              min={15}
-              max={150}
-              value={angleA}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleAngleAChange(Number(e.target.value))}
-              className={styles.sliderInput}
-              style={{ accentColor: '#ef4444' }}
-            />
-          </div>
-
-          <div className={styles.sliderGroup}>
-            <div className={styles.sliderLabel}>
-              <span style={{ color: '#2563eb', fontWeight: 800 }}>∠B</span>
-              <span className={styles.sliderValue}>{angleB}°</span>
-            </div>
-            <input
-              type="range"
-              min={15}
-              max={150}
-              value={angleB}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleAngleBChange(Number(e.target.value))}
-              className={styles.sliderInput}
-              style={{ accentColor: '#3b82f6' }}
-            />
-          </div>
-
-          <div className={styles.sliderGroup}>
-            <div className={styles.sliderLabel}>
-              <span style={{ color: '#16a34a', fontWeight: 800 }}>∠C（自动计算）</span>
-              <span className={styles.sliderValue}>{angleC}°</span>
-            </div>
-            <div style={{ height: '6px', borderRadius: '3px', background: '#dcfce7', position: 'relative' }}>
-              <div style={{ width: `${(angleC / 150) * 100}%`, height: '100%', borderRadius: '3px', background: '#22c55e' }} />
+            <div className={styles.sliderGroup}>
+              <label className={styles.sliderLabel}>∠B ({angleB}°)</label>
+              <input
+                type="range"
+                min={20}
+                max={130}
+                value={angleB}
+                onChange={(e) => handleAngleBChange(Number(e.target.value))}
+                className={styles.sliderInput}
+              />
             </div>
           </div>
 
-          {/* Tear progress slider + play button */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', borderTop: '1px solid #f1f5f9', paddingTop: '10px' }}>
-            <button
-              className="btn btn-primary"
-              onClick={() => {
-                if (tearProgress >= 100) setTearProgress(0);
-                setIsPlaying(!isPlaying);
-              }}
-              style={{ padding: '8px 16px', fontSize: '0.85rem' }}
-            >
-              {isPlaying ? <Pause size={15} /> : <Play size={15} />}
-              <span>{isPlaying ? '暂停' : tearProgress >= 100 ? '重新播放' : '撕角拼平角'}</span>
-            </button>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', borderTop: '1px solid #f1f5f9', paddingTop: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <button
+                className="btn btn-primary"
+                onClick={() => {
+                  if (tearProgress >= 100) setTearProgress(0);
+                  setIsPlaying((p) => !p);
+                }}
+                style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+              >
+                {isPlaying ? <Pause size={15} /> : <Play size={15} />}
+                <span>{isPlaying ? '暂停' : tearProgress >= 100 ? '重新撕角拼合' : '一键撕角拼平角'}</span>
+              </button>
+              <button className="btn btn-secondary" onClick={handleReset} style={{ padding: '8px 12px', fontSize: '0.85rem' }}>
+                <RotateCcw size={14} />
+                <span>重置</span>
+              </button>
+            </div>
 
-            <div style={{ flex: 1 }}>
-              <div className={styles.sliderLabel}>
-                <span>撕角进度</span>
-                <span className={styles.sliderValue}>{tearProgress}%</span>
-              </div>
+            <div className={styles.sliderGroup} style={{ flex: '1 1 200px', maxWidth: '300px' }}>
+              <label className={styles.sliderLabel}>拼合进度 ({Math.round(tearProgress)}%)</label>
               <input
                 type="range"
                 min={0}
                 max={100}
-                value={tearProgress}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                value={Math.round(tearProgress)}
+                onChange={(e) => {
                   setIsPlaying(false);
                   setTearProgress(Number(e.target.value));
                 }}
                 className={styles.sliderInput}
-                style={{ accentColor: '#f59e0b' }}
               />
             </div>
-
-            <button
-              className="btn btn-secondary"
-              onClick={handleReset}
-              style={{ padding: '8px 12px', fontSize: '0.85rem' }}
-              title="重置"
-            >
-              <RotateCcw size={14} />
-              <span>重置</span>
-            </button>
           </div>
         </div>
       </div>

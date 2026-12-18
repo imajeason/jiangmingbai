@@ -37,16 +37,17 @@ export default function InverseProportionLab() {
   };
 
   // Geometry area calculations (left panel)
-  const geoMaxW: number = 200;
-  const geoMaxH: number = 200;
-  const rectW: number = (xVal / 12) * geoMaxW;
-  const rectH: number = (yVal / 12) * geoMaxH;
+  const geoMaxW: number = 170;
+  const geoMaxH: number = 180;
+  const boxScale: number = k === 36 ? 5 : k === 24 ? 7.5 : 14;
+  const rectW: number = Math.min(geoMaxW, xVal * boxScale);
+  const rectH: number = Math.min(geoMaxH, yVal * boxScale);
 
   // Coordinate system calculations (right panel)
-  const originX: number = 480;
-  const originY: number = 300;
-  const scaleX: number = 22;
-  const scaleY: number = 18;
+  const originX: number = 340;
+  const originY: number = 295;
+  const scaleX: number = 24;
+  const scaleY: number = k === 36 ? 6.2 : k === 24 ? 9 : 16;
 
   const pointSvgX: number = originX + xVal * scaleX;
   const pointSvgY: number = originY - yVal * scaleY;
@@ -112,7 +113,7 @@ export default function InverseProportionLab() {
 
           {/* Title */}
           <text x="360" y="22" textAnchor="middle" fontSize="15" fontWeight="900" fill="#1e1b4b">
-            面积 = {'\u00D7'}{'\u00D7'} y = {k}（积一定）— 拖动底边 x，观察高 y 如何反方向变化！
+            面积 = x {'\u00D7'} y = {k}（积一定）— 拖动底边 x，观察高 y 如何反方向变化！
           </text>
 
           {/* LEFT: Dynamic rectangle area */}
@@ -124,8 +125,8 @@ export default function InverseProportionLab() {
 
             {/* Rectangle */}
             <rect
-              x={30 + (geoMaxW - rectW) / 2}
-              y={40 + (geoMaxH - rectH)}
+              x={68 + (geoMaxW - rectW) / 2}
+              y={45 + (geoMaxH - rectH)}
               width={rectW}
               height={rectH}
               rx="4"
@@ -136,34 +137,34 @@ export default function InverseProportionLab() {
             />
 
             {/* Dimension labels */}
-            <text x={30 + geoMaxW / 2} y={40 + geoMaxH + 20} textAnchor="middle" fontSize="13" fontWeight="800" fill="#1e1b4b">
+            <text x={68 + geoMaxW / 2} y={45 + geoMaxH + 18} textAnchor="middle" fontSize="13" fontWeight="800" fill="#1e1b4b">
               {`底 x = ${xVal.toFixed(1)}`}
             </text>
             <text
-              x={30 - 8}
-              y={40 + (geoMaxH - rectH) / 2 + rectH / 2}
+              x={60}
+              y={45 + (geoMaxH - rectH) + rectH / 2 + 4}
               textAnchor="end"
-              fontSize="13"
+              fontSize="12"
               fontWeight="800"
               fill="#1e1b4b"
             >
-              {`高 y = ${yVal.toFixed(1)}`}
+              {`高 y=${yVal.toFixed(1)}`}
             </text>
 
             {/* Area annotation inside rectangle */}
             <text
-              x={30 + geoMaxW / 2}
-              y={40 + (geoMaxH - rectH) / 2 + rectH / 2 - 8}
+              x={68 + geoMaxW / 2}
+              y={45 + (geoMaxH - rectH) + rectH / 2 - 6}
               textAnchor="middle"
-              fontSize="14"
+              fontSize="13"
               fontWeight="900"
               fill="#ffffff"
             >
               {`面积 = ${k}`}
             </text>
             <text
-              x={30 + geoMaxW / 2}
-              y={40 + (geoMaxH - rectH) / 2 + rectH / 2 + 12}
+              x={68 + geoMaxW / 2}
+              y={45 + (geoMaxH - rectH) + rectH / 2 + 12}
               textAnchor="middle"
               fontSize="11"
               fontWeight="700"
@@ -188,7 +189,7 @@ export default function InverseProportionLab() {
 
             {/* Grid lines */}
             {Array.from({ length: 13 }).map((_, i) => (
-              <line key={`gx${i}`} x1={480 - 300 + (i + 1) * scaleX} y1="30" x2={480 - 300 + (i + 1) * scaleX} y2="290" stroke="#e2e8f0" strokeWidth="0.5" />
+              <line key={`gx${i}`} x1={originX - 300 + (i + 1) * scaleX} y1="30" x2={originX - 300 + (i + 1) * scaleX} y2={originY - 40} stroke="#e2e8f0" strokeWidth="0.5" />
             ))}
             {Array.from({ length: 14 }).map((_, i) => (
               <line key={`gy${i}`} x1={originX - 300} y1={originY - 40 - i * scaleY} x2="390" y2={originY - 40 - i * scaleY} stroke="#e2e8f0" strokeWidth="0.5" />
@@ -244,7 +245,7 @@ export default function InverseProportionLab() {
                   const pts: string[] = [];
                   for (let xv = 0.5; xv <= 13; xv += 0.15) {
                     const yv = k / xv;
-                    if (yv > 14 || yv < 0) continue;
+                    if (yv > (k === 36 ? 36 : k === 24 ? 24 : 14) || yv < 0) continue;
                     const sx = (originX - 300) + xv * scaleX;
                     const sy = (originY - 40) - yv * scaleY;
                     pts.push(`${sx},${sy}`);

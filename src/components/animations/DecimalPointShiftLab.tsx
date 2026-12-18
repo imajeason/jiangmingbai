@@ -52,11 +52,6 @@ const SLOT_H = 56;
 
 /* ── 工具函数 ─────────────────────────────────────── */
 
-function getDigits(v: number): string[] {
-  const s = v.toFixed(3);
-  return s.split('').filter((c) => c !== '.');
-}
-
 function formatNum(n: number): string {
   if (Number.isInteger(n)) return String(n);
   const s = n.toFixed(10).replace(/0+$/, '').replace(/\.$/, '');
@@ -73,7 +68,9 @@ export default function DecimalPointShiftLab() {
 
   const baseValue: number = PRESETS[presetIdx].value;
   const currentValue: number = Math.round(baseValue * Math.pow(10, shiftAmt) * 1e6) / 1e6;
-  const digits: string[] = getDigits(currentValue);
+  const formattedParts = formatNum(currentValue).split('.');
+  const intPart = formattedParts[0] || '0';
+  const fracPart = formattedParts[1] || '';
   const activeBtn: ShiftBtn | undefined = SHIFT_BTNS.find((b) => b.shift === shiftAmt);
 
   /* 动画触发 */
@@ -101,10 +98,16 @@ export default function DecimalPointShiftLab() {
   /* 计算每个数位格应显示的字符 */
   const getSlotContent = (slotIdx: number): string | null => {
     if (slotIdx < 4) {
-      return digits[slotIdx] !== undefined ? digits[slotIdx] : '0';
+      if (intPart.length > 4) {
+        if (slotIdx === 0) return intPart.slice(0, intPart.length - 3);
+        return intPart[intPart.length - 4 + slotIdx];
+      }
+      const posFromLeft = slotIdx - (4 - intPart.length);
+      if (posFromLeft < 0) return null;
+      return intPart[posFromLeft];
     }
     const fracIdx = slotIdx - 4;
-    return digits[4 + fracIdx] !== undefined ? digits[4 + fracIdx] : null;
+    return fracIdx < fracPart.length ? fracPart[fracIdx] : null;
   };
 
   /* 小数点位置：个位右侧 */
