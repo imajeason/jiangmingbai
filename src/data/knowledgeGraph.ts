@@ -557,5 +557,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   // 乘法表全景与速算进阶（九九乘法表 → 十九以内印度乘法表）
   { from: 'multiplication-table-7-to-9', to: 'multiplication-table-9x9', label: '7~9口诀汇总到完整九九乘法表45句与对称背诵诀窍' },
   { from: 'multiplication-table-9x9', to: 'multiplication-table-19x19', label: '九九乘法表进阶到19×19印度乘法速算与高频平方数' },
+
+  // 二年级课标核心第四批（7~9口诀求商、有余数除法应用、几百几十减法、加法估算、身体尺）
+  { from: 'multiplication-table-7-to-9', to: 'quotient-table-7-to-9', label: '7~9乘法口诀逆推到表内大数求商' },
+  { from: 'division-with-remainder', to: 'remainder-division-applications', label: '有余数除法实战：租船进一法与买面包去尾法' },
+  { from: 'hundreds-tens-addition', to: 'hundreds-tens-subtraction', label: '几百几十进位加法到退位借一当十口算减法' },
+  { from: 'comparing-numbers-10000', to: 'addition-estimation', label: '万以内比大小到购物钱够不够的同向估算' },
+  { from: 'knowing-meters', to: 'body-rulers-measurement', label: '认识米与厘米到运用拃/脚/步/庹身体尺估测' },
 ];
 

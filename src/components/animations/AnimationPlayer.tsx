@@ -69,6 +69,11 @@ import MulDivRelationsLab from './MulDivRelationsLab';
 import HundredsTensAddLab from './HundredsTensAddLab';
 import MultiplicationTable9x9Lab from './MultiplicationTable9x9Lab';
 import MultiplicationTable19x19Lab from './MultiplicationTable19x19Lab';
+import QuotientTable79Lab from './QuotientTable79Lab';
+import RemainderAppLab from './RemainderAppLab';
+import HundredsTensSubLab from './HundredsTensSubLab';
+import AdditionEstimationLab from './AdditionEstimationLab';
+import BodyRulersLab from './BodyRulersLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -342,6 +347,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <MultiplicationTable9x9Lab />;
     case 'multiplication-table-19x19':
       return <MultiplicationTable19x19Lab />;
+    case 'quotient-table-7-to-9':
+      return <QuotientTable79Lab />;
+    case 'remainder-division-applications':
+      return <RemainderAppLab />;
+    case 'hundreds-tens-subtraction':
+      return <HundredsTensSubLab />;
+    case 'addition-estimation':
+      return <AdditionEstimationLab />;
+    case 'body-rulers-measurement':
+      return <BodyRulersLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
