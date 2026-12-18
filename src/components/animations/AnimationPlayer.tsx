@@ -42,6 +42,11 @@ import PercentageGridLab from './PercentageGridLab';
 import ProportionScaleLab from './ProportionScaleLab';
 import DirectProportionLab from './DirectProportionLab';
 import InverseProportionLab from './InverseProportionLab';
+import EightDirectionsLab from './EightDirectionsLab';
+import QuotientInvarianceLab from './QuotientInvarianceLab';
+import CuboidVolumeLab from './CuboidVolumeLab';
+import RotationMotionLab from './RotationMotionLab';
+import DivideByDecimalLab from './DivideByDecimalLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -261,6 +266,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DirectProportionLab />;
     case 'inverse-proportion-curve':
       return <InverseProportionLab />;
+    case 'eight-compass-directions':
+      return <EightDirectionsLab />;
+    case 'quotient-invariance-law':
+      return <QuotientInvarianceLab />;
+    case 'cuboid-volume-blocks':
+      return <CuboidVolumeLab />;
+    case 'geometric-rotation-90':
+      return <RotationMotionLab />;
+    case 'dividing-by-decimal':
+      return <DivideByDecimalLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

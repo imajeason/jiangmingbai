@@ -207,6 +207,12 @@ MANUAL_MAP = {
     'proportion-cross-product': [('cnm_p210', '比例的意义和基本性质')],
     'direct-proportion-graph': [('cnm_p213', '正比例')],
     'inverse-proportion-curve': [('cnm_p214', '反比例')],
+    # --- 2026-12 本地模型协作第 6 批：5 个三~五年级核心课标知识点 ---
+    'eight-compass-directions': [('cnm_p082', '东北、东南、西北、西南')],
+    'quotient-invariance-law': [('cnm_p107', '商不变的规律')],
+    'cuboid-volume-blocks': [('cnm_p163', '长方体和正方体的体积')],
+    'geometric-rotation-90': [('cnm_p171', '旋转')],
+    'dividing-by-decimal': [('cnm_p138', '一个数除以小数')],
 }
 
 # 自动匹配阈值

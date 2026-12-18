@@ -41,6 +41,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'understanding-multiples',
       'multiplication-array',
       'meaning-of-division',
+      'quotient-invariance-law',
       'addition-multiplication-principles',
       'periodic-patterns',
       'magic-square-number-array',
@@ -82,6 +83,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'recognizing-3d-shapes',
       'recognizing-2d-shapes',
       'compass-directions',
+      'eight-compass-directions',
       'ordered-pair-coordinates',
       'line-ray-segment',
       'measuring-centimeters',
@@ -92,6 +94,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'acute-right-obtuse-angles',
       'angle-measurement-protractor',
       'axial-symmetry-folding',
+      'geometric-rotation-90',
       'trapezoid-area-derivation',
       'triangle-inequality',
       'triangle-angle-sum',
@@ -100,6 +103,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'triangle-area-parallelogram',
       'half-model-geometry',
       'cube-nets-folding',
+      'cuboid-volume-blocks',
       'cube-coloring-cutting',
       'bird-head-model-geometry',
       'butterfly-model-geometry',
@@ -235,6 +239,7 @@ export const MODULE_CATEGORIES: ModuleCategory[] = [
       'percentage-meaning-grid',
       'recognizing-decimals',
       'decimal-point-shift',
+      'dividing-by-decimal',
       'negative-numbers-numberline',
       'proportional-distribution-sharing',
       'proportion-cross-product',
@@ -508,5 +513,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'proportional-distribution-sharing', to: 'proportion-cross-product', label: '比的意义到比例等式与内项积等于外项积' },
   { from: 'proportion-cross-product', to: 'direct-proportion-graph', label: '比例关系到商一定的正比例直线图像' },
   { from: 'direct-proportion-graph', to: 'inverse-proportion-curve', label: '正比例直线对比积一定的反比例双曲线' },
+
+  // 三~五年级课标核心（八方位、商不变与余数、长方体体积、旋转与除数是小数除法）
+  { from: 'compass-directions', to: 'eight-compass-directions', label: '四正方向拓展到八方位罗盘与观察中心互换' },
+  { from: 'meaning-of-division', to: 'quotient-invariance-law', label: '除法意义到被除数除数同乘除商不变规律' },
+  { from: 'quotient-invariance-law', to: 'dividing-by-decimal', label: '商不变规律支撑除数变整数的小数除法' },
+  { from: 'hidden-cubes-counting', to: 'cuboid-volume-blocks', label: '积木计数到1cm³堆叠长方体体积公式' },
+  { from: 'axial-symmetry-folding', to: 'geometric-rotation-90', label: '轴对称运动到绕中心点O旋转90°三要素' },
 ];
 
