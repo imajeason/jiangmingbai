@@ -32,6 +32,7 @@ export default function ExploreDualView({ topics }: ExploreDualViewProps) {
   const [gradeFilter, setGradeFilter] = useState<GradeFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSlug, setSelectedSlug] = useState<string | null>('swallowtail-model-geometry');
+  const [focusBranchOnly, setFocusBranchOnly] = useState<boolean>(false);
 
   // 映射字典，方便按 slug 快速查找
   const topicMap = useMemo(() => {
@@ -74,50 +75,98 @@ export default function ExploreDualView({ topics }: ExploreDualViewProps) {
     return { incomingEdges: incoming, outgoingEdges: outgoing };
   }, [selectedSlug]);
 
-  // 拓扑图节点分布与布局 (按 4 层纵向展开，自适应排列)
-  const graphNodes = useMemo(() => {
-    const tiers: Record<number, string[]> = {
+  // 拓扑图实际渲染的知识点集合（应用年级筛选、关键词搜索与“只看当前分支”模式）
+  const graphTopics = useMemo(() => {
+    const filtered = topics
+      .filter((t) => matchGrade(t, gradeFilter))
+      .filter((t) => matchSearch(t, searchQuery));
+
+    if (!focusBranchOnly || !selectedSlug) {
+      return filtered;
+    }
+
+    const neighborSet = new Set<string>([selectedSlug]);
+    incomingEdges.forEach((e) => neighborSet.add(e.from));
+    outgoingEdges.forEach((e) => neighborSet.add(e.to));
+
+    return topics.filter((t) => neighborSet.has(t.slug));
+  }, [topics, gradeFilter, searchQuery, focusBranchOnly, selectedSlug, incomingEdges, outgoingEdges]);
+
+  // 拓扑图节点分布与布局（每个层级内自动多行网格换行，彻底杜绝节点重叠）
+  const graphLayout = useMemo(() => {
+    const tiers: Record<number, TopicItem[]> = {
       1: [], // 1~2 年级启蒙
       2: [], // 3~4 年级模型
       3: [], // 5~6 年级高阶
       4: [], // 初中数理
     };
 
-    topics.forEach((t) => {
+    graphTopics.forEach((t) => {
       if (t.stage === 'chuzhong' || t.grade.includes('初')) {
-        tiers[4].push(t.slug);
+        tiers[4].push(t);
       } else if (t.grade.includes('一年级') || t.grade.includes('二年级') || t.grade.includes('一/二年级')) {
-        tiers[1].push(t.slug);
+        tiers[1].push(t);
       } else if (t.grade.includes('三年级') || t.grade.includes('四年级') || t.grade.includes('三/四年级')) {
-        tiers[2].push(t.slug);
+        tiers[2].push(t);
       } else {
-        tiers[3].push(t.slug);
+        tiers[3].push(t);
       }
     });
 
-    const nodeCoords = new Map<string, { x: number; y: number; tier: number }>();
+    const tierMeta: Record<1 | 2 | 3 | 4, string> = {
+      1: 'LEVEL 1 · 低年级数感与空间启蒙 (一至二年级)',
+      2: 'LEVEL 2 · 中年级模型建立与转化 (三至四年级)',
+      3: 'LEVEL 3 · 高年级几何五大模型与综合压轴 (五至六年级)',
+      4: 'LEVEL 4 · 初中数理定理证明与物理公理 (七至九年级)',
+    };
+
     const canvasWidth = 1040;
-    const tierY = { 1: 90, 2: 240, 3: 410, 4: 580 };
+    const maxCols = 9;
+    const padX = 76;
+    const rowHeight = 68;
+    const headerHeight = 36;
+    const bandPadBottom = 18;
+    const bandGap = 18;
 
-    Object.entries(tiers).forEach(([tierStr, slugs]) => {
-      const tierNum = Number(tierStr) as 1 | 2 | 3 | 4;
-      const count = slugs.length;
-      const padding = 70;
-      const step = count > 1 ? (canvasWidth - padding * 2) / (count - 1) : canvasWidth / 2;
+    const nodeCoords = new Map<string, { x: number; y: number; tier: number }>();
+    const bands: { tier: number; label: string; y: number; height: number; count: number }[] = [];
 
-      slugs.forEach((slug, idx) => {
-        // 轻微上下波浪错开，避免水平遮挡
-        const jitterY = (idx % 2 === 0 ? -12 : 12);
-        nodeCoords.set(slug, {
-          x: padding + idx * step,
-          y: tierY[tierNum] + jitterY,
-          tier: tierNum,
-        });
+    let cursorY = 18;
+    ([1, 2, 3, 4] as const).forEach((tierNum) => {
+      const list = tiers[tierNum];
+      if (list.length === 0) return;
+
+      const rows = Math.ceil(list.length / maxCols);
+      const bandHeight = headerHeight + rows * rowHeight + bandPadBottom;
+      bands.push({
+        tier: tierNum,
+        label: `${tierMeta[tierNum]}（${list.length} 个）`,
+        y: cursorY,
+        height: bandHeight,
+        count: list.length,
       });
+
+      list.forEach((t, idx) => {
+        const row = Math.floor(idx / maxCols);
+        const col = idx % maxCols;
+        const itemsInRow = Math.min(maxCols, list.length - row * maxCols);
+        const usableW = canvasWidth - padX * 2;
+        const stepX = itemsInRow > 1 ? usableW / (itemsInRow - 1) : 0;
+        const x = itemsInRow > 1 ? padX + col * stepX : canvasWidth / 2;
+        const y = cursorY + headerHeight + row * rowHeight + 28;
+        nodeCoords.set(t.slug, { x, y, tier: tierNum });
+      });
+
+      cursorY += bandHeight + bandGap;
     });
 
-    return nodeCoords;
-  }, [topics]);
+    return {
+      nodeCoords,
+      bands,
+      width: canvasWidth,
+      height: Math.max(420, cursorY + 12),
+    };
+  }, [graphTopics]);
 
   return (
     <div className={`container ${styles.exploreContainer}`}>
@@ -314,245 +363,281 @@ export default function ExploreDualView({ topics }: ExploreDualViewProps) {
       {/* ================= 视图 2：认知拓扑技能树 (Graph Mode) ================= */}
       {viewMode === 'graph' && (
         <div className={styles.graphContainer}>
-          {/* 左上角图例 */}
+          {/* 顶部工具栏（不再覆盖画布） */}
           <div className={styles.graphToolbar}>
-            <div className={styles.legendIndicator}>
-              <span className={styles.legendDot} style={{ background: '#ea580c' }} />
-              <span>橙色连线：前置基础（卡壳必补）</span>
+            <div className={styles.graphLegendGroup}>
+              <div className={styles.legendIndicator}>
+                <span className={styles.legendDot} style={{ background: '#ea580c' }} />
+                <span>橙色：前置基础（卡壳必补）</span>
+              </div>
+              <div className={styles.legendIndicator}>
+                <span className={styles.legendDot} style={{ background: '#2563eb' }} />
+                <span>蓝色：进阶延伸（学通提优）</span>
+              </div>
+              <span style={{ color: '#94a3b8' }}>
+                当前显示 <strong>{graphTopics.length}</strong> 个节点
+              </span>
             </div>
-            <div className={styles.legendIndicator}>
-              <span className={styles.legendDot} style={{ background: '#2563eb' }} />
-              <span>蓝色连线：进阶延伸（学通提优）</span>
-            </div>
-          </div>
 
-          {/* SVG 拓扑画布 */}
-          <div style={{ width: '100%', overflowX: 'auto', padding: '20px 0' }}>
-            <svg
-              viewBox="0 0 1040 680"
-              style={{ width: '100%', minWidth: '960px', height: '680px', display: 'block' }}
+            <button
+              className={`${styles.gradePill} ${focusBranchOnly ? styles.gradePillActive : ''}`}
+              onClick={() => setFocusBranchOnly((v) => !v)}
+              disabled={!selectedSlug}
             >
-              {/* 年级分层背景横带 */}
-              <rect x="20" y="30" width="1000" height="120" rx="12" fill="#f8fafc" stroke="#f1f5f9" />
-              <text x="36" y="54" fontSize="12" fontWeight="800" fill="#94a3b8">LEVEL 1 · 低年级数感与空间启蒙 (一至二年级)</text>
-
-              <rect x="20" y="170" width="1000" height="140" rx="12" fill="#f8fafc" stroke="#f1f5f9" />
-              <text x="36" y="194" fontSize="12" fontWeight="800" fill="#94a3b8">LEVEL 2 · 中年级模型建立与转化 (三至四年级)</text>
-
-              <rect x="20" y="330" width="1000" height="160" rx="12" fill="#f8fafc" stroke="#f1f5f9" />
-              <text x="36" y="354" fontSize="12" fontWeight="800" fill="#94a3b8">LEVEL 3 · 高年级几何五大模型与综合压轴 (五至六年级)</text>
-
-              <rect x="20" y="510" width="1000" height="140" rx="12" fill="#f8fafc" stroke="#f1f5f9" />
-              <text x="36" y="534" fontSize="12" fontWeight="800" fill="#94a3b8">LEVEL 4 · 初中数理定理证明与物理公理 (七至九年级)</text>
-
-              {/* 渲染连接边 */}
-              {TOPOLOGY_EDGES.map((edge, idx) => {
-                const fromNode = graphNodes.get(edge.from);
-                const toNode = graphNodes.get(edge.to);
-                if (!fromNode || !toNode) return null;
-
-                const isIncoming = selectedSlug === edge.to;
-                const isOutgoing = selectedSlug === edge.from;
-                const isHighlighted = isIncoming || isOutgoing;
-
-                // 曲线贝塞尔路径
-                const midY = (fromNode.y + toNode.y) / 2;
-                const pathData = `M ${fromNode.x} ${fromNode.y} C ${fromNode.x} ${midY}, ${toNode.x} ${midY}, ${toNode.x} ${toNode.y}`;
-
-                return (
-                  <g key={idx}>
-                    <path
-                      d={pathData}
-                      fill="none"
-                      stroke={
-                        isIncoming ? '#ea580c' : isOutgoing ? '#2563eb' : selectedSlug ? '#e2e8f0' : '#cbd5e1'
-                      }
-                      strokeWidth={isHighlighted ? 3 : 1.2}
-                      strokeDasharray={isHighlighted ? 'none' : '4 3'}
-                      opacity={selectedSlug && !isHighlighted ? 0.35 : 1}
-                      markerEnd="url(#arrow)"
-                    />
-                    {isHighlighted && (
-                      <text
-                        x={(fromNode.x + toNode.x) / 2}
-                        y={midY}
-                        fontSize="10"
-                        fontWeight="700"
-                        fill={isIncoming ? '#c2410c' : '#1d4ed8'}
-                        textAnchor="middle"
-                        style={{ background: '#fff' }}
-                      >
-                        {edge.label}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-
-              {/* 箭头标记定义 */}
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8" />
-                </marker>
-              </defs>
-
-              {/* 渲染所有知识点圆圈节点 */}
-              {topics.map((t) => {
-                const coord = graphNodes.get(t.slug);
-                if (!coord) return null;
-
-                const isSelected = selectedSlug === t.slug;
-                const isIncomingSource = incomingEdges.some((e) => e.from === t.slug);
-                const isOutgoingTarget = outgoingEdges.some((e) => e.to === t.slug);
-                const isRelated = isSelected || isIncomingSource || isOutgoingTarget;
-
-                // 节点颜色（按学科区分）
-                const nodeColor =
-                  t.stage === 'chuzhong'
-                    ? '#7c3aed'
-                    : isSelected
-                    ? '#2563eb'
-                    : isIncomingSource
-                    ? '#ea580c'
-                    : isOutgoingTarget
-                    ? '#0284c7'
-                    : '#334155';
-
-                return (
-                  <g
-                    key={t.slug}
-                    onClick={() => setSelectedSlug(t.slug)}
-                    style={{ cursor: 'pointer' }}
-                    opacity={selectedSlug && !isRelated ? 0.35 : 1}
-                  >
-                    {/* 选中高亮光环 */}
-                    {isSelected && (
-                      <circle cx={coord.x} cy={coord.y} r="26" fill="#eff6ff" stroke="#2563eb" strokeWidth="2.5" />
-                    )}
-
-                    {/* 前置节点橙色呼吸环 */}
-                    {isIncomingSource && (
-                      <circle cx={coord.x} cy={coord.y} r="22" fill="#fff7ed" stroke="#ea580c" strokeWidth="2" strokeDasharray="3 3" />
-                    )}
-
-                    {/* 实体圆心 */}
-                    <circle
-                      cx={coord.x}
-                      cy={coord.y}
-                      r={isSelected ? 16 : 12}
-                      fill={nodeColor}
-                      stroke="#ffffff"
-                      strokeWidth="2.5"
-                    />
-
-                    {/* 节点名称文字 */}
-                    <text
-                      x={coord.x}
-                      y={coord.y + 24}
-                      textAnchor="middle"
-                      fontSize={isSelected ? '12' : '10'}
-                      fontWeight={isSelected ? '800' : '600'}
-                      fill={isSelected ? '#1e40af' : '#1e293b'}
-                    >
-                      {t.title.length > 8 ? t.title.slice(0, 8) + '...' : t.title}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+              {focusBranchOnly ? '✓ 已开启：只看当前分支（点击查看全部）' : '🎯 只看当前选中分支'}
+            </button>
           </div>
 
-          {/* 侧边弹出详情抽屉 */}
-          {selectedTopic && (
-            <div className={styles.drawerCard}>
-              <div className={styles.drawerHeader}>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                  <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>
-                    {STAGES[selectedTopic.stage]?.name}
-                  </span>
-                  <span
-                    className="badge"
-                    style={{
-                      fontSize: '0.72rem',
-                      background: `${SUBJECTS[selectedTopic.subject]?.color}15`,
-                      color: SUBJECTS[selectedTopic.subject]?.color,
-                    }}
-                  >
-                    {selectedTopic.grade}
-                  </span>
+          <div className={styles.graphMainLayout}>
+            {/* SVG 拓扑画布（自适应高度，可滚动浏览） */}
+            <div className={styles.graphCanvasScroll}>
+              {graphTopics.length === 0 ? (
+                <div style={{ padding: '60px 20px', textAlign: 'center', color: '#64748b' }}>
+                  未找到匹配的知识点，请调整年级筛选或搜索关键词。
                 </div>
-                <button className={styles.drawerCloseBtn} onClick={() => setSelectedSlug(null)}>
-                  <X size={18} />
-                </button>
-              </div>
+              ) : (
+                <svg
+                  viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
+                  style={{ width: '100%', minWidth: '820px', height: 'auto', display: 'block' }}
+                >
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 9 5 L 0 9 z" fill="#94a3b8" />
+                    </marker>
+                    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ea580c" />
+                    </marker>
+                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb" />
+                    </marker>
+                  </defs>
 
-              <h3 className={styles.drawerTitle}>{selectedTopic.title}</h3>
-              <p className={styles.drawerSummary}>{selectedTopic.summary}</p>
+                  {/* 动态年级分层背景横带 */}
+                  {graphLayout.bands.map((band) => (
+                    <g key={band.tier}>
+                      <rect
+                        x="16"
+                        y={band.y}
+                        width={graphLayout.width - 32}
+                        height={band.height}
+                        rx="12"
+                        fill="#f8fafc"
+                        stroke="#e2e8f0"
+                      />
+                      <text x="32" y={band.y + 23} fontSize="12" fontWeight="800" fill="#64748b">
+                        {band.label}
+                      </text>
+                    </g>
+                  ))}
 
-              {/* 前置依赖溯源列表 */}
-              <div className={styles.drawerSectionTitle}>
-                <span>🚨 前置必修根基（做题卡壳先查这里）：</span>
-              </div>
-              <div className={styles.depList}>
-                {incomingEdges.length > 0 ? (
-                  incomingEdges.map((edge) => {
-                    const pre = topicMap.get(edge.from);
-                    if (!pre) return null;
+                  {/* 渲染连接边（非高亮边弱化，避免 200+ 节点线条杂乱） */}
+                  {TOPOLOGY_EDGES.map((edge, idx) => {
+                    const fromNode = graphLayout.nodeCoords.get(edge.from);
+                    const toNode = graphLayout.nodeCoords.get(edge.to);
+                    if (!fromNode || !toNode) return null;
+
+                    const isIncoming = selectedSlug === edge.to;
+                    const isOutgoing = selectedSlug === edge.from;
+                    const isHighlighted = isIncoming || isOutgoing;
+
+                    const midX = (fromNode.x + toNode.x) / 2;
+                    const midY = (fromNode.y + toNode.y) / 2;
+                    const pathData = `M ${fromNode.x} ${fromNode.y} C ${fromNode.x} ${midY}, ${toNode.x} ${midY}, ${toNode.x} ${toNode.y}`;
+
                     return (
-                      <div
-                        key={edge.from}
-                        className={`${styles.depItem} ${styles.depItemPre}`}
-                        onClick={() => setSelectedSlug(edge.from)}
-                      >
-                        <strong>{pre.title}</strong>
-                        <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>关联：{edge.label}</span>
-                      </div>
+                      <g key={idx}>
+                        <path
+                          d={pathData}
+                          fill="none"
+                          stroke={
+                            isIncoming ? '#ea580c' : isOutgoing ? '#2563eb' : '#cbd5e1'
+                          }
+                          strokeWidth={isHighlighted ? 2.6 : 0.9}
+                          strokeDasharray={isHighlighted ? 'none' : '3 3'}
+                          opacity={selectedSlug && !isHighlighted ? 0.16 : 0.75}
+                          markerEnd={
+                            isIncoming ? 'url(#arrowOrange)' : isOutgoing ? 'url(#arrowBlue)' : 'url(#arrow)'
+                          }
+                        />
+                        {isHighlighted && (
+                          <g>
+                            <rect
+                              x={midX - Math.min(110, edge.label.length * 5.6 + 10)}
+                              y={midY - 9}
+                              width={Math.min(220, edge.label.length * 11.2 + 20)}
+                              height={18}
+                              rx={9}
+                              fill="#ffffff"
+                              stroke={isIncoming ? '#fed7aa' : '#bfdbfe'}
+                              strokeWidth={1}
+                            />
+                            <text
+                              x={midX}
+                              y={midY + 3.5}
+                              fontSize="10"
+                              fontWeight="700"
+                              fill={isIncoming ? '#c2410c' : '#1d4ed8'}
+                              textAnchor="middle"
+                            >
+                              {edge.label.length > 18 ? edge.label.slice(0, 18) + '…' : edge.label}
+                            </text>
+                          </g>
+                        )}
+                      </g>
                     );
-                  })
-                ) : (
-                  <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>
-                    该知识点为底层基础启蒙，无前置门槛，可直接开始！
-                  </div>
-                )}
-              </div>
+                  })}
 
-              {/* 进阶延伸列表 */}
-              <div className={styles.drawerSectionTitle}>
-                <span>🚀 学通后可进阶（知识树生长方向）：</span>
-              </div>
-              <div className={styles.depList}>
-                {outgoingEdges.length > 0 ? (
-                  outgoingEdges.map((edge) => {
-                    const next = topicMap.get(edge.to);
-                    if (!next) return null;
+                  {/* 渲染所有知识点节点 */}
+                  {graphTopics.map((t) => {
+                    const coord = graphLayout.nodeCoords.get(t.slug);
+                    if (!coord) return null;
+
+                    const isSelected = selectedSlug === t.slug;
+                    const isIncomingSource = incomingEdges.some((e) => e.from === t.slug);
+                    const isOutgoingTarget = outgoingEdges.some((e) => e.to === t.slug);
+                    const isRelated = isSelected || isIncomingSource || isOutgoingTarget;
+
+                    const nodeColor =
+                      isSelected
+                        ? '#2563eb'
+                        : isIncomingSource
+                        ? '#ea580c'
+                        : isOutgoingTarget
+                        ? '#0284c7'
+                        : t.stage === 'chuzhong'
+                        ? '#7c3aed'
+                        : '#475569';
+
                     return (
-                      <div
-                        key={edge.to}
-                        className={`${styles.depItem} ${styles.depItemNext}`}
-                        onClick={() => setSelectedSlug(edge.to)}
+                      <g
+                        key={t.slug}
+                        onClick={() => setSelectedSlug(t.slug)}
+                        style={{ cursor: 'pointer' }}
+                        opacity={selectedSlug && !isRelated ? 0.42 : 1}
                       >
-                        <strong>{next.title}</strong>
-                        <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>进阶：{edge.label}</span>
-                      </div>
+                        {isSelected && (
+                          <circle cx={coord.x} cy={coord.y} r="21" fill="#eff6ff" stroke="#2563eb" strokeWidth="2.4" />
+                        )}
+                        {isIncomingSource && (
+                          <circle cx={coord.x} cy={coord.y} r="17" fill="#fff7ed" stroke="#ea580c" strokeWidth="1.8" strokeDasharray="3 2" />
+                        )}
+                        <circle
+                          cx={coord.x}
+                          cy={coord.y}
+                          r={isSelected ? 13 : 10}
+                          fill={nodeColor}
+                          stroke="#ffffff"
+                          strokeWidth="2"
+                        />
+                        <text
+                          x={coord.x}
+                          y={coord.y + 24}
+                          textAnchor="middle"
+                          fontSize={isSelected ? '11.5' : '10'}
+                          fontWeight={isSelected ? '800' : '600'}
+                          fill={isSelected ? '#1e40af' : '#1e293b'}
+                        >
+                          {t.title.length > 7 ? t.title.slice(0, 7) + '…' : t.title}
+                        </text>
+                      </g>
                     );
-                  })
-                ) : (
-                  <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>
-                    已是该分支当前的压轴巅峰考点！
-                  </div>
-                )}
-              </div>
-
-              {/* 跳转进入该知识点详情页 */}
-              <Link
-                href={`/${selectedTopic.stage}/${selectedTopic.subject}/${selectedTopic.slug}`}
-                className={styles.drawerEnterBtn}
-              >
-                <span>进入交互实验室</span>
-                <ArrowRight size={16} />
-              </Link>
+                  })}
+                </svg>
+              )}
             </div>
-          )}
+
+            {/* 侧边详情抽屉（桌面并排不遮挡节点） */}
+            {selectedTopic && (
+              <div className={styles.drawerCard}>
+                <div className={styles.drawerHeader}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                    <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>
+                      {STAGES[selectedTopic.stage]?.name}
+                    </span>
+                    <span
+                      className="badge"
+                      style={{
+                        fontSize: '0.72rem',
+                        background: `${SUBJECTS[selectedTopic.subject]?.color}15`,
+                        color: SUBJECTS[selectedTopic.subject]?.color,
+                      }}
+                    >
+                      {selectedTopic.grade}
+                    </span>
+                  </div>
+                  <button className={styles.drawerCloseBtn} onClick={() => setSelectedSlug(null)}>
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <h3 className={styles.drawerTitle}>{selectedTopic.title}</h3>
+                <p className={styles.drawerSummary}>{selectedTopic.summary}</p>
+
+                {/* 前置依赖溯源列表 */}
+                <div className={styles.drawerSectionTitle}>
+                  <span>🚨 前置必修根基（做题卡壳先查这里）：</span>
+                </div>
+                <div className={styles.depList}>
+                  {incomingEdges.length > 0 ? (
+                    incomingEdges.map((edge) => {
+                      const pre = topicMap.get(edge.from);
+                      if (!pre) return null;
+                      return (
+                        <div
+                          key={edge.from}
+                          className={`${styles.depItem} ${styles.depItemPre}`}
+                          onClick={() => setSelectedSlug(edge.from)}
+                        >
+                          <strong>{pre.title}</strong>
+                          <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>关联：{edge.label}</span>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>
+                      该知识点为底层基础启蒙，无前置门槛，可直接开始！
+                    </div>
+                  )}
+                </div>
+
+                {/* 进阶延伸列表 */}
+                <div className={styles.drawerSectionTitle}>
+                  <span>🚀 学通后可进阶（知识树生长方向）：</span>
+                </div>
+                <div className={styles.depList}>
+                  {outgoingEdges.length > 0 ? (
+                    outgoingEdges.map((edge) => {
+                      const next = topicMap.get(edge.to);
+                      if (!next) return null;
+                      return (
+                        <div
+                          key={edge.to}
+                          className={`${styles.depItem} ${styles.depItemNext}`}
+                          onClick={() => setSelectedSlug(edge.to)}
+                        >
+                          <strong>{next.title}</strong>
+                          <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>进阶：{edge.label}</span>
+                        </div>
+                      );
+                    })
+                  ) : (
+                    <div style={{ fontSize: '0.8rem', color: '#94a3b8', fontStyle: 'italic', padding: '4px 0' }}>
+                      已是该分支当前的压轴巅峰考点！
+                    </div>
+                  )}
+                </div>
+
+                {/* 跳转进入该知识点详情页 */}
+                <Link
+                  href={`/${selectedTopic.stage}/${selectedTopic.subject}/${selectedTopic.slug}`}
+                  className={styles.drawerEnterBtn}
+                >
+                  <span>进入交互实验室</span>
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
