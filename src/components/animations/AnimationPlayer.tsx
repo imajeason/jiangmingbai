@@ -123,6 +123,11 @@ import NumberCodingLab from './NumberCodingLab';
 import StudentIdCodingLab from './StudentIdCodingLab';
 import DailyScheduleLab from './DailyScheduleLab';
 import CalendarDesignerLab from './CalendarDesignerLab';
+import Numbers100MLab from './Numbers100MLab';
+import LargeNumberRoundingLab from './LargeNumberRoundingLab';
+import HowBig100MLab from './HowBig100MLab';
+import ParallelogramTrapezoidLab from './ParallelogramTrapezoidLab';
+import TriangleClassificationLab from './TriangleClassificationLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -504,6 +509,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DailyScheduleLab />;
     case 'calendar-designer':
       return <CalendarDesignerLab />;
+    case 'numbers-within-100m':
+      return <Numbers100MLab />;
+    case 'large-number-rounding':
+      return <LargeNumberRoundingLab />;
+    case 'how-big-is-100m':
+      return <HowBig100MLab />;
+    case 'parallelogram-trapezoid-props':
+      return <ParallelogramTrapezoidLab />;
+    case 'triangle-classification':
+      return <TriangleClassificationLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
