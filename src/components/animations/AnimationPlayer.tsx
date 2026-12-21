@@ -109,6 +109,11 @@ import VerticalDiv1DigitLab from './VerticalDiv1DigitLab';
 import MentalMul1DigitLab from './MentalMul1DigitLab';
 import MentalDiv1DigitLab from './MentalDiv1DigitLab';
 import CalendarSecretsLab from './CalendarSecretsLab';
+import MixedOpsWordLab from './MixedOpsWordLab';
+import MulEstimationLab from './MulEstimationLab';
+import DivisionWordLab from './DivisionWordLab';
+import CompassCompareLab from './CompassCompareLab';
+import DistanceEstimationLab from './DistanceEstimationLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -462,6 +467,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <MentalDiv1DigitLab />;
     case 'calendar-year-month-day':
       return <CalendarSecretsLab />;
+    case 'mixed-ops-word-problems':
+      return <MixedOpsWordLab />;
+    case 'multiplication-estimation':
+      return <MulEstimationLab />;
+    case 'division-word-problems':
+      return <DivisionWordLab />;
+    case 'compass-compare-segments':
+      return <CompassCompareLab />;
+    case 'distance-estimation':
+      return <DistanceEstimationLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
