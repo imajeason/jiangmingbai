@@ -99,6 +99,11 @@ import KilometerTrackLab from './KilometerTrackLab';
 import RectSquarePropsLab from './RectSquarePropsLab';
 import CompareFractionsLab from './CompareFractionsLab';
 import SimpleDecimalAddSubLab from './SimpleDecimalAddSubLab';
+import MixedOpsOrderLab from './MixedOpsOrderLab';
+import MultiplyWithZerosLab from './MultiplyWithZerosLab';
+import OneHalfLab from './OneHalfLab';
+import CompareDecimalsLab from './CompareDecimalsLab';
+import AnglesIntroLab from './AnglesIntroLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -432,6 +437,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CompareFractionsLab />;
     case 'simple-decimal-add-sub':
       return <SimpleDecimalAddSubLab />;
+    case 'mixed-operations-order':
+      return <MixedOpsOrderLab />;
+    case 'multiply-with-zeros':
+      return <MultiplyWithZerosLab />;
+    case 'understanding-one-half':
+      return <OneHalfLab />;
+    case 'comparing-decimals':
+      return <CompareDecimalsLab />;
+    case 'understanding-angles':
+      return <AnglesIntroLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

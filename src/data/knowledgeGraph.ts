@@ -599,5 +599,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'recognizing-2d-shapes', to: 'rectangle-square-properties', label: '平面图形识别深化到长正方形边角特征与包含关系' },
   { from: 'fractions-basics', to: 'comparing-simple-fractions', label: '初步认识分数到同分母/同分子大小比较法则' },
   { from: 'recognizing-decimals', to: 'simple-decimal-add-sub', label: '认识小数到小数点对齐竖式加减法与整数补.0' },
+
+  // 三年级核心第二批（同级与两级混合运算、中间/末尾有0乘法、认识二分之一、小数比大小、角的认识）
+  { from: 'multiply-add-subtract', to: 'mixed-operations-order', label: '乘加乘减拓展到同级从左往右与两级先乘除后加减' },
+  { from: 'multiplication-table-9x9', to: 'multiply-with-zeros', label: '表内乘法拓展到因数中间或末尾有0的笔算竖式' },
+  { from: 'equal-sharing-division', to: 'understanding-one-half', label: '平均分成2份引出分数二分之一与折纸变式' },
+  { from: 'recognizing-decimals', to: 'comparing-decimals', label: '认识一位小数拓展到逐位比较大小与补0避坑' },
+  { from: 'line-ray-segment', to: 'understanding-angles', label: '射线引出角的顶点与边：大小只看张口无关边长' },
 ];
 
