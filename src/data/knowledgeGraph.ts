@@ -606,5 +606,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'equal-sharing-division', to: 'understanding-one-half', label: '平均分成2份引出分数二分之一与折纸变式' },
   { from: 'recognizing-decimals', to: 'comparing-decimals', label: '认识一位小数拓展到逐位比较大小与补0避坑' },
   { from: 'line-ray-segment', to: 'understanding-angles', label: '射线引出角的顶点与边：大小只看张口无关边长' },
+
+  // 三年级核心第三批（口算乘法、笔算乘法、口算除法、笔算除法、年历中的秘密）
+  { from: 'multiplication-table-9x9', to: 'mental-multiplication-1digit', label: '表内乘法拓展到整十整百与两位数拆分口算' },
+  { from: 'mental-multiplication-1digit', to: 'vertical-multiplication-1digit', label: '口算拆分原理进阶到多位数乘一位数进位笔算竖式' },
+  { from: 'quotient-table-7-to-9', to: 'mental-division-1digit', label: '表内口诀求商拓展到整十整百与几百几十口算除法' },
+  { from: 'mental-division-1digit', to: 'vertical-division-1digit', label: '口算除法进阶到除数是一位数笔算竖式五步法' },
+  { from: 'time-units-hms', to: 'calendar-year-month-day', label: '时分秒短时间单位拓展到年月日与平年闰年规律' },
 ];
 

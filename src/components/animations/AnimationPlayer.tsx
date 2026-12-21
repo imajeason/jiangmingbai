@@ -104,6 +104,11 @@ import MultiplyWithZerosLab from './MultiplyWithZerosLab';
 import OneHalfLab from './OneHalfLab';
 import CompareDecimalsLab from './CompareDecimalsLab';
 import AnglesIntroLab from './AnglesIntroLab';
+import VerticalMul1DigitLab from './VerticalMul1DigitLab';
+import VerticalDiv1DigitLab from './VerticalDiv1DigitLab';
+import MentalMul1DigitLab from './MentalMul1DigitLab';
+import MentalDiv1DigitLab from './MentalDiv1DigitLab';
+import CalendarSecretsLab from './CalendarSecretsLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -447,6 +452,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CompareDecimalsLab />;
     case 'understanding-angles':
       return <AnglesIntroLab />;
+    case 'vertical-multiplication-1digit':
+      return <VerticalMul1DigitLab />;
+    case 'vertical-division-1digit':
+      return <VerticalDiv1DigitLab />;
+    case 'mental-multiplication-1digit':
+      return <MentalMul1DigitLab />;
+    case 'mental-division-1digit':
+      return <MentalDiv1DigitLab />;
+    case 'calendar-year-month-day':
+      return <CalendarSecretsLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
