@@ -571,5 +571,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'classification-and-sorting', to: 'hierarchical-classification', label: '单一标准分类进阶到两层树状逐层分类' },
   { from: 'multiplication-table-9x9', to: 'multiplication-shopping-problems', label: '九九乘法口诀实战到单价×数量=总价与找零' },
   { from: 'multiply-add-subtract', to: 'two-step-linked-problems', label: '乘加乘减过渡到接力棒式连续两问应用题' },
+
+  // 二年级课标核心第六批（认识时间几时几分、10000以内数的认识、整百整千加减法、选乘法或加法、校园小导游）
+  { from: 'clock-reading', to: 'reading-time-minutes', label: '认整时半时到5分5分数几时几分与防误读' },
+  { from: 'numbers-within-1000', to: 'numbers-within-10000', label: '千以内数拓展到10个一千是一万及含0读写' },
+  { from: 'numbers-within-10000', to: 'whole-hundreds-thousands-add-sub', label: '万以内数位概念到整百整千数换单位口算' },
+  { from: 'meaning-of-multiplication', to: 'choosing-add-or-multiply', label: '乘法意义深化：画图分辨每份相同用×与不同用+' },
+  { from: 'compass-directions', to: 'campus-guide-route', label: '东南西北辨向实战到校园导游路线与返程反转' },
 ];
 

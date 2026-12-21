@@ -79,6 +79,11 @@ import ThreeDigitSubLab from './ThreeDigitSubLab';
 import HierarchicalClassificationLab from './HierarchicalClassificationLab';
 import MultiplicationShoppingLab from './MultiplicationShoppingLab';
 import TwoStepLinkedLab from './TwoStepLinkedLab';
+import ReadingTimeMinutesLab from './ReadingTimeMinutesLab';
+import Numbers10000Lab from './Numbers10000Lab';
+import WholeHundredsAddSubLab from './WholeHundredsAddSubLab';
+import ChooseAddOrMulLab from './ChooseAddOrMulLab';
+import CampusGuideRouteLab from './CampusGuideRouteLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -372,6 +377,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <MultiplicationShoppingLab />;
     case 'two-step-linked-problems':
       return <TwoStepLinkedLab />;
+    case 'reading-time-minutes':
+      return <ReadingTimeMinutesLab />;
+    case 'numbers-within-10000':
+      return <Numbers10000Lab />;
+    case 'whole-hundreds-thousands-add-sub':
+      return <WholeHundredsAddSubLab />;
+    case 'choosing-add-or-multiply':
+      return <ChooseAddOrMulLab />;
+    case 'campus-guide-route':
+      return <CampusGuideRouteLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
