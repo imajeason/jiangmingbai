@@ -578,5 +578,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'numbers-within-10000', to: 'whole-hundreds-thousands-add-sub', label: '万以内数位概念到整百整千数换单位口算' },
   { from: 'meaning-of-multiplication', to: 'choosing-add-or-multiply', label: '乘法意义深化：画图分辨每份相同用×与不同用+' },
   { from: 'compass-directions', to: 'campus-guide-route', label: '东南西北辨向实战到校园导游路线与返程反转' },
+
+  // 二年级课标核心第七批（平均分等分/包含、除法基本应用、乘除综合运用、长度估量解决问题）
+  { from: 'equal-sharing-division', to: 'meaning-of-division', label: '按指定份数平均分（等分）引出除法算式' },
+  { from: 'equal-grouping-division', to: 'meaning-of-division', label: '按每几个一份圈一圈（包含）引出除法算式' },
+  { from: 'meaning-of-division', to: 'basic-division-applications', label: '除法意义落地到两类平均分实际问题与单位辨析' },
+  { from: 'basic-division-applications', to: 'mul-div-mixed-problems', label: '单步除法进阶到先乘后除/先除后乘两步桥梁题' },
+  { from: 'body-rulers-measurement', to: 'length-estimation-solving', label: '身体尺参照物运用到厘米与米单位精准选择' },
 ];
 

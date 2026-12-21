@@ -84,6 +84,11 @@ import Numbers10000Lab from './Numbers10000Lab';
 import WholeHundredsAddSubLab from './WholeHundredsAddSubLab';
 import ChooseAddOrMulLab from './ChooseAddOrMulLab';
 import CampusGuideRouteLab from './CampusGuideRouteLab';
+import EqualSharingLab from './EqualSharingLab';
+import EqualGroupingLab from './EqualGroupingLab';
+import BasicDivisionAppLab from './BasicDivisionAppLab';
+import MulDivMixedLab from './MulDivMixedLab';
+import LengthEstimationLab from './LengthEstimationLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -387,6 +392,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <ChooseAddOrMulLab />;
     case 'campus-guide-route':
       return <CampusGuideRouteLab />;
+    case 'equal-sharing-division':
+      return <EqualSharingLab />;
+    case 'equal-grouping-division':
+      return <EqualGroupingLab />;
+    case 'basic-division-applications':
+      return <BasicDivisionAppLab />;
+    case 'mul-div-mixed-problems':
+      return <MulDivMixedLab />;
+    case 'length-estimation-solving':
+      return <LengthEstimationLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
