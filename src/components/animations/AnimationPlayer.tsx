@@ -89,6 +89,11 @@ import EqualGroupingLab from './EqualGroupingLab';
 import BasicDivisionAppLab from './BasicDivisionAppLab';
 import MulDivMixedLab from './MulDivMixedLab';
 import LengthEstimationLab from './LengthEstimationLab';
+import ElapsedTimeStoryLab from './ElapsedTimeStoryLab';
+import TimeBookScheduleLab from './TimeBookScheduleLab';
+import MathComicStoryLab from './MathComicStoryLab';
+import MassUnitsLab from './MassUnitsLab';
+import AreaUnitsConversionLab from './AreaUnitsConversionLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -402,6 +407,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <MulDivMixedLab />;
     case 'length-estimation-solving':
       return <LengthEstimationLab />;
+    case 'elapsed-time-daily-story':
+      return <ElapsedTimeStoryLab />;
+    case 'my-time-book-schedule':
+      return <TimeBookScheduleLab />;
+    case 'math-comic-storytelling':
+      return <MathComicStoryLab />;
+    case 'mass-units-gram-kilogram':
+      return <MassUnitsLab />;
+    case 'area-units-conversion':
+      return <AreaUnitsConversionLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':

@@ -585,5 +585,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'meaning-of-division', to: 'basic-division-applications', label: '除法意义落地到两类平均分实际问题与单位辨析' },
   { from: 'basic-division-applications', to: 'mul-div-mixed-problems', label: '单步除法进阶到先乘后除/先除后乘两步桥梁题' },
   { from: 'body-rulers-measurement', to: 'length-estimation-solving', label: '身体尺参照物运用到厘米与米单位精准选择' },
+
+  // 二年级收官 + 三年级启航（经过时间、时间小书、数学连环画、克与千克、面积单位进率）
+  { from: 'reading-time-minutes', to: 'elapsed-time-daily-story', label: '认读几时几分到整点搭桥法计算经过时间' },
+  { from: 'time-units-hms', to: 'my-time-book-schedule', label: '时分秒进率体验到制作时间小书规划作息' },
+  { from: 'two-step-linked-problems', to: 'math-comic-storytelling', label: '应用题结构转化为四格数学连环画讲故事' },
+  { from: 'numbers-within-1000', to: 'mass-units-gram-kilogram', label: '千以内数感支撑1千克=1000克天平称重' },
+  { from: 'area-and-area-units', to: 'area-units-conversion', label: '面积单位铺格推导出相邻面积单位进率100' },
 ];
 
