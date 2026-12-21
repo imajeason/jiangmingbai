@@ -119,6 +119,10 @@ import PaperCuttingLab from './PaperCuttingLab';
 import GuessBlockShapeLab from './GuessBlockShapeLab';
 import RectSquareJigsawLab from './RectSquareJigsawLab';
 import DataCollectionLab from './DataCollectionLab';
+import NumberCodingLab from './NumberCodingLab';
+import StudentIdCodingLab from './StudentIdCodingLab';
+import DailyScheduleLab from './DailyScheduleLab';
+import CalendarDesignerLab from './CalendarDesignerLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -492,6 +496,14 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <RectSquareJigsawLab />;
     case 'data-collection-sorting':
       return <DataCollectionLab />;
+    case 'number-coding-intro':
+      return <NumberCodingLab />;
+    case 'student-id-coding':
+      return <StudentIdCodingLab />;
+    case 'daily-schedule-secrets':
+      return <DailyScheduleLab />;
+    case 'calendar-designer':
+      return <CalendarDesignerLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
