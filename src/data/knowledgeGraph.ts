@@ -592,5 +592,12 @@ export const TOPOLOGY_EDGES: GraphEdge[] = [
   { from: 'two-step-linked-problems', to: 'math-comic-storytelling', label: '应用题结构转化为四格数学连环画讲故事' },
   { from: 'numbers-within-1000', to: 'mass-units-gram-kilogram', label: '千以内数感支撑1千克=1000克天平称重' },
   { from: 'area-and-area-units', to: 'area-units-conversion', label: '面积单位铺格推导出相邻面积单位进率100' },
+
+  // 三年级核心第一批（吨的认识、千米认识与换算、长正方形特征、简单分数比大小、简单小数加减法）
+  { from: 'mass-units-gram-kilogram', to: 'mass-unit-ton', label: '克与千克拓展到1吨=1000千克与卡车装货' },
+  { from: 'length-units-mm-dm-km', to: 'kilometer-unit-conversion', label: '长度单位拓展到400米跑道2圈半=1千米' },
+  { from: 'recognizing-2d-shapes', to: 'rectangle-square-properties', label: '平面图形识别深化到长正方形边角特征与包含关系' },
+  { from: 'fractions-basics', to: 'comparing-simple-fractions', label: '初步认识分数到同分母/同分子大小比较法则' },
+  { from: 'recognizing-decimals', to: 'simple-decimal-add-sub', label: '认识小数到小数点对齐竖式加减法与整数补.0' },
 ];
 

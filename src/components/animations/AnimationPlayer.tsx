@@ -94,6 +94,11 @@ import TimeBookScheduleLab from './TimeBookScheduleLab';
 import MathComicStoryLab from './MathComicStoryLab';
 import MassUnitsLab from './MassUnitsLab';
 import AreaUnitsConversionLab from './AreaUnitsConversionLab';
+import TonUnitLab from './TonUnitLab';
+import KilometerTrackLab from './KilometerTrackLab';
+import RectSquarePropsLab from './RectSquarePropsLab';
+import CompareFractionsLab from './CompareFractionsLab';
+import SimpleDecimalAddSubLab from './SimpleDecimalAddSubLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -417,6 +422,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <MassUnitsLab />;
     case 'area-units-conversion':
       return <AreaUnitsConversionLab />;
+    case 'mass-unit-ton':
+      return <TonUnitLab />;
+    case 'kilometer-unit-conversion':
+      return <KilometerTrackLab />;
+    case 'rectangle-square-properties':
+      return <RectSquarePropsLab />;
+    case 'comparing-simple-fractions':
+      return <CompareFractionsLab />;
+    case 'simple-decimal-add-sub':
+      return <SimpleDecimalAddSubLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
