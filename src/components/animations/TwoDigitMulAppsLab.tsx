@@ -85,16 +85,16 @@ export default function TwoDigitMulAppsLab() {
         <button onClick={() => setMethod(1)} style={{
           flex: 1, padding: '7px 10px', borderRadius: 8, border: method === 1 ? '2px solid #2563eb' : '1px solid #cbd5e1',
           background: method === 1 ? '#eff6ff' : '#fff', color: method === 1 ? '#1d4ed8' : '#475569', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-        }}>思路一：先算总{p.bName}数 ({a}×{b})×{c}</button>
+        }}>思路一：先算总{p.bName}数 {c}×({b}×{a})</button>
         <button onClick={() => setMethod(2)} style={{
           flex: 1, padding: '7px 10px', borderRadius: 8, border: method === 2 ? '2px solid #f59e0b' : '1px solid #cbd5e1',
           background: method === 2 ? '#fffbeb' : '#fff', color: method === 2 ? '#b45309' : '#475569', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-        }}>思路二：先算每{p.aName}量 {a}×({b}×{c})</button>
+        }}>思路二：先算每{p.aName}量 ({c}×{b})×{a}</button>
       </div>
 
       <svg viewBox="0 0 450 250" width="100%" style={{ maxHeight: 270, background: '#f8fafc', borderRadius: 12, border: '1px solid #e2e8f0' }}>
         <text x={225} y={24} textAnchor="middle" fontSize={14} fontWeight={700} fill="#1e3a8a">
-          {method === 1 ? `(${a} × ${b}) × ${c} = ${totalItems} × ${c} = ${total}` : `${a} × (${b} × ${c}) = ${a} × ${perGroup} = ${total}`}
+          {method === 1 ? `${c} × (${b} × ${a}) = ${c} × ${totalItems} = ${total}` : `(${c} × ${b}) × ${a} = ${perGroup} × ${a} = ${total}`}
         </text>
 
         {Array.from({ length: a }).map((_, i) => {
@@ -114,7 +114,7 @@ export default function TwoDigitMulAppsLab() {
         {/* Calculation tree */}
         <rect x={45} y={142} width={170} height={36} rx={8} fill={method === 1 ? '#dbeafe' : '#fff7ed'} stroke={method === 1 ? '#2563eb' : '#f59e0b'} strokeWidth={1.8} />
         <text x={130} y={165} textAnchor="middle" fontSize={13} fontWeight={700} fill={method === 1 ? '#1e40af' : '#b45309'}>
-          {method === 1 ? `① ${a}×${b} = ${totalItems}${p.bName}` : `① ${b}×${c} = ${perGroup}${unit}/${p.aName}`}
+          {method === 1 ? `① ${b}×${a} = ${totalItems}${p.bName}` : `① ${c}×${b} = ${perGroup}${unit}/${p.aName}`}
         </text>
 
         <line x1={215} y1={160} x2={245} y2={160} stroke="#64748b" strokeWidth={2} />
@@ -122,7 +122,7 @@ export default function TwoDigitMulAppsLab() {
 
         <rect x={247} y={142} width={160} height={36} rx={8} fill="#dcfce7" stroke="#16a34a" strokeWidth={1.8} />
         <text x={327} y={165} textAnchor="middle" fontSize={13} fontWeight={700} fill="#166534">
-          {method === 1 ? `② ×${c} = ${total}${unit}` : `② ${a}× = ${total}${unit}`}
+          {method === 1 ? `② ${c}×${totalItems} = ${total}${unit}` : `② ${perGroup}×${a} = ${total}${unit}`}
         </text>
 
         <rect x={85} y={196} width={280} height={36} rx={10} fill="#ecfdf5" stroke="#10b981" strokeWidth={1.8} />
@@ -133,7 +133,7 @@ export default function TwoDigitMulAppsLab() {
 
       <div style={{ marginTop: 10, padding: '10px 14px', background: '#eff6ff', borderRadius: 10, border: '1px solid #bfdbfe', fontSize: 13, color: '#1e40af', display: 'flex', gap: 8, alignItems: 'center' }}>
         <CheckCircle2 size={16} color="#2563eb" style={{ flexShrink: 0 }} />
-        <span>连乘问题中 <b>(a × b) × c = a × (b × c)</b>（乘法结合律），哪种凑整更简单就先算哪种！</span>
+        <span>统一约定 <b>每份数 × 份数 = 总数</b>（如每箱 <b>{b}</b> 瓶 × <b>{a}</b> 箱 = <b>{totalItems}</b> 瓶），两种凑整思路结果相同！</span>
       </div>
     </div>
   );
