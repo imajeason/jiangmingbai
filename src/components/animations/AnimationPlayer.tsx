@@ -162,6 +162,11 @@ import ProperImproperLab from './ProperImproperLab';
 import ReducingFractionsLab from './ReducingFractionsLab';
 import CommonDenomLab from './CommonDenomLab';
 import SameDenomAddSubG5Lab from './SameDenomAddSubG5Lab';
+import HectareSqKmLab from './HectareSqKmLab';
+import ParallelogramBaseHeightLab from './ParallelogramBaseHeightLab';
+import VolumeUnitsLab from './VolumeUnitsLab';
+import CapacityLitersLab from './CapacityLitersLab';
+import ShapeTransformLab from './ShapeTransformLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -621,6 +626,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <CommonDenomLab />;
     case 'same-denom-add-sub-g5':
       return <SameDenomAddSubG5Lab />;
+    case 'hectare-sq-kilometer':
+      return <HectareSqKmLab />;
+    case 'parallelogram-base-height':
+      return <ParallelogramBaseHeightLab />;
+    case 'volume-units-g5':
+      return <VolumeUnitsLab />;
+    case 'capacity-liters-ml':
+      return <CapacityLitersLab />;
+    case 'shape-transformations-g5':
+      return <ShapeTransformLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
