@@ -147,6 +147,11 @@ import ParallelLinesLab from './ParallelLinesLab';
 import BarChartLab from './BarChartLab';
 import DoubleBarChartLab from './DoubleBarChartLab';
 import TreasureHuntLab from './TreasureHuntLab';
+import DecimalTimesIntLab from './DecimalTimesIntLab';
+import DecimalTimesDecLab from './DecimalTimesDecLab';
+import ProductRoundingLab from './ProductRoundingLab';
+import DecimalDivIntLab from './DecimalDivIntLab';
+import DecimalDivAppsLab from './DecimalDivAppsLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -576,6 +581,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DoubleBarChartLab />;
     case 'treasure-hunt-direction-distance':
       return <TreasureHuntLab />;
+    case 'decimal-times-integer':
+      return <DecimalTimesIntLab />;
+    case 'decimal-times-decimal':
+      return <DecimalTimesDecLab />;
+    case 'product-rounding-g5':
+      return <ProductRoundingLab />;
+    case 'decimal-div-by-integer':
+      return <DecimalDivIntLab />;
+    case 'decimal-div-apps-g5':
+      return <DecimalDivAppsLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
