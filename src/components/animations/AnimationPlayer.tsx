@@ -133,6 +133,11 @@ import MultiDigitMul2Lab from './MultiDigitMul2Lab';
 import Division2DigitLab from './Division2DigitLab';
 import FourOpsRelationsLab from './FourOpsRelationsLab';
 import AdditionLawsLab from './AdditionLawsLab';
+import DecimalMeaningLab from './DecimalMeaningLab';
+import ComparingDecimalsG4Lab from './ComparingDecimalsG4Lab';
+import DecimalRoundingLab from './DecimalRoundingLab';
+import DecimalAddSubLab from './DecimalAddSubLab';
+import DecimalAppsLab from './DecimalAppsLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -534,6 +539,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <FourOpsRelationsLab />;
     case 'addition-comm-assoc-laws':
       return <AdditionLawsLab />;
+    case 'decimal-meaning-units':
+      return <DecimalMeaningLab />;
+    case 'comparing-decimals-g4':
+      return <ComparingDecimalsG4Lab />;
+    case 'decimal-rounding-g4':
+      return <DecimalRoundingLab />;
+    case 'decimal-add-sub-g4':
+      return <DecimalAddSubLab />;
+    case 'decimal-add-sub-apps':
+      return <DecimalAppsLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
