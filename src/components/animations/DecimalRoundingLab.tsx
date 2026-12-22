@@ -126,27 +126,27 @@ export default function DecimalRoundingLab() {
       </div>
 
       {/* SVG 可视化 */}
-      <svg viewBox="0 0 420 180" width="100%" style={{ maxHeight: 200, display: 'block', margin: '0 auto' }}>
+      <svg viewBox="0 0 444 188" width="100%" style={{ maxHeight: 210, display: 'block', margin: '0 auto' }}>
         {/* 背景 */}
-        <rect x="0" y="0" width="420" height="180" rx="12" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" />
+        <rect x="0" y="0" width="444" height="188" rx="12" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" />
 
         {/* 标题 */}
-        <text x="210" y="24" textAnchor="middle" fontSize="13" fill="#64748b" fontWeight="600">
+        <text x="222" y="22" textAnchor="middle" fontSize="13" fill="#64748b" fontWeight="600">
           {preset.value} → 保留{keepCount === 0 ? '整数' : keepCount + '位小数'}
         </text>
 
         {/* 整数部分 */}
-        <rect x={60} y={50} width={44} height={50} rx="8" fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
-        <text x={82} y={82} textAnchor="middle" fontSize="28" fontWeight="700" fill="#1e3a8a">
+        <rect x={52} y={56} width={44} height={50} rx="8" fill="#eff6ff" stroke="#2563eb" strokeWidth="2" />
+        <text x={74} y={88} textAnchor="middle" fontSize="28" fontWeight="700" fill="#1e3a8a">
           {integerPart}
         </text>
 
         {/* 小数点 */}
-        <text x={114} y={85} textAnchor="middle" fontSize="32" fontWeight="700" fill="#1e293b">.</text>
+        <text x={106} y={91} textAnchor="middle" fontSize="32" fontWeight="700" fill="#1e293b">.</text>
 
         {/* 小数各位数字 */}
         {digits.map((d, i) => {
-          const xPos = 130 + i * 60;
+          const xPos = 122 + i * 60;
           const isDecide = i === decideDigitIdx;
           const isKept = i < keepCount;
           return (
@@ -154,7 +154,7 @@ export default function DecimalRoundingLab() {
               {/* 高亮框 */}
               <rect
                 x={xPos}
-                y={50}
+                y={56}
                 width={44}
                 height={50}
                 rx="8"
@@ -163,11 +163,11 @@ export default function DecimalRoundingLab() {
                 strokeWidth={isDecide ? 3 : 1.5}
               />
               {/* 数字 */}
-              <text x={xPos + 22} y={82} textAnchor="middle" fontSize="28" fontWeight="700" fill={digitColors[i]}>
+              <text x={xPos + 22} y={88} textAnchor="middle" fontSize="28" fontWeight="700" fill={digitColors[i]}>
                 {d}
               </text>
               {/* 位标签 */}
-              <text x={xPos + 22} y={115} textAnchor="middle" fontSize="11" fill="#6b7280">
+              <text x={xPos + 22} y={122} textAnchor="middle" fontSize="11" fill="#6b7280">
                 {['十分位', '百分位', '千分位'][i] || ''}
               </text>
             </g>
@@ -177,31 +177,31 @@ export default function DecimalRoundingLab() {
         {/* 决定位箭头与标注 */}
         {decideDigitIdx < digits.length && (
           <g>
-            {/* 放大镜图标指示 */}
+            {/* 决定位徽章（位于数字框上方，绝不遮挡数字） */}
             <rect
-              x={130 + decideDigitIdx * 60 - 4}
-              y={42}
-              width={52}
+              x={122 + decideDigitIdx * 60 - 6}
+              y={32}
+              width={56}
               height={18}
               rx="4"
               fill="#dc2626"
             />
-            <text x={130 + decideDigitIdx * 60 + 22} y={55} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="700">
+            <text x={122 + decideDigitIdx * 60 + 22} y={45} textAnchor="middle" fontSize="10" fill="#fff" fontWeight="700">
               👁 决定位
             </text>
 
             {/* 箭头和判断 */}
             {shouldRoundUp ? (
               <g>
-                <ArrowUp size={16} x={130 + decideDigitIdx * 60 + 14} y={125} width={16} height={16} color="#dc2626" />
-                <text x={130 + decideDigitIdx * 60 + 22} y={155} textAnchor="middle" fontSize="13" fill="#dc2626" fontWeight="700">
+                <ArrowUp size={16} x={122 + decideDigitIdx * 60 + 14} y={132} width={16} height={16} color="#dc2626" />
+                <text x={122 + decideDigitIdx * 60 + 22} y={164} textAnchor="middle" fontSize="13" fill="#dc2626" fontWeight="700">
                   {decideDigit} ≥ 5 → 进1！
                 </text>
               </g>
             ) : (
               <g>
-                <ArrowDown size={16} x={130 + decideDigitIdx * 60 + 14} y={125} width={16} height={16} color="#059669" />
-                <text x={130 + decideDigitIdx * 60 + 22} y={155} textAnchor="middle" fontSize="13" fill="#059669" fontWeight="700">
+                <ArrowDown size={16} x={122 + decideDigitIdx * 60 + 14} y={132} width={16} height={16} color="#059669" />
+                <text x={122 + decideDigitIdx * 60 + 22} y={164} textAnchor="middle" fontSize="13" fill="#059669" fontWeight="700">
                   {decideDigit} &lt; 5 → 舍去！
                 </text>
               </g>
@@ -210,9 +210,9 @@ export default function DecimalRoundingLab() {
         )}
 
         {/* 结果 */}
-        <text x={340} y={82} textAnchor="middle" fontSize="14" fill="#6b7280">=</text>
-        <rect x={355} y={55} width={55} height={40} rx="8" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
-        <text x={382} y={81} textAnchor="middle" fontSize="18" fontWeight="700" fill="#065f46">
+        <text x={324} y={88} textAnchor="middle" fontSize="18" fontWeight="700" fill="#6b7280">≈</text>
+        <rect x={342} y={58} width={78} height={46} rx="8" fill="#ecfdf5" stroke="#059669" strokeWidth="2" />
+        <text x={381} y={88} textAnchor="middle" fontSize="20" fontWeight="700" fill="#065f46">
           {resultStr}
         </text>
       </svg>

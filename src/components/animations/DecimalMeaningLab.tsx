@@ -7,6 +7,7 @@ import styles from '@/styles/animations.module.css';
 export default function DecimalMeaningLab() {
   const [mode, setMode] = useState<'explore' | 'compare'>('explore');
   const [filled, setFilled] = useState(35);
+  const [compareTenths, setCompareTenths] = useState(5);
 
   const renderGrid10x10 = (count: number, color: string, ox: number, oy: number) => {
     const cells = [];
@@ -154,47 +155,58 @@ export default function DecimalMeaningLab() {
 
       {mode === 'compare' && (
         <>
-          <svg viewBox="0 0 520 360" width="100%" style={{ maxHeight: 380, display: 'block', margin: '0 auto' }}>
+          <div style={{ marginBottom: 10 }}>
+            <label style={{ fontSize: 13, color: '#334155', fontWeight: 600 }}>
+              选择十分位：0.{compareTenths} 与 0.{compareTenths}0 对比
+            </label>
+            <input
+              type="range" min={1} max={9} value={compareTenths}
+              onChange={(e) => setCompareTenths(Number(e.target.value))}
+              style={{ width: '100%', accentColor: '#f97316', marginTop: 4 }}
+            />
+          </div>
+
+          <svg viewBox="0 0 520 364" width="100%" style={{ maxHeight: 380, display: 'block', margin: '0 auto' }}>
             {/* Left: tenths */}
             <text x={110} y={14} textAnchor="middle" fontSize={13} fill="#1e40af" fontWeight={700}>
-              十分之一：5条 = 0.5
+              十分之一：{compareTenths}条 = 0.{compareTenths}
             </text>
-            {renderTenths(5, 10)}
+            {renderTenths(compareTenths, 10)}
 
             {/* Right: hundredths */}
             <text x={380} y={14} textAnchor="middle" fontSize={13} fill="#c2410c" fontWeight={700}>
-              百分之一：50格 = 0.50
+              百分之一：{compareTenths * 10}格 = 0.{compareTenths}0
             </text>
-            {renderHundredths(50, 260)}
+            {renderHundredths(compareTenths * 10, 260)}
 
-            {/* Equals sign */}
-            <text x={250} y={190} textAnchor="middle" fontSize={32} fill="#334155" fontWeight={700}>
+            {/* Equals sign centered cleanly in gap (210..260) */}
+            <text x={235} y={190} textAnchor="middle" fontSize={30} fill="#334155" fontWeight={700}>
               =
             </text>
 
             {/* Labels */}
-            <text x={110} y={350} textAnchor="middle" fontSize={12} fill="#64748b">
+            <text x={110} y={352} textAnchor="middle" fontSize={12} fill="#64748b">
               计数单位：0.1（十分之一）
             </text>
-            <text x={380} y={350} textAnchor="middle" fontSize={12} fill="#64748b">
+            <text x={380} y={352} textAnchor="middle" fontSize={12} fill="#64748b">
               计数单位：0.01（百分之一）
             </text>
           </svg>
 
-          <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
+          <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
             <div className={styles.labBadge} style={{ background: '#dbeafe', padding: '8px 14px', borderRadius: 8, fontSize: 15, fontWeight: 700, color: '#1e40af' }}>
-              0.5 = 5/10
+              0.{compareTenths} = {compareTenths}/10
             </div>
             <div className={styles.labBadge} style={{ background: '#dcfce7', padding: '8px 14px', borderRadius: 8, fontSize: 15, fontWeight: 700, color: '#166534' }}>
-              0.50 = 50/100
+              0.{compareTenths}0 = {compareTenths * 10}/100
             </div>
             <div className={styles.labBadge} style={{ background: '#fef9c3', padding: '8px 14px', borderRadius: 8, fontSize: 15, fontWeight: 700, color: '#854d0e' }}>
-              0.5 = 0.50 ✓
+              0.{compareTenths} = 0.{compareTenths}0 ✓
             </div>
           </div>
 
           <div style={{ marginTop: 12, padding: 12, background: '#eff6ff', borderRadius: 10, border: '1px solid #bfdbfe', fontSize: 13, color: '#1e40af', lineHeight: 1.7 }}>
-            <strong>💡 结论：</strong>0.5 和 0.50 大小相等，但计数单位不同。0.5 的计数单位是 0.1（十分之一），0.50 的计数单位是 0.01（百分之一）。小数末尾添上"0"或去掉"0"，小数的大小不变——这就是<b>小数的性质</b>！
+            <strong>💡 结论：</strong>0.{compareTenths} 和 0.{compareTenths}0 大小相等，但计数单位不同。0.{compareTenths} 的计数单位是 0.1（十分之一），0.{compareTenths}0 的计数单位是 0.01（百分之一）。小数末尾添上“0”或去掉“0”，小数的大小不变——这就是<b>小数的性质</b>！
           </div>
         </>
       )}

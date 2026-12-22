@@ -180,7 +180,13 @@ export default function DecimalAddSubLab() {
         <line x1={68} y1={botY + 16} x2={310} y2={botY + 16} stroke="#334155" strokeWidth={2.5} />
 
         {/* 结果 */}
-        {renderNumberRow(p.resultStr, resY, wrongAlign ? '#94a3b8' : '#16a34a', false, false, 'r')}
+        {wrongAlign ? (
+          <text x={203} y={resY} textAnchor="middle" fontSize={18} fontWeight={700} fill="#dc2626">
+            ？错位无法计算
+          </text>
+        ) : (
+          renderNumberRow(p.resultStr, resY, '#16a34a', false, false, 'r')
+        )}
 
         {/* 错误对齐提示 */}
         {wrongAlign && (

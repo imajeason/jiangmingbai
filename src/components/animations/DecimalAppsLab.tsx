@@ -115,27 +115,32 @@ export default function DecimalAppsLab() {
       </div>
 
       {/* SVG Canvas */}
-      <svg viewBox="0 0 500 280" width="100%" style={{ maxHeight: 320, display: 'block', margin: '0 auto' }}>
+      <svg viewBox="0 0 500 302" width="100%" style={{ maxHeight: 330, display: 'block', margin: '0 auto' }}>
         {/* Background */}
-        <rect x="0" y="0" width="500" height="280" rx="12" fill="#fefefe" stroke="#e5e7eb" strokeWidth="1" />
+        <rect x="0" y="0" width="500" height="302" rx="12" fill="#fefefe" stroke="#e5e7eb" strokeWidth="1" />
 
         {/* Left side: 按顺序硬算 */}
-        <text x="125" y="30" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">按顺序硬算</text>
-        <rect x="30" y="40" width="190" height="100" rx="8" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1" />
-        <text x="125" y="65" textAnchor="middle" fontSize="13" fill="#991b1b">一步一步算，麻烦！</text>
-        {scenario.nums.map((n, i) => (
-          <g key={`left-${i}`}>
-            <rect x={45 + i * 48} y={80} width="42" height="26" rx="4" fill="#fff" stroke="#fca5a5" />
-            <text x={66 + i * 48} y={97} textAnchor="middle" fontSize="12" fill="#374151">{n}</text>
-          </g>
-        ))}
-        <text x="125" y="128" textAnchor="middle" fontSize="12" fill="#6b7280">需逐步计算…</text>
+        <text x="120" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill="#dc2626">按顺序硬算</text>
+        <rect x="20" y="38" width="200" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1" />
+        <text x="120" y="62" textAnchor="middle" fontSize="12" fill="#991b1b">一步一步硬算，容易出错！</text>
+        {scenario.nums.map((n, i) => {
+          const count = scenario.nums.length;
+          const boxW = Math.min(44, Math.floor((182 - (count - 1) * 4) / count));
+          const x = 29 + i * (boxW + 4);
+          return (
+            <g key={`left-${i}`}>
+              <rect x={x} y={78} width={boxW} height="28" rx="4" fill="#fff" stroke="#fca5a5" />
+              <text x={x + boxW / 2} y={96} textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#374151">{n}</text>
+            </g>
+          );
+        })}
+        <text x="120" y="130" textAnchor="middle" fontSize="11.5" fill="#6b7280">需逐位进退位计算…</text>
 
         {/* Right side: 凑整巧算 */}
-        <text x="375" y="30" textAnchor="middle" fontSize="14" fontWeight="700" fill={scenario.color}>
+        <text x="380" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill={scenario.color}>
           {scenario.smartTitle}
         </text>
-        <rect x="280" y="40" width="190" height="100" rx="8" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
+        <rect x="280" y="38" width="200" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
 
         {/* Pairs visualization */}
         {magicOn && scenario.pairs.map((pair, pi) => {
@@ -144,10 +149,13 @@ export default function DecimalAppsLab() {
           const numA = scenario.nums[a];
           const numB = scenario.nums[b];
           if (!numA || !numB) return null;
+          const pairCount = scenario.pairs.length;
+          const pw = pairCount === 1 ? 140 : 88;
+          const px = pairCount === 1 ? 310 : 288 + pi * 96;
           return (
             <g key={`pair-${pi}`}>
-              <rect x={295 + pi * 90} y={55} width="80" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" strokeWidth="2" />
-              <text x={335 + pi * 90} y={74} textAnchor="middle" fontSize="11" fontWeight="700" fill="#166534">
+              <rect x={px} y={66} width={pw} height="34" rx="6" fill="#dcfce7" stroke="#16a34a" strokeWidth="2" />
+              <text x={px + pw / 2} y={88} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#166534">
                 ({numA}{scenario.pairOp}{numB})
               </text>
             </g>
@@ -155,55 +163,34 @@ export default function DecimalAppsLab() {
         })}
 
         {!magicOn && (
-          <text x="375" y="95" textAnchor="middle" fontSize="12" fill="#6b7280">点击按钮展示巧算</text>
+          <text x="380" y="96" textAnchor="middle" fontSize="12" fill="#6b7280">点击上方按钮展示巧算</text>
         )}
 
         {magicOn && (
-          <>
-            <text x="375" y="110" textAnchor="middle" fontSize="12" fontWeight="600" fill="#166534">凑成整数，秒算！</text>
-            {/* Connection lines */}
-            {scenario.pairs.map((pair, pi) => {
-              const [a, b] = pair;
-              if (a === undefined || b === undefined) return null;
-              const x1 = 45 + a * 48 + 21;
-              const y1 = 93;
-              const x2 = 295 + pi * 90 + 40;
-              const y2 = 70;
-              return (
-                <line
-                  key={`line-${pi}`}
-                  x1={x1} y1={y1} x2={x2} y2={y2}
-                  stroke="#16a34a" strokeWidth="2" strokeDasharray="4 2"
-                />
-              );
-            })}
-          </>
+          <text x="380" y="128" textAnchor="middle" fontSize="12" fontWeight="600" fill="#166534">先凑整，口算秒出结果！</text>
         )}
 
-        {/* Divider */}
-        <line x1="250" y1="20" x2="250" y2="150" stroke="#d1d5db" strokeWidth="1" strokeDasharray="4 3" />
-
-        {/* VS badge */}
-        <circle cx="250" cy="90" r="16" fill="#fff" stroke="#6366f1" strokeWidth="2" />
-        <text x="250" y="95" textAnchor="middle" fontSize="12" fontWeight="700" fill="#6366f1">VS</text>
+        {/* VS badge centered cleanly in gap (220..280) */}
+        <circle cx="250" cy="91" r="16" fill="#fff" stroke="#6366f1" strokeWidth="2" />
+        <text x="250" y="96" textAnchor="middle" fontSize="12" fontWeight="700" fill="#6366f1">VS</text>
 
         {/* Bottom: Steps */}
-        <rect x="30" y="160" width="440" height={magicOn ? 105 : 50} rx="8" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1" />
+        <rect x="20" y="158" width="460" height={magicOn ? 128 : 56} rx="8" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1" />
         <text x="250" y="180" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1e40af">
           {magicOn ? '✅ 巧算步骤' : '👆 点击魔法按钮查看巧算步骤'}
         </text>
 
         {magicOn && scenario.steps.map((step, i) => (
           <g key={`step-${i}`}>
-            <rect x="60" y={192 + i * 28} width="380" height="24" rx="4" fill="#fff" stroke="#bfdbfe" />
-            <text x="250" y={208 + i * 28} textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e40af">
+            <rect x="44" y={192 + i * 30} width="412" height="24" rx="5" fill="#fff" stroke="#bfdbfe" />
+            <text x="250" y={208 + i * 30} textAnchor="middle" fontSize="13" fontWeight="600" fill="#1e40af">
               {step}
             </text>
           </g>
         ))}
 
         {!magicOn && (
-          <text x="250" y="200" textAnchor="middle" fontSize="11" fill="#6b7280">
+          <text x="250" y="201" textAnchor="middle" fontSize="11.5" fill="#6b7280">
             凑整法：把能凑成整数的小数先加在一起，计算更简单！
           </text>
         )}

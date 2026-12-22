@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Sparkles, Trophy } from 'lucide-react';
 import styles from '@/styles/animations.module.css';
 
@@ -28,6 +28,16 @@ export default function ComparingDecimalsG4Lab() {
   const [valA, setValA] = useState(0.9);
   const [valB, setValB] = useState(0.895);
   const [scanStep, setScanStep] = useState(-1);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const clearScanTimer = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  useEffect(() => () => clearScanTimer(), []);
 
   const digitsA = getDigits(valA);
   const digitsB = getDigits(valB);
@@ -48,19 +58,21 @@ export default function ComparingDecimalsG4Lab() {
     : `${Number(digitsA[winnerIdx]) > Number(digitsB[winnerIdx]) ? '🅰️ A' : '🅱️ B'} 在${DIGIT_LABELS[winnerIdx]}胜出！`;
 
   const handleScan = () => {
+    clearScanTimer();
     setScanStep(0);
     let step = 0;
-    const timer = setInterval(() => {
+    timerRef.current = setInterval(() => {
       step++;
       if (step > winnerIdx + 1) {
-        clearInterval(timer);
+        clearScanTimer();
       } else {
         setScanStep(step);
       }
-    }, 600);
+    }, 550);
   };
 
   const applyPreset = (p: Preset) => {
+    clearScanTimer();
     setValA(p.a);
     setValB(p.b);
     setScanStep(-1);
@@ -101,13 +113,13 @@ export default function ComparingDecimalsG4Lab() {
         <label style={{ fontSize: 13, color: '#374151' }}>
           A = {valA.toFixed(3)}
           <input type="range" min={0} max={10} step={0.001} value={valA}
-            onChange={e => { setValA(+e.target.value); setScanStep(-1); }}
+            onChange={e => { clearScanTimer(); setValA(+e.target.value); setScanStep(-1); }}
             style={{ width: '100%', accentColor: '#3b82f6' }} />
         </label>
         <label style={{ fontSize: 13, color: '#374151' }}>
           B = {valB.toFixed(3)}
           <input type="range" min={0} max={10} step={0.001} value={valB}
-            onChange={e => { setValB(+e.target.value); setScanStep(-1); }}
+            onChange={e => { clearScanTimer(); setValB(+e.target.value); setScanStep(-1); }}
             style={{ width: '100%', accentColor: '#f97316' }} />
         </label>
       </div>
