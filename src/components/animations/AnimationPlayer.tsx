@@ -138,6 +138,11 @@ import ComparingDecimalsG4Lab from './ComparingDecimalsG4Lab';
 import DecimalRoundingLab from './DecimalRoundingLab';
 import DecimalAddSubLab from './DecimalAddSubLab';
 import DecimalAppsLab from './DecimalAppsLab';
+import TwoDigitMulAppsLab from './TwoDigitMulAppsLab';
+import QuantityRelationsLab from './QuantityRelationsLab';
+import IntegerMixedOpsLab from './IntegerMixedOpsLab';
+import EstimationAppsG4Lab from './EstimationAppsG4Lab';
+import TreeDiagramLab from './TreeDiagramLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -549,6 +554,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DecimalAddSubLab />;
     case 'decimal-add-sub-apps':
       return <DecimalAppsLab />;
+    case 'two-digit-mul-apps':
+      return <TwoDigitMulAppsLab />;
+    case 'common-quantity-relations':
+      return <QuantityRelationsLab />;
+    case 'integer-mixed-ops-g4':
+      return <IntegerMixedOpsLab />;
+    case 'estimation-word-problems-g4':
+      return <EstimationAppsG4Lab />;
+    case 'tree-diagram-forward-reverse':
+      return <TreeDiagramLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
