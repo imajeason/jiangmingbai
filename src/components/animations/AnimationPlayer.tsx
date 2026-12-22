@@ -157,6 +157,11 @@ import LettersForNumbersLab from './LettersForNumbersLab';
 import EqualityPropertiesLab from './EqualityPropertiesLab';
 import EquationsWordLab from './EquationsWordLab';
 import OddEvenLab from './OddEvenLab';
+import FractionMeaningG5Lab from './FractionMeaningG5Lab';
+import ProperImproperLab from './ProperImproperLab';
+import ReducingFractionsLab from './ReducingFractionsLab';
+import CommonDenomLab from './CommonDenomLab';
+import SameDenomAddSubG5Lab from './SameDenomAddSubG5Lab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -606,6 +611,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <EquationsWordLab />;
     case 'odd-and-even-numbers':
       return <OddEvenLab />;
+    case 'meaning-of-fractions-g5':
+      return <FractionMeaningG5Lab />;
+    case 'proper-improper-fractions':
+      return <ProperImproperLab />;
+    case 'reducing-fractions':
+      return <ReducingFractionsLab />;
+    case 'common-denominator-fractions':
+      return <CommonDenomLab />;
+    case 'same-denom-add-sub-g5':
+      return <SameDenomAddSubG5Lab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
