@@ -152,6 +152,11 @@ import DecimalTimesDecLab from './DecimalTimesDecLab';
 import ProductRoundingLab from './ProductRoundingLab';
 import DecimalDivIntLab from './DecimalDivIntLab';
 import DecimalDivAppsLab from './DecimalDivAppsLab';
+import DecimalMulAppsLab from './DecimalMulAppsLab';
+import LettersForNumbersLab from './LettersForNumbersLab';
+import EqualityPropertiesLab from './EqualityPropertiesLab';
+import EquationsWordLab from './EquationsWordLab';
+import OddEvenLab from './OddEvenLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -591,6 +596,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <DecimalDivIntLab />;
     case 'decimal-div-apps-g5':
       return <DecimalDivAppsLab />;
+    case 'decimal-mul-apps-g5':
+      return <DecimalMulAppsLab />;
+    case 'letters-for-numbers':
+      return <LettersForNumbersLab />;
+    case 'properties-of-equality':
+      return <EqualityPropertiesLab />;
+    case 'equations-word-problems-g5':
+      return <EquationsWordLab />;
+    case 'odd-and-even-numbers':
+      return <OddEvenLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
