@@ -128,6 +128,11 @@ import LargeNumberRoundingLab from './LargeNumberRoundingLab';
 import HowBig100MLab from './HowBig100MLab';
 import ParallelogramTrapezoidLab from './ParallelogramTrapezoidLab';
 import TriangleClassificationLab from './TriangleClassificationLab';
+import TwoDigitMulLab from './TwoDigitMulLab';
+import MultiDigitMul2Lab from './MultiDigitMul2Lab';
+import Division2DigitLab from './Division2DigitLab';
+import FourOpsRelationsLab from './FourOpsRelationsLab';
+import AdditionLawsLab from './AdditionLawsLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -519,6 +524,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <ParallelogramTrapezoidLab />;
     case 'triangle-classification':
       return <TriangleClassificationLab />;
+    case 'two-digit-multiplication':
+      return <TwoDigitMulLab />;
+    case 'multi-digit-mul-2digit':
+      return <MultiDigitMul2Lab />;
+    case 'division-by-2digit':
+      return <Division2DigitLab />;
+    case 'four-ops-relations':
+      return <FourOpsRelationsLab />;
+    case 'addition-comm-assoc-laws':
+      return <AdditionLawsLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
