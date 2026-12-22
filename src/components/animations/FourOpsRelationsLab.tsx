@@ -101,15 +101,22 @@ export default function FourOpsRelationsLab() {
 
   const cfg = FAMILIES[family];
 
-  // Triangle positions (SVG coords)
-  const topX = 200, topY = 50;
-  const leftX = 80, leftY = 230;
-  const rightX = 320, rightY = 230;
+  // Triangle positions (SVG coords with generous top/bottom padding)
+  const topX = 200, topY = 78;
+  const leftX = 86, leftY = 238;
+  const rightX = 314, rightY = 238;
 
-  const slots: { x: number; y: number; label: string; color: string }[] = [
-    { x: topX, y: topY, label: cfg.topLabel, color: cfg.topColor },
-    { x: leftX, y: leftY, label: cfg.leftLabel, color: cfg.bottomColor },
-    { x: rightX, y: rightY, label: cfg.rightLabel, color: cfg.bottomColor },
+  const sampleVals: Record<FamilyKey, [string, string, string]> = {
+    add: ['8', '3', '5'],
+    sub: ['8', '3', '5'],
+    mul: ['24', '4', '6'],
+    div: ['24', '6', '4'],
+  };
+
+  const slots: { x: number; y: number; label: string; color: string; val: string }[] = [
+    { x: topX, y: topY, label: cfg.topLabel, color: cfg.topColor, val: sampleVals[family][0] },
+    { x: leftX, y: leftY, label: cfg.leftLabel, color: cfg.bottomColor, val: sampleVals[family][1] },
+    { x: rightX, y: rightY, label: cfg.rightLabel, color: cfg.bottomColor, val: sampleVals[family][2] },
   ];
 
   const handleSlotClick = (idx: SlotKey) => {
@@ -129,7 +136,7 @@ export default function FourOpsRelationsLab() {
         {TAB_KEYS.map(key => (
           <button
             key={key}
-            onClick={() => { setFamily(key); setHiddenSlot(null); }}
+            onClick={() => { setFamily(key); setHiddenSlot(1); }}
             className={styles.labBadge}
             style={{
               padding: '6px 14px',
@@ -149,22 +156,25 @@ export default function FourOpsRelationsLab() {
 
       {/* SVG Triangle */}
       <svg
-        viewBox="0 0 400 320"
+        viewBox="0 0 400 326"
         width="100%"
-        style={{ maxHeight: 340, display: 'block', margin: '0 auto' }}
+        style={{ maxHeight: 330, display: 'block', margin: '0 auto', background: '#f8fafc', borderRadius: 12, border: '1px solid #e2e8f0' }}
       >
         {/* Triangle edges */}
         <polygon
           points={`${topX},${topY} ${leftX},${leftY} ${rightX},${rightY}`}
-          fill="none"
-          stroke="#94a3b8"
+          fill="#ffffff"
+          stroke="#cbd5e1"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />
 
-        {/* Operator symbols on edges */}
-        <text x={130} y={130} fontSize={22} fontWeight={700} fill="#64748b" textAnchor="middle">
+        {/* Operator symbol centered inside triangle */}
+        <text x={200} y={182} fontSize={26} fontWeight={800} fill="#475569" textAnchor="middle">
           {family === 'add' ? '+' : family === 'sub' ? '−' : family === 'mul' ? '×' : '÷'}
+        </text>
+        <text x={200} y={204} fontSize={11} fontWeight={600} fill="#94a3b8" textAnchor="middle">
+          {family === 'add' ? '加减互逆' : family === 'sub' ? '减加互逆' : family === 'mul' ? '乘除互逆' : '除乘互逆'}
         </text>
 
         {/* Slot circles */}
@@ -175,40 +185,40 @@ export default function FourOpsRelationsLab() {
               <circle
                 cx={slot.x}
                 cy={slot.y}
-                r={38}
+                r={36}
                 fill={isHidden ? '#fef3c7' : '#ffffff'}
                 stroke={isHidden ? '#f59e0b' : slot.color}
                 strokeWidth={3}
               />
-              {/* Label above circle */}
+              {/* Label cleanly inside top margin (top) or below circle (bottom) */}
               <text
                 x={slot.x}
-                y={slot.y - 48}
+                y={i === 0 ? slot.y - 46 : slot.y + 54}
                 fontSize={13}
-                fontWeight={600}
+                fontWeight={700}
                 fill={slot.color}
                 textAnchor="middle"
               >
                 {slot.label}
               </text>
-              {/* Content inside circle */}
+              {/* Value or ? inside circle */}
               <text
                 x={slot.x}
-                y={slot.y + 7}
-                fontSize={26}
+                y={slot.y + 9}
+                fontSize={24}
                 fontWeight={800}
                 fill={isHidden ? '#d97706' : slot.color}
                 textAnchor="middle"
               >
-                {isHidden ? '?' : '✓'}
+                {isHidden ? '?' : slot.val}
               </text>
             </g>
           );
         })}
 
         {/* Hint text */}
-        <text x={200} y={300} fontSize={12} fill="#64748b" textAnchor="middle">
-          👆 点击任意位置隐藏数字，查看逆运算公式
+        <text x={200} y={314} fontSize={12} fill="#64748b" textAnchor="middle">
+          👆 点击任意圆圈隐藏数字，查看对应逆运算公式
         </text>
       </svg>
 
