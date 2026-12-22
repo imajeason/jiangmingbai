@@ -143,6 +143,10 @@ import QuantityRelationsLab from './QuantityRelationsLab';
 import IntegerMixedOpsLab from './IntegerMixedOpsLab';
 import EstimationAppsG4Lab from './EstimationAppsG4Lab';
 import TreeDiagramLab from './TreeDiagramLab';
+import ParallelLinesLab from './ParallelLinesLab';
+import BarChartLab from './BarChartLab';
+import DoubleBarChartLab from './DoubleBarChartLab';
+import TreasureHuntLab from './TreasureHuntLab';
 import TransferBalanceLab from './TransferBalanceLab';
 import LineUpOrderingLab from './LineUpOrderingLab';
 import FrontBackLeftRightLab from './FrontBackLeftRightLab';
@@ -564,6 +568,14 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <EstimationAppsG4Lab />;
     case 'tree-diagram-forward-reverse':
       return <TreeDiagramLab />;
+    case 'ruler-compass-parallel-lines':
+      return <ParallelLinesLab />;
+    case 'bar-chart-basics':
+      return <BarChartLab />;
+    case 'double-bar-chart':
+      return <DoubleBarChartLab />;
+    case 'treasure-hunt-direction-distance':
+      return <TreasureHuntLab />;
     case 'transfer-and-balance':
       return <TransferBalanceLab />;
     case 'line-up-ordering':
