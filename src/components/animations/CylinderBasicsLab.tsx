@@ -10,6 +10,27 @@ export default function CylinderBasicsLab() {
   const circumference = Math.round(2 * 3.14 * radius * 100) / 100;
   const isSquare = Math.abs(circumference - height) < 0.8;
 
+  // Dynamic 3D cylinder dimensions (anchored near bottom of viewBox 320x230)
+  const solidScale = 6.2; // 1 cm -> 6.2 px for height (4..20cm => 24.8..124px)
+  const rPx = Math.min(76, Math.max(18, radius * 14));
+  const ryPx = Math.round(rPx * 0.28);
+  const hPx = Math.min(132, Math.max(28, Math.round(height * solidScale)));
+  const cx = 160;
+  const bottomY = 182;
+  const topY = bottomY - hPx;
+
+  // Dynamic unfolded net dimensions using ONE unified scale so square really looks square!
+  const netMaxW = 300;
+  const netMaxH = 110;
+  const netScale = Math.min(netMaxW / (2 * Math.PI * 5), netMaxH / 20); // ~5.5 px/cm
+  const rectW = Math.max(36, Math.round(2 * 3.14 * radius * netScale));
+  const rectH = Math.max(22, Math.round(height * netScale));
+  const circleR = Math.max(8, Math.round(radius * netScale));
+  const rectX = Math.round(210 - rectW / 2);
+  const rectY = Math.round(112 - rectH / 2);
+  const topCircleY = rectY - circleR - 2;
+  const bottomCircleY = rectY + rectH + circleR + 2;
+
   return (
     <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 16, padding: 18 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 14, justifyContent: 'space-between', alignItems: 'center' }}>
@@ -60,29 +81,66 @@ export default function CylinderBasicsLab() {
 
       <div style={{ background: '#f8fafc', borderRadius: 12, padding: 12, border: '1px solid #e2e8f0', textAlign: 'center' }}>
         {!unfold ? (
-          <svg viewBox="0 0 320 200" style={{ width: '100%', maxWidth: 380, height: 'auto', display: 'block', margin: '0 auto' }}>
-            {/* Cylinder body */}
-            <rect x={100} y={48} width={120} height={110} fill="#93c5fd" stroke="#1e3a8a" strokeWidth={2} />
-            <ellipse cx={160} cy={48} rx={60} ry={18} fill="#60a5fa" stroke="#1e3a8a" strokeWidth={2} />
-            <ellipse cx={160} cy={158} rx={60} ry={18} fill="#3b82f6" stroke="#1e3a8a" strokeWidth={2} />
+          <svg viewBox="0 0 320 230" style={{ width: '100%', maxWidth: 400, height: 'auto', display: 'block', margin: '0 auto' }}>
+            {/* Cylinder side body */}
+            <rect
+              x={cx - rPx}
+              y={topY}
+              width={rPx * 2}
+              height={hPx}
+              fill="#93c5fd"
+              stroke="#1e3a8a"
+              strokeWidth={2}
+            />
+            {/* Bottom base */}
+            <ellipse cx={cx} cy={bottomY} rx={rPx} ry={ryPx} fill="#3b82f6" stroke="#1e3a8a" strokeWidth={2} />
+            {/* Top base */}
+            <ellipse cx={cx} cy={topY} rx={rPx} ry={ryPx} fill="#60a5fa" stroke="#1e3a8a" strokeWidth={2} />
             {/* Height line */}
-            <line x1={160} y1={48} x2={160} y2={158} stroke="#ef4444" strokeWidth={2.5} strokeDasharray="5 4" />
-            <text x={168} y={108} fontSize={12.5} fontWeight={800} fill="#991b1b">高 h={height}cm</text>
-            <text x={160} y={24} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1e3a8a">上底面（圆）</text>
-            <text x={160} y={192} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1e3a8a">下底面（完全相同的圆）</text>
+            <line x1={cx} y1={topY} x2={cx} y2={bottomY} stroke="#ef4444" strokeWidth={2.5} strokeDasharray="5 4" />
+            <circle cx={cx} cy={topY} r={3.5} fill="#ef4444" />
+            <circle cx={cx} cy={bottomY} r={3.5} fill="#ef4444" />
+            {/* Radius line on top */}
+            <line x1={cx} y1={topY} x2={cx + rPx} y2={topY} stroke="#0f172a" strokeWidth={2} />
+            <text x={cx + rPx / 2} y={topY - 6} textAnchor="middle" fontSize={11.5} fontWeight={700} fill="#0f172a">
+              r={radius}cm
+            </text>
+            {/* Labels */}
+            <text x={cx + rPx + 10} y={Math.round((topY + bottomY) / 2 + 4)} fontSize={12.5} fontWeight={800} fill="#991b1b">
+              h={height}cm
+            </text>
+            <text x={cx} y={Math.max(18, topY - ryPx - 8)} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1e3a8a">
+              上底面（圆）
+            </text>
+            <text x={cx} y={Math.min(222, bottomY + ryPx + 18)} textAnchor="middle" fontSize={12} fontWeight={700} fill="#1e3a8a">
+              下底面（完全相同的圆）
+            </text>
           </svg>
         ) : (
-          <svg viewBox="0 0 420 210" style={{ width: '100%', maxWidth: 460, height: 'auto', display: 'block', margin: '0 auto' }}>
-            <circle cx={140} cy={38} r={24} fill="#60a5fa" stroke="#1e3a8a" strokeWidth={2} />
-            <rect x={80} y={66} width={260} height={82} rx={4} fill="#bbf7d0" stroke="#047857" strokeWidth={2.5} />
-            <circle cx={280} cy={176} r={24} fill="#3b82f6" stroke="#1e3a8a" strokeWidth={2} />
-            <text x={210} y={102} textAnchor="middle" fontSize={13.5} fontWeight={800} fill="#065f46">
-              长 = 底面周长 2πr = {circumference} cm
+          <svg viewBox="0 0 420 230" style={{ width: '100%', maxWidth: 460, height: 'auto', display: 'block', margin: '0 auto' }}>
+            {/* Top circle */}
+            <circle cx={rectX + Math.min(rectW * 0.25, rectW / 2)} cy={topCircleY} r={circleR} fill="#60a5fa" stroke="#1e3a8a" strokeWidth={1.8} />
+            {/* Unfolded lateral rectangle (unified scale!) */}
+            <rect
+              x={rectX}
+              y={rectY}
+              width={rectW}
+              height={rectH}
+              rx={3}
+              fill={isSquare ? '#fef08a' : '#bbf7d0'}
+              stroke={isSquare ? '#ca8a04' : '#047857'}
+              strokeWidth={2.2}
+            />
+            {/* Bottom circle */}
+            <circle cx={rectX + Math.max(rectW * 0.75, rectW / 2)} cy={bottomCircleY} r={circleR} fill="#3b82f6" stroke="#1e3a8a" strokeWidth={1.8} />
+            {/* Width (circumference) label */}
+            <text x={210} y={Math.max(14, rectY - circleR * 2 - 8)} textAnchor="middle" fontSize={12.5} fontWeight={800} fill={isSquare ? '#854d0e' : '#065f46'}>
+              {isSquare ? '正方形！' : '长方形：'}底面周长 2πr = {circumference} cm
             </text>
-            <text x={210} y={126} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#047857">
-              宽 = 圆柱高 h = {height} cm
+            {/* Height label on right */}
+            <text x={rectX + rectW + 10} y={rectY + rectH / 2 + 4} fontSize={12} fill="#991b1b" fontWeight={700}>
+              h={height}cm
             </text>
-            <text x={365} y={110} textAnchor="middle" fontSize={12} fill="#991b1b" fontWeight={700}>h</text>
           </svg>
         )}
       </div>
