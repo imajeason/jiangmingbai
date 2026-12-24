@@ -340,6 +340,11 @@ import OppositeQuantitiesG7Lab from './OppositeQuantitiesG7Lab';
 import RationalClassLab from './RationalClassLab';
 import NumberLineG7Lab from './NumberLineG7Lab';
 import PlotRationalsLineLab from './PlotRationalsLineLab';
+import OppositeNumbersG7Lab from './OppositeNumbersG7Lab';
+import AbsValueConceptLab from './AbsValueConceptLab';
+import AbsValueSimplifyLab from './AbsValueSimplifyLab';
+import CompareRationalsG7Lab from './CompareRationalsG7Lab';
+import RationalAdditionG7Lab from './RationalAdditionG7Lab';
 
 interface AnimationPlayerProps {
   type: 'circle-area' | 'pythagorean-theorem' | 'buoyancy-archimedes' | 'clock-reading' | 'ten-frame' | 'nine-plus-carry' | 'transfer-and-balance' | 'line-up-ordering' | 'front-back-left-right' | 'compass-directions' | 'multiplication-array' | 'hidden-cubes-counting' | 'chicken-rabbit-cage' | 'triangle-area-parallelogram' | 'perimeter-vs-area' | 'cube-nets-folding' | 'speed-meeting-chasing' | 'cylinder-cone-volume' | 'fractions-basics' | 'tree-planting-intervals' | 'sum-difference-multiple' | 'surplus-and-deficiency' | 'work-rate-problem' | 'newton-cow-pasture' | 'algebraic-equations-basics' | 'river-boat-motion' | 'train-bridge-crossing' | 'average-benchmark' | 'inclusion-exclusion-venn' | 'age-difference' | 'age-difference-problem' | 'periodic-patterns' | 'repeating-patterns-modulo' | 'circular-track' | 'circular-track-problem' | 'reverse-thinking' | 'reverse-thinking-reduction' | 'magic-square' | 'magic-square-number-array' | 'cube-coloring' | 'cube-coloring-cutting' | 'pigeonhole-principle' | 'arithmetic-progression' | 'arithmetic-progression-gauss' | 'irregular-perimeter' | 'irregular-perimeter-translation' | 'distributive-law' | 'distributive-law-area' | 'substitution-elimination' | 'substitution-elimination-method' | 'ratio-concentration' | 'ratio-concentration-problem' | 'clock-angle-pursuit' | 'clock-angle-problem' | 'clock-hands-pursuit' | 'butterfly-model' | 'butterfly-model-geometry' | 'trapezoid-butterfly-model' | 'counting-segments-handshakes' | 'handshake-counting-model' | 'counting-segments' | 'fraction-telescoping-sum' | 'telescoping-fractions' | 'fraction-telescoping' | 'bird-head-model' | 'bird-head-model-geometry' | 'shared-angle-model' | 'square-formation' | 'square-formation-problem' | 'matrix-square-formation' | 'prime-factorization-lcm-gcd' | 'prime-factorization-short-division' | 'prime-factorization' | 'divisibility-rules-math' | 'divisibility-rules' | 'divisibility-criterion' | 'swallowtail-model' | 'swallowtail-model-geometry' | 'swallowtail-theorem' | 'profit-loss-discount' | 'profit-and-loss' | 'economic-profit-problem' | 'repeated-meeting-motion' | 'repeated-meeting' | 'turnback-motion' | 'addition-multiplication-principles' | 'addition-multiplication-principle' | 'combinatorics-principles' | string;
@@ -1224,6 +1229,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <NumberLineG7Lab />;
     case 'plot-rationals-line-g7':
       return <PlotRationalsLineLab />;
+    case 'opposite-numbers-g7':
+      return <OppositeNumbersG7Lab />;
+    case 'absolute-value-concept-g7':
+      return <AbsValueConceptLab />;
+    case 'absolute-value-simplify-g7':
+      return <AbsValueSimplifyLab />;
+    case 'compare-rationals-g7':
+      return <CompareRationalsG7Lab />;
+    case 'rational-addition-g7':
+      return <RationalAdditionG7Lab />;
 
 
 
