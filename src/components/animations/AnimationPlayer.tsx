@@ -360,6 +360,11 @@ import ApproxSigFigsG7Lab from './ApproxSigFigsG7Lab';
 import LettersNumbersG7Lab from './LettersNumbersG7Lab';
 import AlgebraicExprRulesG7Lab from './AlgebraicExprRulesG7Lab';
 import InterpretAlgExprG7Lab from './InterpretAlgExprG7Lab';
+import EvalAlgExprG7Lab from './EvalAlgExprG7Lab';
+import MonomialsG7Lab from './MonomialsG7Lab';
+import PolynomialsG7Lab from './PolynomialsG7Lab';
+import LikeTermsG7Lab from './LikeTermsG7Lab';
+import CombineLikeTermsG7Lab from './CombineLikeTermsG7Lab';
 
 interface AnimationPlayerProps {
   type: 'circle-area' | 'pythagorean-theorem' | 'buoyancy-archimedes' | 'clock-reading' | 'ten-frame' | 'nine-plus-carry' | 'transfer-and-balance' | 'line-up-ordering' | 'front-back-left-right' | 'compass-directions' | 'multiplication-array' | 'hidden-cubes-counting' | 'chicken-rabbit-cage' | 'triangle-area-parallelogram' | 'perimeter-vs-area' | 'cube-nets-folding' | 'speed-meeting-chasing' | 'cylinder-cone-volume' | 'fractions-basics' | 'tree-planting-intervals' | 'sum-difference-multiple' | 'surplus-and-deficiency' | 'work-rate-problem' | 'newton-cow-pasture' | 'algebraic-equations-basics' | 'river-boat-motion' | 'train-bridge-crossing' | 'average-benchmark' | 'inclusion-exclusion-venn' | 'age-difference' | 'age-difference-problem' | 'periodic-patterns' | 'repeating-patterns-modulo' | 'circular-track' | 'circular-track-problem' | 'reverse-thinking' | 'reverse-thinking-reduction' | 'magic-square' | 'magic-square-number-array' | 'cube-coloring' | 'cube-coloring-cutting' | 'pigeonhole-principle' | 'arithmetic-progression' | 'arithmetic-progression-gauss' | 'irregular-perimeter' | 'irregular-perimeter-translation' | 'distributive-law' | 'distributive-law-area' | 'substitution-elimination' | 'substitution-elimination-method' | 'ratio-concentration' | 'ratio-concentration-problem' | 'clock-angle-pursuit' | 'clock-angle-problem' | 'clock-hands-pursuit' | 'butterfly-model' | 'butterfly-model-geometry' | 'trapezoid-butterfly-model' | 'counting-segments-handshakes' | 'handshake-counting-model' | 'counting-segments' | 'fraction-telescoping-sum' | 'telescoping-fractions' | 'fraction-telescoping' | 'bird-head-model' | 'bird-head-model-geometry' | 'shared-angle-model' | 'square-formation' | 'square-formation-problem' | 'matrix-square-formation' | 'prime-factorization-lcm-gcd' | 'prime-factorization-short-division' | 'prime-factorization' | 'divisibility-rules-math' | 'divisibility-rules' | 'divisibility-criterion' | 'swallowtail-model' | 'swallowtail-model-geometry' | 'swallowtail-theorem' | 'profit-loss-discount' | 'profit-and-loss' | 'economic-profit-problem' | 'repeated-meeting-motion' | 'repeated-meeting' | 'turnback-motion' | 'addition-multiplication-principles' | 'addition-multiplication-principle' | 'combinatorics-principles' | string;
@@ -1284,6 +1289,16 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <AlgebraicExprRulesG7Lab />;
     case 'interpret-algebraic-expr-g7':
       return <InterpretAlgExprG7Lab />;
+    case 'eval-algebraic-expr-g7':
+      return <EvalAlgExprG7Lab />;
+    case 'monomials-g7':
+      return <MonomialsG7Lab />;
+    case 'polynomials-g7':
+      return <PolynomialsG7Lab />;
+    case 'like-terms-g7':
+      return <LikeTermsG7Lab />;
+    case 'combine-like-terms-g7':
+      return <CombineLikeTermsG7Lab />;
 
 
 
