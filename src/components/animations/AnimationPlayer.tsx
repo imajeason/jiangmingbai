@@ -390,6 +390,26 @@ import AthleticsFieldG7Lab from './AthleticsFieldG7Lab';
 import AdjSuppAnglesG7Lab from './AdjSuppAnglesG7Lab';
 import VerticalAnglesG7Lab from './VerticalAnglesG7Lab';
 import PerpendicularLinesG7Lab from './PerpendicularLinesG7Lab';
+import PerpendicularShortestG7Lab from './PerpendicularShortestG7Lab';
+import TransversalAnglesG7Lab from './TransversalAnglesG7Lab';
+import ParallelAxiomG7Lab from './ParallelAxiomG7Lab';
+import ParallelProofG7Lab from './ParallelProofG7Lab';
+import ParallelPropsG7Lab from './ParallelPropsG7Lab';
+import ParallelComprehensiveG7Lab from './ParallelComprehensiveG7Lab';
+import PropositionsTheoremsG7Lab from './PropositionsTheoremsG7Lab';
+import TranslationPropsG7Lab from './TranslationPropsG7Lab';
+import TranslationConstructG7Lab from './TranslationConstructG7Lab';
+import OrderedPairsG7Lab from './OrderedPairsG7Lab';
+import CartesianPlaneG7Lab from './CartesianPlaneG7Lab';
+import QuadrantsSignsG7Lab from './QuadrantsSignsG7Lab';
+import CoordsSimpleShapesG7Lab from './CoordsSimpleShapesG7Lab';
+import CoordsGeoLocationG7Lab from './CoordsGeoLocationG7Lab';
+import CoordsTranslationG7Lab from './CoordsTranslationG7Lab';
+import SquareRootArithG7Lab from './SquareRootArithG7Lab';
+import FindingSquareRootsG7Lab from './FindingSquareRootsG7Lab';
+import CubeRootG7Lab from './CubeRootG7Lab';
+import RealNumbersLineG7Lab from './RealNumbersLineG7Lab';
+import SqrtEstimationG7Lab from './SqrtEstimationG7Lab';
 
 interface AnimationPlayerProps {
   type: 'circle-area' | 'pythagorean-theorem' | 'buoyancy-archimedes' | 'clock-reading' | 'ten-frame' | 'nine-plus-carry' | 'transfer-and-balance' | 'line-up-ordering' | 'front-back-left-right' | 'compass-directions' | 'multiplication-array' | 'hidden-cubes-counting' | 'chicken-rabbit-cage' | 'triangle-area-parallelogram' | 'perimeter-vs-area' | 'cube-nets-folding' | 'speed-meeting-chasing' | 'cylinder-cone-volume' | 'fractions-basics' | 'tree-planting-intervals' | 'sum-difference-multiple' | 'surplus-and-deficiency' | 'work-rate-problem' | 'newton-cow-pasture' | 'algebraic-equations-basics' | 'river-boat-motion' | 'train-bridge-crossing' | 'average-benchmark' | 'inclusion-exclusion-venn' | 'age-difference' | 'age-difference-problem' | 'periodic-patterns' | 'repeating-patterns-modulo' | 'circular-track' | 'circular-track-problem' | 'reverse-thinking' | 'reverse-thinking-reduction' | 'magic-square' | 'magic-square-number-array' | 'cube-coloring' | 'cube-coloring-cutting' | 'pigeonhole-principle' | 'arithmetic-progression' | 'arithmetic-progression-gauss' | 'irregular-perimeter' | 'irregular-perimeter-translation' | 'distributive-law' | 'distributive-law-area' | 'substitution-elimination' | 'substitution-elimination-method' | 'ratio-concentration' | 'ratio-concentration-problem' | 'clock-angle-pursuit' | 'clock-angle-problem' | 'clock-hands-pursuit' | 'butterfly-model' | 'butterfly-model-geometry' | 'trapezoid-butterfly-model' | 'counting-segments-handshakes' | 'handshake-counting-model' | 'counting-segments' | 'fraction-telescoping-sum' | 'telescoping-fractions' | 'fraction-telescoping' | 'bird-head-model' | 'bird-head-model-geometry' | 'shared-angle-model' | 'square-formation' | 'square-formation-problem' | 'matrix-square-formation' | 'prime-factorization-lcm-gcd' | 'prime-factorization-short-division' | 'prime-factorization' | 'divisibility-rules-math' | 'divisibility-rules' | 'divisibility-criterion' | 'swallowtail-model' | 'swallowtail-model-geometry' | 'swallowtail-theorem' | 'profit-loss-discount' | 'profit-and-loss' | 'economic-profit-problem' | 'repeated-meeting-motion' | 'repeated-meeting' | 'turnback-motion' | 'addition-multiplication-principles' | 'addition-multiplication-principle' | 'combinatorics-principles' | string;
@@ -1374,6 +1394,46 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <VerticalAnglesG7Lab />;
     case 'perpendicular-lines-g7':
       return <PerpendicularLinesG7Lab />;
+    case 'perpendicular-shortest-distance-g7':
+      return <PerpendicularShortestG7Lab />;
+    case 'transversal-angles-g7':
+      return <TransversalAnglesG7Lab />;
+    case 'parallel-lines-axiom-g7':
+      return <ParallelAxiomG7Lab />;
+    case 'parallel-lines-proof-g7':
+      return <ParallelProofG7Lab />;
+    case 'parallel-lines-props-g7':
+      return <ParallelPropsG7Lab />;
+    case 'parallel-lines-comprehensive-g7':
+      return <ParallelComprehensiveG7Lab />;
+    case 'definitions-propositions-theorems-g7':
+      return <PropositionsTheoremsG7Lab />;
+    case 'translation-concept-props-g7':
+      return <TranslationPropsG7Lab />;
+    case 'translation-construction-g7':
+      return <TranslationConstructG7Lab />;
+    case 'ordered-pairs-g7':
+      return <OrderedPairsG7Lab />;
+    case 'cartesian-plane-coords-g7':
+      return <CartesianPlaneG7Lab />;
+    case 'quadrants-axes-signs-g7':
+      return <QuadrantsSignsG7Lab />;
+    case 'coords-simple-shapes-g7':
+      return <CoordsSimpleShapesG7Lab />;
+    case 'coords-geographic-location-g7':
+      return <CoordsGeoLocationG7Lab />;
+    case 'coords-translation-rules-g7':
+      return <CoordsTranslationG7Lab />;
+    case 'square-root-arithmetic-g7':
+      return <SquareRootArithG7Lab />;
+    case 'finding-square-roots-g7':
+      return <FindingSquareRootsG7Lab />;
+    case 'cube-root-g7':
+      return <CubeRootG7Lab />;
+    case 'real-numbers-line-g7':
+      return <RealNumbersLineG7Lab />;
+    case 'sqrt-estimation-compare-g7':
+      return <SqrtEstimationG7Lab />;
 
 
 
