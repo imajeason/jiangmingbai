@@ -410,6 +410,91 @@ import FindingSquareRootsG7Lab from './FindingSquareRootsG7Lab';
 import CubeRootG7Lab from './CubeRootG7Lab';
 import RealNumbersLineG7Lab from './RealNumbersLineG7Lab';
 import SqrtEstimationG7Lab from './SqrtEstimationG7Lab';
+import RealNumberOpsG7Lab from './RealNumberOpsG7Lab';
+import LinearEqTwoVarsG7Lab from './LinearEqTwoVarsG7Lab';
+import SystemsLinearEqG7Lab from './SystemsLinearEqG7Lab';
+import SubstitutionMethodG7Lab from './SubstitutionMethodG7Lab';
+import EliminationMethodG7Lab from './EliminationMethodG7Lab';
+import SystemsWordProblemsG7Lab from './SystemsWordProblemsG7Lab';
+import SystemsWordTypesG7Lab from './SystemsWordTypesG7Lab';
+import ThreeVarSystemsG7Lab from './ThreeVarSystemsG7Lab';
+import InequalitiesSetG7Lab from './InequalitiesSetG7Lab';
+import InequalityNumberLineG7Lab from './InequalityNumberLineG7Lab';
+import InequalityPropsG7Lab from './InequalityPropsG7Lab';
+import SolvingLinearIneqG7Lab from './SolvingLinearIneqG7Lab';
+import LinearIneqAppsG7Lab from './LinearIneqAppsG7Lab';
+import SystemsInequalitiesG7Lab from './SystemsInequalitiesG7Lab';
+import SystemsIneqAppsG7Lab from './SystemsIneqAppsG7Lab';
+import LowCarbonLifeG7Lab from './LowCarbonLifeG7Lab';
+import CensusVsSamplingG7Lab from './CensusVsSamplingG7Lab';
+import PopulationSampleG7Lab from './PopulationSampleG7Lab';
+import RandomSamplingRepG7Lab from './RandomSamplingRepG7Lab';
+import PieBarLineChartsG7Lab from './PieBarLineChartsG7Lab';
+import FreqTableGroupingG7Lab from './FreqTableGroupingG7Lab';
+import HistogramFreqG7Lab from './HistogramFreqG7Lab';
+import TrendChartG7Lab from './TrendChartG7Lab';
+import DaylightHoursG7Lab from './DaylightHoursG7Lab';
+import DataCollectionMethodsG7Lab from './DataCollectionMethodsG7Lab';
+import TallyStatTablesG7Lab from './TallyStatTablesG7Lab';
+import DrawingBarLineG7Lab from './DrawingBarLineG7Lab';
+import DrawingPieChartsG7Lab from './DrawingPieChartsG7Lab';
+import MisleadingChartsG7Lab from './MisleadingChartsG7Lab';
+import RelativeFreqG7Lab from './RelativeFreqG7Lab';
+import SimpleRandomSamplingG7Lab from './SimpleRandomSamplingG7Lab';
+import SampleEstimatePopG7Lab from './SampleEstimatePopG7Lab';
+import StatActivityProcessG7Lab from './StatActivityProcessG7Lab';
+import HistogramReadingG7Lab from './HistogramReadingG7Lab';
+import TriangleConceptG8Lab from './TriangleConceptG8Lab';
+import TriangleInequalityG8Lab from './TriangleInequalityG8Lab';
+import TriangleAltitudeG8Lab from './TriangleAltitudeG8Lab';
+import TriangleMedianG8Lab from './TriangleMedianG8Lab';
+import TriangleAngleBisectorG8Lab from './TriangleAngleBisectorG8Lab';
+import TriangleAngleSumG8Lab from './TriangleAngleSumG8Lab';
+import RightTriAcuteG8Lab from './RightTriAcuteG8Lab';
+import TriangleExteriorG8Lab from './TriangleExteriorG8Lab';
+import GeometricProofFormatG8Lab from './GeometricProofFormatG8Lab';
+import CongruentIntroG8Lab from './CongruentIntroG8Lab';
+import CongruentPropsG8Lab from './CongruentPropsG8Lab';
+import CongruenceSSSG8Lab from './CongruenceSSSG8Lab';
+import CongruenceSASG8Lab from './CongruenceSASG8Lab';
+import CongruenceASAG8Lab from './CongruenceASAG8Lab';
+import CongruenceHLG8Lab from './CongruenceHLG8Lab';
+import CongruenceCompG8Lab from './CongruenceCompG8Lab';
+import CompassAngleBisectorG8Lab from './CompassAngleBisectorG8Lab';
+import AngleBisectorPropsG8Lab from './AngleBisectorPropsG8Lab';
+import AngleBisectorConverseG8Lab from './AngleBisectorConverseG8Lab';
+import CongruenceAuxModelsG8Lab from './CongruenceAuxModelsG8Lab';
+import AxialSymmetryIntroG8Lab from './AxialSymmetryIntroG8Lab';
+import AxialSymmetryPropsG8Lab from './AxialSymmetryPropsG8Lab';
+import PerpBisectorPropsG8Lab from './PerpBisectorPropsG8Lab';
+import CompassPerpBisectorG8Lab from './CompassPerpBisectorG8Lab';
+import DrawAxialSymG8Lab from './DrawAxialSymG8Lab';
+import CoordsAxialSymG8Lab from './CoordsAxialSymG8Lab';
+import IsoscelesPropsG8Lab from './IsoscelesPropsG8Lab';
+import IsoscelesConverseG8Lab from './IsoscelesConverseG8Lab';
+import EquilateralTriG8Lab from './EquilateralTriG8Lab';
+import RightTri30DegG8Lab from './RightTri30DegG8Lab';
+import SameBasePowerMulG8Lab from './SameBasePowerMulG8Lab';
+import PowerOfPowerG8Lab from './PowerOfPowerG8Lab';
+import MonoMulMonoG8Lab from './MonoMulMonoG8Lab';
+import MonoMulPolyG8Lab from './MonoMulPolyG8Lab';
+import PolyMulPolyG8Lab from './PolyMulPolyG8Lab';
+import DiffOfSquaresG8Lab from './DiffOfSquaresG8Lab';
+import PerfectSquareG8Lab from './PerfectSquareG8Lab';
+import MulFormulasCompG8Lab from './MulFormulasCompG8Lab';
+import FactoringConceptG8Lab from './FactoringConceptG8Lab';
+import FactoringCommonG8Lab from './FactoringCommonG8Lab';
+import FactoringDiffSqG8Lab from './FactoringDiffSqG8Lab';
+import FactoringPerfectSqG8Lab from './FactoringPerfectSqG8Lab';
+import FactoringCompG8Lab from './FactoringCompG8Lab';
+import FactoringAppsG8Lab from './FactoringAppsG8Lab';
+import RationalConceptG8Lab from './RationalConceptG8Lab';
+import RationalPropsG8Lab from './RationalPropsG8Lab';
+import RationalReduceG8Lab from './RationalReduceG8Lab';
+import RationalLCDG8Lab from './RationalLCDG8Lab';
+import RationalMulDivG8Lab from './RationalMulDivG8Lab';
+import RationalAddSubG8Lab from './RationalAddSubG8Lab';
+import RationalMixedG8Lab from './RationalMixedG8Lab';
 
 interface AnimationPlayerProps {
   type: 'circle-area' | 'pythagorean-theorem' | 'buoyancy-archimedes' | 'clock-reading' | 'ten-frame' | 'nine-plus-carry' | 'transfer-and-balance' | 'line-up-ordering' | 'front-back-left-right' | 'compass-directions' | 'multiplication-array' | 'hidden-cubes-counting' | 'chicken-rabbit-cage' | 'triangle-area-parallelogram' | 'perimeter-vs-area' | 'cube-nets-folding' | 'speed-meeting-chasing' | 'cylinder-cone-volume' | 'fractions-basics' | 'tree-planting-intervals' | 'sum-difference-multiple' | 'surplus-and-deficiency' | 'work-rate-problem' | 'newton-cow-pasture' | 'algebraic-equations-basics' | 'river-boat-motion' | 'train-bridge-crossing' | 'average-benchmark' | 'inclusion-exclusion-venn' | 'age-difference' | 'age-difference-problem' | 'periodic-patterns' | 'repeating-patterns-modulo' | 'circular-track' | 'circular-track-problem' | 'reverse-thinking' | 'reverse-thinking-reduction' | 'magic-square' | 'magic-square-number-array' | 'cube-coloring' | 'cube-coloring-cutting' | 'pigeonhole-principle' | 'arithmetic-progression' | 'arithmetic-progression-gauss' | 'irregular-perimeter' | 'irregular-perimeter-translation' | 'distributive-law' | 'distributive-law-area' | 'substitution-elimination' | 'substitution-elimination-method' | 'ratio-concentration' | 'ratio-concentration-problem' | 'clock-angle-pursuit' | 'clock-angle-problem' | 'clock-hands-pursuit' | 'butterfly-model' | 'butterfly-model-geometry' | 'trapezoid-butterfly-model' | 'counting-segments-handshakes' | 'handshake-counting-model' | 'counting-segments' | 'fraction-telescoping-sum' | 'telescoping-fractions' | 'fraction-telescoping' | 'bird-head-model' | 'bird-head-model-geometry' | 'shared-angle-model' | 'square-formation' | 'square-formation-problem' | 'matrix-square-formation' | 'prime-factorization-lcm-gcd' | 'prime-factorization-short-division' | 'prime-factorization' | 'divisibility-rules-math' | 'divisibility-rules' | 'divisibility-criterion' | 'swallowtail-model' | 'swallowtail-model-geometry' | 'swallowtail-theorem' | 'profit-loss-discount' | 'profit-and-loss' | 'economic-profit-problem' | 'repeated-meeting-motion' | 'repeated-meeting' | 'turnback-motion' | 'addition-multiplication-principles' | 'addition-multiplication-principle' | 'combinatorics-principles' | string;
@@ -1434,6 +1519,176 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <RealNumbersLineG7Lab />;
     case 'sqrt-estimation-compare-g7':
       return <SqrtEstimationG7Lab />;
+    case 'real-number-operations-g7':
+      return <RealNumberOpsG7Lab />;
+    case 'linear-eq-two-vars-g7':
+      return <LinearEqTwoVarsG7Lab />;
+    case 'systems-linear-eq-g7':
+      return <SystemsLinearEqG7Lab />;
+    case 'substitution-method-g7':
+      return <SubstitutionMethodG7Lab />;
+    case 'elimination-method-g7':
+      return <EliminationMethodG7Lab />;
+    case 'systems-word-problems-g7':
+      return <SystemsWordProblemsG7Lab />;
+    case 'systems-word-types-g7':
+      return <SystemsWordTypesG7Lab />;
+    case 'three-var-linear-systems-g7':
+      return <ThreeVarSystemsG7Lab />;
+    case 'inequalities-solution-set-g7':
+      return <InequalitiesSetG7Lab />;
+    case 'inequality-number-line-g7':
+      return <InequalityNumberLineG7Lab />;
+    case 'inequality-properties-g7':
+      return <InequalityPropsG7Lab />;
+    case 'solving-linear-ineq-g7':
+      return <SolvingLinearIneqG7Lab />;
+    case 'linear-ineq-apps-g7':
+      return <LinearIneqAppsG7Lab />;
+    case 'systems-inequalities-g7':
+      return <SystemsInequalitiesG7Lab />;
+    case 'systems-ineq-apps-g7':
+      return <SystemsIneqAppsG7Lab />;
+    case 'low-carbon-life-g7':
+      return <LowCarbonLifeG7Lab />;
+    case 'census-vs-sampling-g7':
+      return <CensusVsSamplingG7Lab />;
+    case 'population-sample-size-g7':
+      return <PopulationSampleG7Lab />;
+    case 'random-sampling-rep-g7':
+      return <RandomSamplingRepG7Lab />;
+    case 'pie-bar-line-charts-g7':
+      return <PieBarLineChartsG7Lab />;
+    case 'freq-table-grouping-g7':
+      return <FreqTableGroupingG7Lab />;
+    case 'histogram-freq-g7':
+      return <HistogramFreqG7Lab />;
+    case 'trend-chart-g7':
+      return <TrendChartG7Lab />;
+    case 'daylight-hours-g7':
+      return <DaylightHoursG7Lab />;
+    case 'data-collection-methods-g7':
+      return <DataCollectionMethodsG7Lab />;
+    case 'tally-stat-tables-g7':
+      return <TallyStatTablesG7Lab />;
+    case 'drawing-bar-line-charts-g7':
+      return <DrawingBarLineG7Lab />;
+    case 'drawing-pie-charts-g7':
+      return <DrawingPieChartsG7Lab />;
+    case 'misleading-charts-g7':
+      return <MisleadingChartsG7Lab />;
+    case 'relative-frequency-g7':
+      return <RelativeFreqG7Lab />;
+    case 'simple-random-sampling-g7':
+      return <SimpleRandomSamplingG7Lab />;
+    case 'sample-estimate-pop-g7':
+      return <SampleEstimatePopG7Lab />;
+    case 'stat-activity-process-g7':
+      return <StatActivityProcessG7Lab />;
+    case 'histogram-reading-g7':
+      return <HistogramReadingG7Lab />;
+    case 'triangle-concept-class-g8':
+      return <TriangleConceptG8Lab />;
+    case 'triangle-inequality-g8':
+      return <TriangleInequalityG8Lab />;
+    case 'triangle-altitude-g8':
+      return <TriangleAltitudeG8Lab />;
+    case 'triangle-median-g8':
+      return <TriangleMedianG8Lab />;
+    case 'triangle-angle-bisector-g8':
+      return <TriangleAngleBisectorG8Lab />;
+    case 'triangle-angle-sum-g8':
+      return <TriangleAngleSumG8Lab />;
+    case 'right-triangle-acute-g8':
+      return <RightTriAcuteG8Lab />;
+    case 'triangle-exterior-angle-g8':
+      return <TriangleExteriorG8Lab />;
+    case 'geometric-proof-format-g8':
+      return <GeometricProofFormatG8Lab />;
+    case 'congruent-triangles-intro-g8':
+      return <CongruentIntroG8Lab />;
+    case 'congruent-triangles-props-g8':
+      return <CongruentPropsG8Lab />;
+    case 'congruence-sss-g8':
+      return <CongruenceSSSG8Lab />;
+    case 'congruence-sas-g8':
+      return <CongruenceSASG8Lab />;
+    case 'congruence-asa-aas-g8':
+      return <CongruenceASAG8Lab />;
+    case 'congruence-hl-g8':
+      return <CongruenceHLG8Lab />;
+    case 'congruence-comprehensive-g8':
+      return <CongruenceCompG8Lab />;
+    case 'compass-angle-bisector-g8':
+      return <CompassAngleBisectorG8Lab />;
+    case 'angle-bisector-props-g8':
+      return <AngleBisectorPropsG8Lab />;
+    case 'angle-bisector-converse-g8':
+      return <AngleBisectorConverseG8Lab />;
+    case 'congruence-aux-models-g8':
+      return <CongruenceAuxModelsG8Lab />;
+    case 'axial-symmetry-intro-g8':
+      return <AxialSymmetryIntroG8Lab />;
+    case 'axial-symmetry-props-g8':
+      return <AxialSymmetryPropsG8Lab />;
+    case 'perp-bisector-props-g8':
+      return <PerpBisectorPropsG8Lab />;
+    case 'compass-perp-bisector-g8':
+      return <CompassPerpBisectorG8Lab />;
+    case 'draw-axial-symmetric-g8':
+      return <DrawAxialSymG8Lab />;
+    case 'coords-axial-symmetry-g8':
+      return <CoordsAxialSymG8Lab />;
+    case 'isosceles-triangle-props-g8':
+      return <IsoscelesPropsG8Lab />;
+    case 'isosceles-triangle-converse-g8':
+      return <IsoscelesConverseG8Lab />;
+    case 'equilateral-triangle-g8':
+      return <EquilateralTriG8Lab />;
+    case 'right-tri-30-deg-g8':
+      return <RightTri30DegG8Lab />;
+    case 'same-base-power-mul-g8':
+      return <SameBasePowerMulG8Lab />;
+    case 'power-of-power-product-g8':
+      return <PowerOfPowerG8Lab />;
+    case 'monomial-mul-monomial-g8':
+      return <MonoMulMonoG8Lab />;
+    case 'monomial-mul-polynomial-g8':
+      return <MonoMulPolyG8Lab />;
+    case 'polynomial-mul-polynomial-g8':
+      return <PolyMulPolyG8Lab />;
+    case 'diff-of-squares-g8':
+      return <DiffOfSquaresG8Lab />;
+    case 'perfect-square-formula-g8':
+      return <PerfectSquareG8Lab />;
+    case 'mul-formulas-comprehensive-g8':
+      return <MulFormulasCompG8Lab />;
+    case 'factoring-concept-g8':
+      return <FactoringConceptG8Lab />;
+    case 'factoring-common-factor-g8':
+      return <FactoringCommonG8Lab />;
+    case 'factoring-diff-squares-g8':
+      return <FactoringDiffSqG8Lab />;
+    case 'factoring-perfect-sq-g8':
+      return <FactoringPerfectSqG8Lab />;
+    case 'factoring-comprehensive-g8':
+      return <FactoringCompG8Lab />;
+    case 'factoring-applications-g8':
+      return <FactoringAppsG8Lab />;
+    case 'rational-expr-concept-g8':
+      return <RationalConceptG8Lab />;
+    case 'rational-expr-props-g8':
+      return <RationalPropsG8Lab />;
+    case 'rational-expr-reduce-g8':
+      return <RationalReduceG8Lab />;
+    case 'rational-expr-lcd-g8':
+      return <RationalLCDG8Lab />;
+    case 'rational-expr-mul-div-g8':
+      return <RationalMulDivG8Lab />;
+    case 'rational-expr-add-sub-g8':
+      return <RationalAddSubG8Lab />;
+    case 'rational-expr-mixed-g8':
+      return <RationalMixedG8Lab />;
 
 
 
