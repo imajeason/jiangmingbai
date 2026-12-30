@@ -495,6 +495,66 @@ import RationalLCDG8Lab from './RationalLCDG8Lab';
 import RationalMulDivG8Lab from './RationalMulDivG8Lab';
 import RationalAddSubG8Lab from './RationalAddSubG8Lab';
 import RationalMixedG8Lab from './RationalMixedG8Lab';
+import SameBasePowerDivG8Lab from './SameBasePowerDivG8Lab';
+import ZeroNegExpG8Lab from './ZeroNegExpG8Lab';
+import FracEqExtraneousG8Lab from './FracEqExtraneousG8Lab';
+import FracEqAppsG8Lab from './FracEqAppsG8Lab';
+import RadicalConceptG8Lab from './RadicalConceptG8Lab';
+import RadicalPropsG8Lab from './RadicalPropsG8Lab';
+import RadicalMulG8Lab from './RadicalMulG8Lab';
+import RadicalDivG8Lab from './RadicalDivG8Lab';
+import SimplestRadicalG8Lab from './SimplestRadicalG8Lab';
+import RadicalAddSubG8Lab from './RadicalAddSubG8Lab';
+import RadicalMixedOpsG8Lab from './RadicalMixedOpsG8Lab';
+import PythagoreanAppsG8Lab from './PythagoreanAppsG8Lab';
+import PythagoreanConverseG8Lab from './PythagoreanConverseG8Lab';
+import PythagoreanConverseAppsG8Lab from './PythagoreanConverseAppsG8Lab';
+import PythagoreanNumberLineG8Lab from './PythagoreanNumberLineG8Lab';
+import PolygonDiagonalsG8Lab from './PolygonDiagonalsG8Lab';
+import PolygonInteriorSumG8Lab from './PolygonInteriorSumG8Lab';
+import PolygonExteriorSumG8Lab from './PolygonExteriorSumG8Lab';
+import ParallelogramPropsG8Lab from './ParallelogramPropsG8Lab';
+import ParallelogramCriteriaG8Lab from './ParallelogramCriteriaG8Lab';
+import TriangleMidsegmentG8Lab from './TriangleMidsegmentG8Lab';
+import RectanglePropsG8Lab from './RectanglePropsG8Lab';
+import RightTriHypMedianG8Lab from './RightTriHypMedianG8Lab';
+import RectangleCriteriaG8Lab from './RectangleCriteriaG8Lab';
+import RhombusPropsG8Lab from './RhombusPropsG8Lab';
+import RhombusCriteriaG8Lab from './RhombusCriteriaG8Lab';
+import SquarePropsCriteriaG8Lab from './SquarePropsCriteriaG8Lab';
+import QuadFoldingMovingG8Lab from './QuadFoldingMovingG8Lab';
+import VariablesConstantsG8Lab from './VariablesConstantsG8Lab';
+import FunctionConceptG8Lab from './FunctionConceptG8Lab';
+import FunctionDomainG8Lab from './FunctionDomainG8Lab';
+import FunctionValueG8Lab from './FunctionValueG8Lab';
+import FunctionGraphG8Lab from './FunctionGraphG8Lab';
+import FunctionRepresentationsG8Lab from './FunctionRepresentationsG8Lab';
+import FunctionModelingG8Lab from './FunctionModelingG8Lab';
+import DirectProportionFuncG8Lab from './DirectProportionFuncG8Lab';
+import LinearFunctionConceptG8Lab from './LinearFunctionConceptG8Lab';
+import LinearFuncGraphDrawG8Lab from './LinearFuncGraphDrawG8Lab';
+import LinearFuncPropertiesG8Lab from './LinearFuncPropertiesG8Lab';
+import LinearFuncTranslationG8Lab from './LinearFuncTranslationG8Lab';
+import UndeterminedCoeffLinearG8Lab from './UndeterminedCoeffLinearG8Lab';
+import LinearFuncAndEquationG8Lab from './LinearFuncAndEquationG8Lab';
+import LinearFuncAndInequalityG8Lab from './LinearFuncAndInequalityG8Lab';
+import LinearFuncAndSystemG8Lab from './LinearFuncAndSystemG8Lab';
+import LinearFuncWordProblemsG8Lab from './LinearFuncWordProblemsG8Lab';
+import MusicAndMathG8Lab from './MusicAndMathG8Lab';
+import ArithmeticMeanG8Lab from './ArithmeticMeanG8Lab';
+import WeightedMeanG8Lab from './WeightedMeanG8Lab';
+import MedianAndModeG8Lab from './MedianAndModeG8Lab';
+import ChoosingCentralTendencyG8Lab from './ChoosingCentralTendencyG8Lab';
+import RangeVarianceStddevG8Lab from './RangeVarianceStddevG8Lab';
+import QuartilesBoxplotG8Lab from './QuartilesBoxplotG8Lab';
+import GroupedDataMeanG8Lab from './GroupedDataMeanG8Lab';
+import StudentFitnessSurveyG8Lab from './StudentFitnessSurveyG8Lab';
+import SampleToPopulationMeanG8Lab from './SampleToPopulationMeanG8Lab';
+import OutlierMeanVsMedianG8Lab from './OutlierMeanVsMedianG8Lab';
+import CompareStabilityVarianceG8Lab from './CompareStabilityVarianceG8Lab';
+import ReadingComparingBoxplotsG8Lab from './ReadingComparingBoxplotsG8Lab';
+import SampleVariancePopulationG8Lab from './SampleVariancePopulationG8Lab';
+import QuadraticEqConceptG9Lab from './QuadraticEqConceptG9Lab';
 
 interface AnimationPlayerProps {
   type: 'circle-area' | 'pythagorean-theorem' | 'buoyancy-archimedes' | 'clock-reading' | 'ten-frame' | 'nine-plus-carry' | 'transfer-and-balance' | 'line-up-ordering' | 'front-back-left-right' | 'compass-directions' | 'multiplication-array' | 'hidden-cubes-counting' | 'chicken-rabbit-cage' | 'triangle-area-parallelogram' | 'perimeter-vs-area' | 'cube-nets-folding' | 'speed-meeting-chasing' | 'cylinder-cone-volume' | 'fractions-basics' | 'tree-planting-intervals' | 'sum-difference-multiple' | 'surplus-and-deficiency' | 'work-rate-problem' | 'newton-cow-pasture' | 'algebraic-equations-basics' | 'river-boat-motion' | 'train-bridge-crossing' | 'average-benchmark' | 'inclusion-exclusion-venn' | 'age-difference' | 'age-difference-problem' | 'periodic-patterns' | 'repeating-patterns-modulo' | 'circular-track' | 'circular-track-problem' | 'reverse-thinking' | 'reverse-thinking-reduction' | 'magic-square' | 'magic-square-number-array' | 'cube-coloring' | 'cube-coloring-cutting' | 'pigeonhole-principle' | 'arithmetic-progression' | 'arithmetic-progression-gauss' | 'irregular-perimeter' | 'irregular-perimeter-translation' | 'distributive-law' | 'distributive-law-area' | 'substitution-elimination' | 'substitution-elimination-method' | 'ratio-concentration' | 'ratio-concentration-problem' | 'clock-angle-pursuit' | 'clock-angle-problem' | 'clock-hands-pursuit' | 'butterfly-model' | 'butterfly-model-geometry' | 'trapezoid-butterfly-model' | 'counting-segments-handshakes' | 'handshake-counting-model' | 'counting-segments' | 'fraction-telescoping-sum' | 'telescoping-fractions' | 'fraction-telescoping' | 'bird-head-model' | 'bird-head-model-geometry' | 'shared-angle-model' | 'square-formation' | 'square-formation-problem' | 'matrix-square-formation' | 'prime-factorization-lcm-gcd' | 'prime-factorization-short-division' | 'prime-factorization' | 'divisibility-rules-math' | 'divisibility-rules' | 'divisibility-criterion' | 'swallowtail-model' | 'swallowtail-model-geometry' | 'swallowtail-theorem' | 'profit-loss-discount' | 'profit-and-loss' | 'economic-profit-problem' | 'repeated-meeting-motion' | 'repeated-meeting' | 'turnback-motion' | 'addition-multiplication-principles' | 'addition-multiplication-principle' | 'combinatorics-principles' | string;
@@ -1689,6 +1749,126 @@ export default function AnimationPlayer({ type }: AnimationPlayerProps) {
       return <RationalAddSubG8Lab />;
     case 'rational-expr-mixed-g8':
       return <RationalMixedG8Lab />;
+    case 'same-base-power-div-g8':
+      return <SameBasePowerDivG8Lab />;
+    case 'zero-neg-exponents-g8':
+      return <ZeroNegExpG8Lab />;
+    case 'fractional-eq-extraneous-g8':
+      return <FracEqExtraneousG8Lab />;
+    case 'fractional-eq-apps-g8':
+      return <FracEqAppsG8Lab />;
+    case 'radical-concept-domain-g8':
+      return <RadicalConceptG8Lab />;
+    case 'radical-properties-g8':
+      return <RadicalPropsG8Lab />;
+    case 'radical-multiplication-g8':
+      return <RadicalMulG8Lab />;
+    case 'radical-division-g8':
+      return <RadicalDivG8Lab />;
+    case 'simplest-radical-rationalize-g8':
+      return <SimplestRadicalG8Lab />;
+    case 'radical-add-sub-g8':
+      return <RadicalAddSubG8Lab />;
+    case 'radical-mixed-ops-g8':
+      return <RadicalMixedOpsG8Lab />;
+    case 'pythagorean-apps-g8':
+      return <PythagoreanAppsG8Lab />;
+    case 'pythagorean-converse-g8':
+      return <PythagoreanConverseG8Lab />;
+    case 'pythagorean-converse-apps-g8':
+      return <PythagoreanConverseAppsG8Lab />;
+    case 'pythagorean-number-line-g8':
+      return <PythagoreanNumberLineG8Lab />;
+    case 'polygon-diagonals-g8':
+      return <PolygonDiagonalsG8Lab />;
+    case 'polygon-interior-sum-g8':
+      return <PolygonInteriorSumG8Lab />;
+    case 'polygon-exterior-sum-g8':
+      return <PolygonExteriorSumG8Lab />;
+    case 'parallelogram-props-g8':
+      return <ParallelogramPropsG8Lab />;
+    case 'parallelogram-criteria-g8':
+      return <ParallelogramCriteriaG8Lab />;
+    case 'triangle-midsegment-g8':
+      return <TriangleMidsegmentG8Lab />;
+    case 'rectangle-props-g8':
+      return <RectanglePropsG8Lab />;
+    case 'right-tri-hyp-median-g8':
+      return <RightTriHypMedianG8Lab />;
+    case 'rectangle-criteria-g8':
+      return <RectangleCriteriaG8Lab />;
+    case 'rhombus-props-g8':
+      return <RhombusPropsG8Lab />;
+    case 'rhombus-criteria-g8':
+      return <RhombusCriteriaG8Lab />;
+    case 'square-props-criteria-g8':
+      return <SquarePropsCriteriaG8Lab />;
+    case 'quad-folding-moving-g8':
+      return <QuadFoldingMovingG8Lab />;
+    case 'variables-constants-g8':
+      return <VariablesConstantsG8Lab />;
+    case 'function-concept-g8':
+      return <FunctionConceptG8Lab />;
+    case 'function-domain-g8':
+      return <FunctionDomainG8Lab />;
+    case 'function-value-g8':
+      return <FunctionValueG8Lab />;
+    case 'function-graph-g8':
+      return <FunctionGraphG8Lab />;
+    case 'function-representations-g8':
+      return <FunctionRepresentationsG8Lab />;
+    case 'function-modeling-g8':
+      return <FunctionModelingG8Lab />;
+    case 'direct-proportion-func-g8':
+      return <DirectProportionFuncG8Lab />;
+    case 'linear-function-concept-g8':
+      return <LinearFunctionConceptG8Lab />;
+    case 'linear-func-graph-draw-g8':
+      return <LinearFuncGraphDrawG8Lab />;
+    case 'linear-func-properties-g8':
+      return <LinearFuncPropertiesG8Lab />;
+    case 'linear-func-translation-g8':
+      return <LinearFuncTranslationG8Lab />;
+    case 'undetermined-coeff-linear-g8':
+      return <UndeterminedCoeffLinearG8Lab />;
+    case 'linear-func-and-equation-g8':
+      return <LinearFuncAndEquationG8Lab />;
+    case 'linear-func-and-inequality-g8':
+      return <LinearFuncAndInequalityG8Lab />;
+    case 'linear-func-and-system-g8':
+      return <LinearFuncAndSystemG8Lab />;
+    case 'linear-func-word-problems-g8':
+      return <LinearFuncWordProblemsG8Lab />;
+    case 'music-and-math-g8':
+      return <MusicAndMathG8Lab />;
+    case 'arithmetic-mean-g8':
+      return <ArithmeticMeanG8Lab />;
+    case 'weighted-mean-g8':
+      return <WeightedMeanG8Lab />;
+    case 'median-and-mode-g8':
+      return <MedianAndModeG8Lab />;
+    case 'choosing-central-tendency-g8':
+      return <ChoosingCentralTendencyG8Lab />;
+    case 'range-variance-stddev-g8':
+      return <RangeVarianceStddevG8Lab />;
+    case 'quartiles-boxplot-g8':
+      return <QuartilesBoxplotG8Lab />;
+    case 'grouped-data-mean-g8':
+      return <GroupedDataMeanG8Lab />;
+    case 'student-fitness-survey-g8':
+      return <StudentFitnessSurveyG8Lab />;
+    case 'sample-to-population-mean-g8':
+      return <SampleToPopulationMeanG8Lab />;
+    case 'outlier-mean-vs-median-g8':
+      return <OutlierMeanVsMedianG8Lab />;
+    case 'compare-stability-variance-g8':
+      return <CompareStabilityVarianceG8Lab />;
+    case 'reading-comparing-boxplots-g8':
+      return <ReadingComparingBoxplotsG8Lab />;
+    case 'sample-variance-population-g8':
+      return <SampleVariancePopulationG8Lab />;
+    case 'quadratic-eq-concept-g9':
+      return <QuadraticEqConceptG9Lab />;
 
 
 
